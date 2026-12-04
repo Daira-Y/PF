@@ -1,0 +1,1887 @@
+Command: C:\Espressif\tools\python\v5.5.4\venv\Scripts\python.exe D:\Others\Descargas\.espressif\v5.5.4\esp-idf\tools/idf_monitor.py -p COM12 -b 115200 --toolchain-prefix xtensa-esp32s3-elf- --target esp32s3 --revision 0 C:\Users\alexr\Desktop\TFT480x320\build\TFT480x320.elf C:\Users\alexr\Desktop\TFT480x320\build\bootloader\bootloader.elf --force-color -m 'C:\Espressif\tools\python\v5.5.4\venv\Scripts\python.exe' 'D:\Others\Descargas\.espressif\v5.5.4\esp-idf\tools\idf.py' '-p' 'COM12'
+[0;32mI (105) esp_image: segment 1: paddr=00078ab4 vaddr=3fc9b600 sizeESP-ROM:esp32s3-20210327[0m
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x9 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4200a465
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x152c
+load:0x403c8700,len:0xce4
+load:0x403cb700,len:0x2efc
+entry 0x403c8920
+[0;32mI (24) boot: ESP-IDF v5.5.4 2nd stage bootloader[0m
+[0;32mI (24) boot: compile time Nov 27 2026 12:20:21[0m
+[0;32mI (25) boot: Multicore bootloader[0m
+[0;32mI (25) boot: chip revision: v0.2[0m
+[0;32mI (25) boot: efuse block revision: v1.3[0m
+[0;32mI (25) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (25) boot.esp32s3: SPI Mode       : DIO[0m
+[0;32mI (26) boot.esp32s3: SPI Flash Size : 16MB[0m
+[0;32mI (26) boot: Enabling RNG early entropy source...[0m
+[0;32mI (26) boot: Partition Table:[0m
+[0;32mI (26) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (26) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (27) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (27) boot:  2 factory          factory app      00 00 00010000 00177000[0m
+[0;32mI (28) boot: End of partition table[0m
+[0;32mI (28) esp_image: segment 0: paddr=00010020 vaddr=3c0f0020 size=68a8ch (428684) map[0m
+[0;32mI (104) esp_image: segment 1: paddr=00078ab4 vaddr=3fc9b600 size=059a8h ( 22952) load[0m
+[0;32mI (109) esp_image: segment 2: paddr=0007e464 vaddr=40374000 size=01bb4h (  7092) load[0m
+[0;32mI (111) esp_image: segment 3: paddr=00080020 vaddr=42000020 size=eb954h (964948) map[0m
+[0;32mI (281) esp_image: segment 4: paddr=0016b97c vaddr=40375bb4 size=159ach ( 88492) load[0m
+[0;32mI (301) esp_image: segment 5: paddr=00181330 vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (311) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (311) boot: Disabling RNG early entropy source...[0m
+[0;32mI (312) cpu_start: Multicore app[0m
+[0;32mI (321) cpu_start: Pro cpu start user code[0m
+[0;32mI (321) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (322) app_init: Application information:[0m
+[0;32mI (322) app_init: Project name:     TFT480x320[0m
+[0;32mI (322) app_init: App version:      1[0m
+[0;32mI (322) app_init: Compile time:     Nov 29 2026 00:17:00[0m
+[0;32mI (322) app_init: ELF file SHA256:  950e5cf51...[0m
+[0;32mI (323) app_init: ESP-IDF:          v5.5.4[0m
+[0;32mI (323) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (323) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (323) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (323) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (324) heap_init: At 3FCAA690 len 0003F080 (252 KiB): RAM[0m
+[0;32mI (324) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (324) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (324) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM[0m
+[0;32mI (325) spi_flash: detected chip: boya[0m
+[0;32mI (325) spi_flash: flash io: dio[0m
+[0;32mI (326) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (326) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (327) main_task: Started on CPU0[0m
+[0;32mI (328) main_task: Calling app_main()[0m
+[0;32mI (340) app: Iniciando pantalla ST7796S...[0m
+[0;32mI (341) touch: Enfoque bit-bang: CS=40 SCK=12 MOSI=11 DO=13[0m
+[0;32mI (342) touch:   normal   Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (342) touch:   normal   Z2: 0x7FB000 / 0x7FC800  ->  4086 / 4089[0m
+[0;32mI (343) touch:   normal   X : 0x7FF800 / 0x37A000  ->  4095 / 1780[0m
+[0;32mI (344) touch:   normal   Y : 0x6D6800 / 0x71D800  ->  3501 / 3643[0m
+[0;32mI (345) touch:   pull-up  Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (345) touch:   pull-up  Z2: 0x7FC000 / 0x7FC800  ->  4088 / 4089[0m
+[0;32mI (346) touch:   pull-up  X : 0x7FF800 / 0x37D000  ->  4095 / 1786[0m
+[0;32mI (347) touch:   pull-up  Y : 0x6D7800 / 0x71E000  ->  3503 / 3644[0m
+[0;32mI (348) touch:   pull-dn  Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (348) touch:   pull-dn  Z2: 0x7FC000 / 0x7FC800  ->  4088 / 4089[0m
+[0;32mI (349) touch:   pull-dn  X : 0x7FF800 / 0x37A000  ->  4095 / 1780[0m
+[0;32mI (350) touch:   pull-dn  Y : 0x6D6800 / 0x71B000  ->  3501 / 3638[0m
+[0;32mI (351) touch:   swap clk Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (351) touch:   swap clk Z2: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (352) touch:   swap clk X : 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (353) touch:   swap clk Y : 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (357) touch: MISO (GPIO13): pull-up=1 pull-down=0 -> pin libre (nada lo esta sosteniendo)[0m
+[0;32mI (361) touch: MISO forzado a 1 -> lee 1 | forzado a 0 -> lee 0 (no hay corto)[0m
+[0;32mI (362) touch: bit-bang CS=40: Z1=0x000000 Z2=0x7fc000 X=0x7ff800[0m
+[0;32mI (362) touch: Bit-bang: barriendo SCK x MOSI (CS=40 fijo, DO=13 fijo)...[0m
+[0;33mW (364) touch:   >>> SCK=12 MOSI=11 -> Z1=   0 Z2=4088 (estable)[0m
+[0;32mI (994) touch: Bit-bang terminado: 1 parejas SCK/MOSI validas[0m
+[0;32mI (996) st7796: version: 1.5.0[0m
+[0;32mI (996) st7796_general: LCD panel create success, version: 1.5.0[0m
+[0;32mI (1226) display: ST7796S 480x320 listo (SPI 40 MHz, BGR, invert=0)[0m
+[0;32mI (1227) app: ID del LCD por MISO=GPIO13: FF FF FF (err=ESP_OK)[0m
+[0;32mI (1227) touch: SPI crudo: CS=40 DO=13 (comando+datos en una sola transaccion)[0m
+[0;32mI (1228) touch:   2000 kHz modo 0: Z1=0x000008 Z2=0x007F78 X=0x007FF8 Y=0x007328[0m
+[0;32mI (1229) touch:   2000 kHz modo 1: Z1=0x003F80 Z2=0x007FF8 X=0x000000 Y=0x000000[0m
+[0;32mI (1229) touch:   2000 kHz modo 3: Z1=0x000000 Z2=0x007F60 X=0x007FF8 Y=0x007250[0m
+[0;32mI (1230) touch:   1000 kHz modo 0: Z1=0x000000 Z2=0x007F80 X=0x007FF8 Y=0x0072F8[0m
+[0;32mI (1231) touch:    500 kHz modo 0: Z1=0x000000 Z2=0x007E18 X=0x007FF8 Y=0x0070B8[0m
+[0;32mI (1232) touch:   pull-up en DO: Z1=0x000000 Z2=0x007FC0 X=0x007FF8 Y=0x007078[0m
+[0;32mI (1232) app: Iniciando touch XPT2046...[0m
+[0;32mI (1233) touch: Calibracion cargada: x[3926..280] y[3994..63] swap=1[0m
+[0;32mI (1233) touch: XPT2046 listo en CS=40 (2000 kHz)[0m
+[0;32mI (1233) app: Auto-test touch: err=0 pressed=0 raw=0,0 z=75[0m
+[0;32mI (1234) app: Arrancando LVGL...[0m
+[0;32mI (1234) ui: held=0 calibrado=1[0m
+[0;32mI (1503) wifi_ui: Credenciales cargadas para "ARSS"[0m
+[0;32mI (1524) pp: pp rom version: e7ae62f[0m
+[0;32mI (1525) net80211: net80211 rom version: e7ae62f[0m
+[0;32mI (1526) ui: LVGL 8.4.0: 480x320, buffer 480x40 px (x2), 20 ms[0m
+[0;32mI (1526) ui: UI lista[0m
+[0;32mI (1526) app: Todo listo. Si mantienes pulsada la pantalla al reiniciar,[0m
+[0;32mI (1527) wifi:wifi driver task: 3fcd7aa0, prio:23, stack:6656, core=0[0m
+[0;32mI (1531) wifi:wifi firmware version: 0947e8b[0m
+[0;32mI (1532) wifi:wifi certification version: v7.0[0m
+[0;32mI (1532) wifi:config NVS flash: enabled[0m
+[0;32mI (1532) wifi:config nano formatting: disabled[0m
+[0;32mI (1532) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (1533) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (1533) wifi:Init management short buffer num: 32[0m
+[0;32mI (1533) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (1533) wifi:Init static tx FG buffer num: 2[0m
+[0;32mI (1534) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (1534) wifi:Init static rx buffer num: 10[0m
+[0;32mI (1534) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (1535) app: vuelve a abrir la calibracion del touch.[0m
+[0;32mI (1535) wifi_init: rx ba win: 6[0m
+[0;32mI (1535) wifi_init: accept mbox: 6[0m
+[0;32mI (1535) wifi_init: tcpip mbox: 32[0m
+[0;32mI (1536) wifi_init: udp mbox: 6[0m
+[0;32mI (1536) wifi_init: tcp mbox: 6[0m
+[0;32mI (1536) wifi_init: tcp tx win: 5760[0m
+[0;32mI (1536) wifi_init: tcp rx win: 5760[0m
+[0;32mI (1536) wifi_init: tcp mss: 1440[0m
+[0;32mI (1536) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (1536) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;33mW (1537) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (1538) main_task: Returned from app_main()[0m
+[0;32mI (1538) phy_init: phy_version 711,97bcf0a2,Aug 25 2025,19:04:10[0m
+[0;32mI (1574) wifi:mode : sta (1c:db:d4:45:56:b0)[0m
+[0;32mI (1575) wifi:enable tsf[0m
+[0;32mI (1575) wifi_ui: WiFi UI lista (estado=ok)[0m
+[0;32mI (1577) clock_ui: Hora restaurada de NVS: 1795927858[0m
+[0;32mI (1577) wifi_ui: Auto-conectando a "ARSS"[0m
+[0;32mI (1578) clock_ui: Hora inicializada con la hora de compilacion[0m
+[0;32mI (1578) clock_ui: Hora local inicial: 2026-11-29 00:52[0m
+Panic handler entered multiple times. Abort panic handling. ReboE BOD: Brownout detector was triggered
+
+
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x3 (RTC_SW_SYS_RST),boot:0x9 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40376782
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x152c
+load:0x403c8700,len:0xce4
+load:0x403cb700,len:0x2efc
+entry 0x403c8920
+[0;32mI (24) boot: ESP-IDF v5.5.4 2nd stage bootloader[0m
+[0;32mI (24) boot: compile time Nov 27 2026 12:20:21[0m
+[0;32mI (24) boot: Multicore bootloader[0m
+[0;32mI (24) boot: chip revision: v0.2[0m
+[0;32mI (24) boot: efuse block revision: v1.3[0m
+[0;32mI (25) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (25) boot.esp32s3: SPI Mode       : DIO[0m
+[0;32mI (25) boot.esp32s3: SPI Flash Size : 16MB[0m
+[0;32mI (25) boot: Enabling RNG early entropy source...[0m
+[0;32mI (26) boot: Partition Table:[0m
+[0;32mI (26) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (26) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (26) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (27) boot:  2 factory          factory app      00 00 00010000 00177000[0m
+[0;32mI (27) boot: End of partition table[0m
+[0;32mI (27) esp_image: segment 0: paddr=00010020 vaddr=3c0f0020 size=68a8ch (428684) map[0m
+[0;32mI (103) esp_image: segment 1: paddr=00078ab4 vaddr=3fc9b600 size=059a8h ( 22952) load[0m
+[0;32mI (108) esp_image: segment 2: paddr=0007e464 vaddr=40374000 size=01bb4h (  7092) load[0m
+[0;32mI (110) esp_image: segment 3: paddr=00080020 vaddr=42000020 size=eb954h (964948) map[0m
+[0;32mI (281) esp_image: segment 4: paddr=0016b97c vaddr=40375bb4 size=159ach ( 88492) load[0m
+[0;32mI (300) esp_image: segment 5: paddr=00181330 vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (310) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (310) boot: Disabling RNG early entropy source...[0m
+[0;32mI (311) cpu_start: Multicore app[0m
+[0;32mI (321) cpu_start: Pro cpu start user code[0m
+[0;32mI (321) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (321) app_init: Application information:[0m
+[0;32mI (321) app_init: Project name:     TFT480x320[0m
+[0;32mI (322) app_init: App version:      1[0m
+[0;32mI (322) app_init: Compile time:     Nov 29 2026 00:17:00[0m
+[0;32mI (322) app_init: ELF file SHA256:  950e5cf51...[0m
+[0;32mI (322) app_init: ESP-IDF:          v5.5.4[0m
+[0;32mI (322) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (323) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (323) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (323) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (323) heap_init: At 3FCAA690 len 0003F080 (252 KiB): RAM[0m
+[0;32mI (323) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (323) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (324) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM[0m
+[0;32mI (325) spi_flash: detected chip: boya[0m
+[0;32mI (325) spi_flash: flash io: dio[0m
+[0;32mI (325) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (326) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (327) main_task: Started on CPU0[0m
+[0;32mI (328) main_task: Calling app_main()[0m
+[0;32mI (340) app: Iniciando pantalla ST7796S...[0m
+[0;32mI (341) touch: Enfoque bit-bang: CS=40 SCK=12 MOSI=11 DO=13[0m
+[0;32mI (342) touch:   normal   Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (342) touch:   normal   Z2: 0x7FC000 / 0x7FC800  ->  4088 / 4089[0m
+[0;32mI (343) touch:   normal   X : 0x7FF800 / 0x376000  ->  4095 / 1772[0m
+[0;32mI (344) touch:   normal   Y : 0x6D5000 / 0x71A800  ->  3498 / 3637[0m
+[0;32mI (345) touch:   pull-up  Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (345) touch:   pull-up  Z2: 0x7FC000 / 0x7FC800  ->  4088 / 4089[0m
+[0;32mI (346) touch:   pull-up  X : 0x7FF800 / 0x37B000  ->  4095 / 1782[0m
+[0;32mI (347) touch:   pull-up  Y : 0x6D2000 / 0x71A000  ->  3492 / 3636[0m
+[0;32mI (348) touch:   pull-dn  Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (349) touch:   pull-dn  Z2: 0x7FC000 / 0x7FC800  ->  4088 / 4089[0m
+[0;32mI (349) touch:   pull-dn  X : 0x7FF800 / 0x379000  ->  4095 / 1778[0m
+[0;32mI (350) touch:   pull-dn  Y : 0x6D2800 / 0x71A000  ->  3493 / 3636[0m
+[0;32mI (351) touch:   swap clk Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (352) touch:   swap clk Z2: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (352) touch:   swap clk X : 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (353) touch:   swap clk Y : 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (357) touch: MISO (GPIO13): pull-up=1 pull-down=0 -> pin libre (nada lo esta sosteniendo)[0m
+[0;32mI (361) touch: MISO forzado a 1 -> lee 1 | forzado a 0 -> lee 0 (no hay corto)[0m
+[0;32mI (362) touch: bit-bang CS=40: Z1=0x000000 Z2=0x7fc000 X=0x7ff800[0m
+[0;32mI (362) touch: Bit-bang: barriendo SCK x MOSI (CS=40 fijo, DO=13 fijo)...[0m
+[0;33mW (364) touch:   >>> SCK=12 MOSI=11 -> Z1=   0 Z2=4088 (estable)[0m
+[0;32mI (994) touch: Bit-bang terminado: 1 parejas SCK/MOSI validas[0m
+[0;32mI (996) st7796: version: 1.5.0[0m
+[0;32mI (996) st7796_general: LCD panel create success, version: 1.5.0[0m
+[0;32mI (1226) display: ST7796S 480x320 listo (SPI 40 MHz, BGR, invert=0)[0m
+[0;32mI (1227) app: ID del LCD por MISO=GPIO13: FF FF FF (err=ESP_OK)[0m
+[0;32mI (1227) touch: SPI crudo: CS=40 DO=13 (comando+datos en una sola transaccion)[0m
+[0;32mI (1228) touch:   2000 kHz modo 0: Z1=0x000000 Z2=0x007FE8 X=0x007FF8 Y=0x0071A8[0m
+[0;32mI (1229) touch:   2000 kHz modo 1: Z1=0x003F84 Z2=0x007FF8 X=0x000000 Y=0x000000[0m
+[0;32mI (1229) touch:   2000 kHz modo 3: Z1=0x000000 Z2=0x007FF8 X=0x007FF8 Y=0x0078D8[0m
+[0;32mI (1230) touch:   1000 kHz modo 0: Z1=0x000000 Z2=0x007F40 X=0x007FF8 Y=0x007278[0m
+[0;32mI (1231) touch:    500 kHz modo 0: Z1=0x000000 Z2=0x007FF8 X=0x007FF8 Y=0x006FF8[0m
+[0;32mI (1232) touch:   pull-up en DO: Z1=0x000008 Z2=0x007FC0 X=0x007FF8 Y=0x006FB0[0m
+[0;32mI (1232) app: Iniciando touch XPT2046...[0m
+[0;32mI (1233) touch: Calibracion cargada: x[3926..280] y[3994..63] swap=1[0m
+[0;32mI (1233) touch: XPT2046 listo en CS=40 (2000 kHz)[0m
+[0;32mI (1233) app: Auto-test touch: err=0 pressed=0 raw=0,0 z=31[0m
+[0;32mI (1234) app: Arrancando LVGL...[0m
+[0;32mI (1234) ui: held=0 calibrado=1[0m
+[0;32mI (1503) wifi_ui: Credenciales cargadas para "ARSS"[0m
+[0;32mI (1524) pp: pp rom version: e7ae62f[0m
+[0;32mI (1525) net80211: net80211 rom version: e7ae62f[0m
+[0;32mI (1526) wifi:wifi driver task: 3fcd7aa0, prio:23, stack:6656, core=0[0m
+[0;32mI (1530) wifi:wifi firmware version: 0947e8b[0m
+[0;32mI (1531) wifi:wifi certification version: v7.0[0m
+[0;32mI (1531) wifi:config NVS flash: enabled[0m
+[0;32mI (1531) wifi:config nano formatting: disabled[0m
+[0;32mI (1531) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (1532) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (1532) wifi:Init management short buffer num: 32[0m
+[0;32mI (1532) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (1532) wifi:Init static tx FG buffer num: 2[0m
+[0;32mI (1533) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (1533) wifi:Init static rx buffer num: 10[0m
+[0;32mI (1533) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (1534) ui: LVGL 8.4.0: 480x320, buffer 480x40 px (x2), 20 ms[0m
+[0;32mI (1534) wifi_init: rx ba win: 6[0m
+[0;32mI (1534) wifi_init: accept mbox: 6[0m
+[0;32mI (1535) wifi_init: tcpip mbox: 32[0m
+[0;32mI (1535) wifi_init: udp mbox: 6[0m
+[0;32mI (1535) wifi_init: tcp mbox: 6[0m
+[0;32mI (1535) wifi_init: tcp tx win: 5760[0m
+[0;32mI (1535) wifi_init: tcp rx win: 5760[0m
+[0;32mI (1535) wifi_init: tcp mss: 1440[0m
+[0;32mI (1535) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (1535) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;33mW (1536) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (1537) phy_init: phy_version 711,97bcf0a2,Aug 25 2025,19:04:10[0m
+[0;32mI (1574) wifi:mode : sta (1c:db:d4:45:56:b0)[0m
+[0;32mI (1574) wifi:enable tsf[0m
+[0;32mI (1575) wifi_ui: WiFi UI lista (estado=ok)[0m
+[0;32mI (1576) clock_ui: Hora restaurada de NVS: 1795927858[0m
+[0;32mI (1577) wifi_ui: Auto-conectando a "ARSS"[0m
+[0;32mI (1577) clock_ui: Hora inicializada con la hora de compilacion[0m
+[0;32mI (1578) clock_ui: Hora local inicial: 2026-11-29 00:52[0m
+[0;32mI (1536) ui: UI lista[0m
+[0;32mI (1580) app: Todo listo. Si mantienes pulsada la pantalla al reiniciar,[0m
+[0;32mI (1581) app: vuelve a abrir la calibracion del touch.[0m
+[0;32mI (1581) main_task: Returned from app_main()[0m
+[0;32mI (1624) clock_ui: Clock UI lista (UTC-4)[0m
+[0;32mI (1683) ui: heap libre tras UI+WiFi: 78748 bytes[0m
+[0;32mI (2383) wifi:new:<7,0>, old:<1,0>, ap:<255,255>, sta:<7,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (2384) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (2387) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (2400) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (2421) wifi:connected with ARSS, aid = 10, channel 7, BW20, bssid = a2:31:db:87:dd:ec[0m
+[0;32mI (2422) wifi:security: WPA2-PSK, phy: bgn, rssi: -42, cipher(pairwise:0x3, group:0x1), pmf:0[0m
+[0;32mI (2422) wifi:pm start, type: 1[0m
+
+[0;32mI (2422) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us[0m
+[0;32mI (2423) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000[0m
+[0;32mI (2500) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;32mI (4862) wifi:<ba-add>idx:0 (ifx:0, a2:31:db:87:dd:ec), tid:0, ssn:1, winSize:64[0m
+[0;32mI (6171) esp_netif_handlers: sta ip: 10.0.0.20, mask: 255.255.255.0, gw: 10.0.0.1[0m
+[0;32mI (6172) wifi_ui: IP obtenida: 10.0.0.20[0m
+[0;32mI (6635) clock_ui: SNTP iniciado (pool.ntp.org)[0m
+[0;32mI (7647) clock_ui: Hora sincronizada por NTP[0m
+[0;32mI (78928) wifi_ui: Pantalla WiFi activa[0m
+[0;32mI (81843) wifi_ui: Escaneo: 3 redes visibles[0m
+[0;32mI (104139) wifi_ui: Pantalla WiFi activa[0m
+[0;32mI (106176) wifi_ui: Red seleccionada: Paga internet. (WPA/WPA2)[0m
+[0;32mI (106578) wifi_ui: Red seleccionada: Carolin Pereyra  (WPA/WPA2)[0m
+[0;32mI (107002) wifi_ui: Red seleccionada: ARSS (WPA/WPA2)[0m
+[0;32mI (107183) wifi_ui: Escaneo: 1 redes visibles[0m
+[0;32mI (131643) wifi_ui: Pantalla WiFi activa[0m
+[0;32mI (134634) wifi_ui: Escaneo: 2 redes visibles[0m
+[0;32mI (147104) clock_ui: Chequeo actualizado al entrar en Diagnostic: Chequeo 01:06[0m
+[0;32mI (202721) wifi_ui: Pantalla WiFi activa[0m
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x8 (TG1WDT_SYS_RST),boot:0x9 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40377e18
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x152c
+load:0x403c8700,len:0xce4
+load:0x403cb700,len:0x2efc
+entry 0x403c8920
+[0;32mI (24) boot: ESP-IDF v5.5.4 2nd stage bootloader[0m
+[0;32mI (24) boot: compile time Nov 27 2026 12:20:21[0m
+[0;32mI (24) boot: Multicore bootloader[0m
+[0;32mI (24) boot: chip revision: v0.2[0m
+[0;32mI (24) boot: efuse block revision: v1.3[0m
+[0;32mI (25) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (25) boot.esp32s3: SPI Mode       : DIO[0m
+[0;32mI (25) boot.esp32s3: SPI Flash Size : 16MB[0m
+[0;33mW (25) boot.esp32s3: PRO CPU has been reset by WDT.[0m
+[0;33mW (25) boot.esp32s3: APP CPU has been reset by WDT.[0m
+[0;32mI (26) boot: Enabling RNG early entropy source...[0m
+[0;32mI (26) boot: Partition Table:[0m
+[0;32mI (26) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (26) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (27) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (27) boot:  2 factory          factory app      00 00 00010000 00177000[0m
+[0;32mI (28) boot: End of partition table[0m
+[0;32mI (28) esp_image: segment 0: paddr=00010020 vaddr=3c0f0020 size=68a8ch (428684) map[0m
+[0;32mI (104) esp_image: segment 1: paddr=00078ab4 vaddr=3fc9b600 size=059a8h ( 22952) load[0m
+[0;32mI (109) esp_image: segment 2: paddr=0007e464 vaddr=40374000 size=01bb4h (  7092) load[0m
+[0;32mI (111) esp_image: segment 3: paddr=00080020 vaddr=42000020 size=eb954h (964948) map[0m
+[0;32mI (281) esp_image: segment 4: paddr=0016b97c vaddr=40375bb4 size=159ach ( 88492) load[0m
+[0;32mI (301) esp_image: segment 5: paddr=00181330 vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (311) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (311) boot: Disabling RNG early entropy source...[0m
+[0;32mI (312) cpu_start: Multicore app[0m
+[0;32mI (322) cpu_start: Pro cpu start user code[0m
+[0;32mI (322) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (322) app_init: Application information:[0m
+[0;32mI (322) app_init: Project name:     TFT480x320[0m
+[0;32mI (322) app_init: App version:      1[0m
+[0;32mI (322) app_init: Compile time:     Nov 29 2026 00:17:00[0m
+[0;32mI (322) app_init: ELF file SHA256:  950e5cf51...[0m
+[0;32mI (323) app_init: ESP-IDF:          v5.5.4[0m
+[0;32mI (323) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (323) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (323) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (323) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (324) heap_init: At 3FCAA690 len 0003F080 (252 KiB): RAM[0m
+[0;32mI (324) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (324) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (324) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM[0m
+[0;32mI (325) spi_flash: detected chip: boya[0m
+[0;32mI (325) spi_flash: flash io: dio[0m
+[0;32mI (326) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (326) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (327) main_task: Started on CPU0[0m
+[0;32mI (328) main_task: Calling app_main()[0m
+[0;32mI (340) app: Iniciando pantalla ST7796S...[0m
+[0;32mI (341) touch: Enfoque bit-bang: CS=40 SCK=12 MOSI=11 DO=13[0m
+[0;32mI (342) touch:   normal   Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (342) touch:   normal   Z2: 0x7FB000 / 0x7FC800  ->  4086 / 4089[0m
+[0;32mI (343) touch:   normal   X : 0x7FF800 / 0x379000  ->  4095 / 1778[0m
+[0;32mI (344) touch:   normal   Y : 0x6D1800 / 0x719800  ->  3491 / 3635[0m
+[0;32mI (345) touch:   pull-up  Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (345) touch:   pull-up  Z2: 0x7FB000 / 0x7FC800  ->  4086 / 4089[0m
+[0;32mI (346) touch:   pull-up  X : 0x7FF800 / 0x36F000  ->  4095 / 1758[0m
+[0;32mI (347) touch:   pull-up  Y : 0x6D0000 / 0x715800  ->  3488 / 3627[0m
+[0;32mI (348) touch:   pull-dn  Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (348) touch:   pull-dn  Z2: 0x7FB800 / 0x7FD000  ->  4087 / 4090[0m
+[0;32mI (349) touch:   pull-dn  X : 0x7FF800 / 0x376000  ->  4095 / 1772[0m
+[0;32mI (350) touch:   pull-dn  Y : 0x6CE800 / 0x718800  ->  3485 / 3633[0m
+[0;32mI (351) touch:   swap clk Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (351) touch:   swap clk Z2: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (352) touch:   swap clk X : 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (353) touch:   swap clk Y : 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (357) touch: MISO (GPIO13): pull-up=1 pull-down=0 -> pin libre (nada lo esta sosteniendo)[0m
+[0;32mI (361) touch: MISO forzado a 1 -> lee 1 | forzado a 0 -> lee 0 (no hay corto)[0m
+[0;32mI (362) touch: bit-bang CS=40: Z1=0x000000 Z2=0x7fb000 X=0x7ff800[0m
+[0;32mI (362) touch: Bit-bang: barriendo SCK x MOSI (CS=40 fijo, DO=13 fijo)...[0m
+[0;33mW (364) touch:   >>> SCK=12 MOSI=11 -> Z1=   0 Z2=4088 (estable)[0m
+[0;32mI (994) touch: Bit-bang terminado: 1 parejas SCK/MOSI validas[0m
+[0;32mI (996) st7796: version: 1.5.0[0m
+[0;32mI (996) st7796_general: LCD panel create success, version: 1.5.0[0m
+[0;32mI (1227) display: ST7796S 480x320 listo (SPI 40 MHz, BGR, invert=0)[0m
+[0;32mI (1228) app: ID del LCD por MISO=GPIO13: FF FF FF (err=ESP_OK)[0m
+[0;32mI (1228) touch: SPI crudo: CS=40 DO=13 (comando+datos en una sola transaccion)[0m
+[0;32mI (1229) touch:   2000 kHz modo 0: Z1=0x000018 Z2=0x007F20 X=0x007FF8 Y=0x007160[0m
+[0;32mI (1230) touch:   2000 kHz modo 1: Z1=0x003F60 Z2=0x007FF8 X=0x000000 Y=0x000000[0m
+[0;32mI (1230) touch:   2000 kHz modo 3: Z1=0x000000 Z2=0x007F78 X=0x007FF8 Y=0x0072A0[0m
+[0;32mI (1231) touch:   1000 kHz modo 0: Z1=0x000000 Z2=0x007F18 X=0x007FF8 Y=0x007080[0m
+[0;32mI (1232) touch:    500 kHz modo 0: Z1=0x000068 Z2=0x007FF8 X=0x007FF8 Y=0x007300[0m
+[0;32mI (1232) touch:   pull-up en DO: Z1=0x000000 Z2=0x007FF8 X=0x007FF8 Y=0x007000[0m
+[0;32mI (1233) app: Iniciando touch XPT2046...[0m
+[0;32mI (1234) touch: Calibracion cargada: x[3926..280] y[3994..63] swap=1[0m
+[0;32mI (1234) touch: XPT2046 listo en CS=40 (2000 kHz)[0m
+[0;32mI (1234) app: Auto-test touch: err=0 pressed=0 raw=0,0 z=96[0m
+[0;32mI (1235) app: Arrancando LVGL...[0m
+[0;32mI (1235) ui: held=0 calibrado=1[0m
+[0;32mI (1504) wifi_ui: Credenciales cargadas para "ARSS"[0m
+[0;32mI (1525) pp: pp rom version: e7ae62f[0m
+[0;32mI (1526) net80211: net80211 rom version: e7ae62f[0m
+[0;32mI (1527) ui: LVGL 8.4.0: 480x320, buffer 480x40 px (x2), 20 ms[0m
+[0;32mI (1527) ui: UI lista[0m
+[0;32mI (1527) app: Todo listo. Si mantienes pulsada la pantalla al reiniciar,[0m
+[0;32mI (1527) app: vuelve a abrir la calibracion del touch.[0m
+[0;32mI (1528) wifi:wifi driver task: 3fcd7aa0, prio:23, stack:6656, core=0[0m
+[0;32mI (1532) wifi:wifi firmware version: 0947e8b[0m
+[0;32mI (1533) wifi:wifi certification version: v7.0[0m
+[0;32mI (1533) wifi:config NVS flash: enabled[0m
+[0;32mI (1533) wifi:config nano formatting: disabled[0m
+[0;32mI (1533) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (1534) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (1534) wifi:Init management short buffer num: 32[0m
+[0;32mI (1534) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (1534) wifi:Init static tx FG buffer num: 2[0m
+[0;32mI (1534) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (1535) wifi:Init static rx buffer num: 10[0m
+[0;32mI (1535) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (1536) main_task: Returned from app_main()[0m
+[0;32mI (1536) wifi_init: rx ba win: 6[0m
+[0;32mI (1536) wifi_init: accept mbox: 6[0m
+[0;32mI (1536) wifi_init: tcpip mbox: 32[0m
+[0;32mI (1536) wifi_init: udp mbox: 6[0m
+[0;32mI (1537) wifi_init: tcp mbox: 6[0m
+[0;32mI (1537) wifi_init: tcp tx win: 5760[0m
+[0;32mI (1537) wifi_init: tcp rx win: 5760[0m
+[0;32mI (1537) wifi_init: tcp mss: 1440[0m
+[0;32mI (1537) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (1537) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;33mW (1538) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (1539) phy_init: phy_version 711,97bcf0a2,Aug 25 2025,19:04:10[0m
+[0;32mI (1576) wifi:mode : sta (1c:db:d4:45:56:b0)[0m
+[0;32mI (1576) wifi:enable tsf[0m
+[0;32mI (1577) wifi_ui: WiFi UI lista (estado=ok)[0m
+[0;32mI (1578) clock_ui: Hora restaurada de NVS: 1795928651[0m
+[0;32mI (1579) wifi_ui: Auto-conectando a "ARSS"[0m
+[0;32mI (1580) clock_ui: Hora local inicial: 2026-11-29 01:04[0m
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x8 (TG1WDT_SYS_RST),boot:0x9 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4038b405
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x152c
+load:0x403c8700,len:0xce4
+load:0x403cb700,len:0x2efc
+entry 0x403c8920
+[0;32mI (24) boot: ESP-IDF v5.5.4 2nd stage bootloader[0m
+[0;32mI (24) boot: compile time Nov 27 2026 12:20:21[0m
+[0;32mI (24) boot: Multicore bootloader[0m
+[0;32mI (24) boot: chip revision: v0.2[0m
+[0;32mI (24) boot: efuse block revision: v1.3[0m
+[0;32mI (25) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (25) boot.esp32s3: SPI Mode       : DIO[0m
+[0;32mI (25) boot.esp32s3: SPI Flash Size : 16MB[0m
+[0;33mW (25) boot.esp32s3: PRO CPU has been reset by WDT.[0m
+[0;33mW (25) boot.esp32s3: APP CPU has been reset by WDT.[0m
+[0;32mI (26) boot: Enabling RNG early entropy source...[0m
+[0;32mI (26) boot: Partition Table:[0m
+[0;32mI (26) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (26) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (27) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (27) boot:  2 factory          factory app      00 00 00010000 00177000[0m
+[0;32mI (28) boot: End of partition table[0m
+[0;32mI (28) esp_image: segment 0: paddr=00010020 vaddr=3c0f0020 size=68a8ch (428684) map[0m
+[0;32mI (104) esp_image: segment 1: paddr=00078ab4 vaddr=3fc9b600 size=059a8h ( 22952) load[0m
+[0;32mI (109) esp_image: segment 2: paddr=0007e464 vaddr=40374000 size=01bb4h (  7092) load[0m
+[0;32mI (111) esp_image: segment 3: paddr=00080020 vaddr=42000020 size=eb954h (964948) map[0m
+[0;32mI (281) esp_image: segment 4: paddr=0016b97c vaddr=40375bb4 size=159ach ( 88492) load[0m
+[0;32mI (301) esp_image: segment 5: paddr=00181330 vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (311) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (311) boot: Disabling RNG early entropy source...[0m
+[0;32mI (312) cpu_start: Multicore app[0m
+[0;32mI (322) cpu_start: Pro cpu start user code[0m
+[0;32mI (322) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (322) app_init: Application information:[0m
+[0;32mI (322) app_init: Project name:     TFT480x320[0m
+[0;32mI (322) app_init: App version:      1[0m
+[0;32mI (322) app_init: Compile time:     Nov 29 2026 00:17:00[0m
+[0;32mI (322) app_init: ELF file SHA256:  950e5cf51...[0m
+[0;32mI (323) app_init: ESP-IDF:          v5.5.4[0m
+[0;32mI (323) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (323) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (323) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (323) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (324) heap_init: At 3FCAA690 len 0003F080 (252 KiB): RAM[0m
+[0;32mI (324) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (324) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (324) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM[0m
+[0;32mI (325) spi_flash: detected chip: boya[0m
+[0;32mI (325) spi_flash: flash io: dio[0m
+[0;32mI (326) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (326) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (327) main_task: Started on CPU0[0m
+[0;32mI (328) main_task: Calling app_main()[0m
+[0;32mI (340) app: Iniciando pantalla ST7796S...[0m
+[0;32mI (341) touch: Enfoque bit-bang: CS=40 SCK=12 MOSI=11 DO=13[0m
+[0;32mI (342) touch:   normal   Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (342) touch:   normal   Z2: 0x7FB000 / 0x7FC800  ->  4086 / 4089[0m
+[0;32mI (343) touch:   normal   X : 0x7FF800 / 0x379000  ->  4095 / 1778[0m
+[0;32mI (344) touch:   normal   Y : 0x6D2800 / 0x71C000  ->  3493 / 3640[0m
+[0;32mI (345) touch:   pull-up  Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (345) touch:   pull-up  Z2: 0x7FD000 / 0x7FC800  ->  4090 / 4089[0m
+[0;32mI (346) touch:   pull-up  X : 0x7FF800 / 0x378000  ->  4095 / 1776[0m
+[0;32mI (347) touch:   pull-up  Y : 0x6D3000 / 0x71A000  ->  3494 / 3636[0m
+[0;32mI (348) touch:   pull-dn  Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (348) touch:   pull-dn  Z2: 0x7FC000 / 0x7FC800  ->  4088 / 4089[0m
+[0;32mI (349) touch:   pull-dn  X : 0x7FF800 / 0x36F000  ->  4095 / 1758[0m
+[0;32mI (350) touch:   pull-dn  Y : 0x6D2000 / 0x716800  ->  3492 / 3629[0m
+[0;32mI (351) touch:   swap clk Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (352) touch:   swap clk Z2: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (352) touch:   swap clk X : 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (353) touch:   swap clk Y : 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (357) touch: MISO (GPIO13): pull-up=1 pull-down=0 -> pin libre (nada lo esta sosteniendo)[0m
+[0;32mI (361) touch: MISO forzado a 1 -> lee 1 | forzado a 0 -> lee 0 (no hay corto)[0m
+[0;32mI (362) touch: bit-bang CS=40: Z1=0x000000 Z2=0x7fc000 X=0x7ff800[0m
+[0;32mI (362) touch: Bit-bang: barriendo SCK x MOSI (CS=40 fijo, DO=13 fijo)...[0m
+[0;33mW (364) touch:   >>> SCK=12 MOSI=11 -> Z1=   0 Z2=4082 (estable)[0m
+[0;32mI (994) touch: Bit-bang terminado: 1 parejas SCK/MOSI validas[0m
+[0;32mI (996) st7796: version: 1.5.0[0m
+[0;32mI (996) st7796_general: LCD panel create success, version: 1.5.0[0m
+[0;32mI (1227) display: ST7796S 480x320 listo (SPI 40 MHz, BGR, invert=0)[0m
+[0;32mI (1228) app: ID del LCD por MISO=GPIO13: FF FF FF (err=ESP_OK)[0m
+[0;32mI (1228) touch: SPI crudo: CS=40 DO=13 (comando+datos en una sola transaccion)[0m
+[0;32mI (1229) touch:   2000 kHz modo 0: Z1=0x000008 Z2=0x007FE8 X=0x007FF8 Y=0x007170[0m
+[0;32mI (1230) touch:   2000 kHz modo 1: Z1=0x003F8C Z2=0x007FF8 X=0x000000 Y=0x000000[0m
+[0;32mI (1230) touch:   2000 kHz modo 3: Z1=0x000000 Z2=0x007F40 X=0x007FF8 Y=0x007190[0m
+[0;32mI (1231) touch:   1000 kHz modo 0: Z1=0x000010 Z2=0x007FF8 X=0x007FF8 Y=0x0070F8[0m
+[0;32mI (1232) touch:    500 kHz modo 0: Z1=0x000000 Z2=0x007F40 X=0x007FF8 Y=0x007000[0m
+[0;32mI (1232) touch:   pull-up en DO: Z1=0x000008 Z2=0x007F00 X=0x007FF8 Y=0x007548[0m
+[0;32mI (1233) app: Iniciando touch XPT2046...[0m
+[0;32mI (1234) touch: Calibracion cargada: x[3926..280] y[3994..63] swap=1[0m
+[0;32mI (1234) touch: XPT2046 listo en CS=40 (2000 kHz)[0m
+[0;32mI (1234) app: Auto-test touch: err=0 pressed=0 raw=0,0 z=57[0m
+[0;32mI (1235) app: Arrancando LVGL...[0m
+[0;32mI (1235) ui: held=0 calibrado=1[0m
+[0;32mI (1504) wifi_ui: Credenciales cargadas para "ARSS"[0m
+[0;32mI (1526) pp: pp rom version: e7ae62f[0m
+[0;32mI (1526) net80211: net80211 rom version: e7ae62f[0m
+[0;32mI (1527) ui: LVGL 8.4.0: 480x320, buffer 480x40 px (x2), 20 ms[0m
+[0;32mI (1527) ui: UI lista[0m
+[0;32mI (1527) app: Todo listo. Si mantienes pulsada la pantalla al reiniciar,[0m
+[0;32mI (1528) wifi:wifi driver task: 3fcd7aa0, prio:23, stack:6656, core=0[0m
+[0;32mI (1532) wifi:wifi firmware version: 0947e8b[0m
+[0;32mI (1533) wifi:wifi certification version: v7.0[0m
+[0;32mI (1533) wifi:config NVS flash: enabled[0m
+[0;32mI (1533) wifi:config nano formatting: disabled[0m
+[0;32mI (1533) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (1534) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (1534) wifi:Init management short buffer num: 32[0m
+[0;32mI (1534) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (1535) wifi:Init static tx FG buffer num: 2[0m
+[0;32mI (1535) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (1535) wifi:Init static rx buffer num: 10[0m
+[0;32mI (1535) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (1536) app: vuelve a abrir la calibracion del touch.[0m
+[0;32mI (1536) wifi_init: rx ba win: 6[0m
+[0;32mI (1537) wifi_init: accept mbox: 6[0m
+[0;32mI (1537) wifi_init: tcpip mbox: 32[0m
+[0;32mI (1537) wifi_init: udp mbox: 6[0m
+[0;32mI (1537) wifi_init: tcp mbox: 6[0m
+[0;32mI (1537) wifi_init: tcp tx win: 5760[0m
+[0;32mI (1537) wifi_init: tcp rx win: 5760[0m
+[0;32mI (1538) wifi_init: tcp mss: 1440[0m
+[0;32mI (1538) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (1538) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;33mW (1538) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (1539) main_task: Returned from app_main()[0m
+[0;32mI (1539) phy_init: phy_version 711,97bcf0a2,Aug 25 2025,19:04:10[0m
+[0;32mI (1597) wifi:mode : sta (1c:db:d4:45:56:b0)[0m
+[0;32mI (1597) wifi:enable tsf[0m
+[0;32mI (1598) wifi_ui: WiFi UI lista (estado=ok)[0m
+[0;32mI (1599) clock_ui: Hora restaurada de NVS: 1795928651[0m
+[0;32mI (1600) wifi_ui: Auto-conectando a "ARSS"[0m
+[0;32mI (1601) clock_ui: Hora local inicial: 2026-11-29 01:04[0m
+E BOD: Brownout detector was triggered
+
+
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x3 (RTC_SW_SYS_RST),boot:0x9 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40376782
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x152c
+load:0x403c8700,len:0xce4
+load:0x403cb700,len:0x2efc
+entry 0x403c8920
+[0;32mI (24) boot: ESP-IDF v5.5.4 2nd stage bootloader[0m
+[0;32mI (24) boot: compile time Nov 27 2026 12:20:21[0m
+[0;32mI (24) boot: Multicore bootloader[0m
+[0;32mI (24) boot: chip revision: v0.2[0m
+[0;32mI (24) boot: efuse block revision: v1.3[0m
+[0;32mI (25) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (25) boot.esp32s3: SPI Mode       : DIO[0m
+[0;32mI (25) boot.esp32s3: SPI Flash Size : 16MB[0m
+[0;32mI (25) boot: Enabling RNG early entropy source...[0m
+[0;32mI (26) boot: Partition Table:[0m
+[0;32mI (26) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (26) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (26) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (27) boot:  2 factory          factory app      00 00 00010000 00177000[0m
+[0;32mI (27) boot: End of partition table[0m
+[0;32mI (27) esp_image: segment 0: paddr=00010020 vaddr=3c0f0020 size=68a8ch (428684) map[0m
+[0;32mI (103) esp_image: segment 1: paddr=00078ab4 vaddr=3fc9b600 size=059a8h ( 22952) load[0m
+[0;32mI (109) esp_image: segment 2: paddr=0007e464 vaddr=40374000 size=01bb4h (  7092) load[0m
+[0;32mI (110) esp_image: segment 3: paddr=00080020 vaddr=42000020 size=eb954h (964948) map[0m
+[0;32mI (281) esp_image: segment 4: paddr=0016b97c vaddr=40375bb4 size=159ach ( 88492) load[0m
+[0;32mI (300) esp_image: segment 5: paddr=00181330 vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (310) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (310) boot: Disabling RNG early entropy source...[0m
+[0;32mI (311) cpu_start: Multicore app[0m
+[0;32mI (321) cpu_start: Pro cpu start user code[0m
+[0;32mI (321) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (321) app_init: Application information:[0m
+[0;32mI (321) app_init: Project name:     TFT480x320[0m
+[0;32mI (322) app_init: App version:      1[0m
+[0;32mI (322) app_init: Compile time:     Nov 29 2026 00:17:00[0m
+[0;32mI (322) app_init: ELF file SHA256:  950e5cf51...[0m
+[0;32mI (322) app_init: ESP-IDF:          v5.5.4[0m
+[0;32mI (322) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (322) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (323) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (323) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (323) heap_init: At 3FCAA690 len 0003F080 (252 KiB): RAM[0m
+[0;32mI (323) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (323) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (324) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM[0m
+[0;32mI (325) spi_flash: detected chip: boya[0m
+[0;32mI (325) spi_flash: flash io: dio[0m
+[0;32mI (325) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (326) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (327) main_task: Started on CPU0[0m
+[0;32mI (328) main_task: Calling app_main()[0m
+[0;32mI (340) app: Iniciando pantalla ST7796S...[0m
+[0;32mI (341) touch: Enfoque bit-bang: CS=40 SCK=12 MOSI=11 DO=13[0m
+[0;32mI (342) touch:   normal   Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (342) touch:   normal   Z2: 0x7FB800 / 0x7FC800  ->  4087 / 4089[0m
+[0;32mI (343) touch:   normal   X : 0x7FF800 / 0x378800  ->  4095 / 1777[0m
+[0;32mI (344) touch:   normal   Y : 0x6D2000 / 0x719000  ->  3492 / 3634[0m
+[0;32mI (345) touch:   pull-up  Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (345) touch:   pull-up  Z2: 0x7FC000 / 0x7FC800  ->  4088 / 4089[0m
+[0;32mI (346) touch:   pull-up  X : 0x7FF800 / 0x371800  ->  4095 / 1763[0m
+[0;32mI (347) touch:   pull-up  Y : 0x6D1800 / 0x716000  ->  3491 / 3628[0m
+[0;32mI (348) touch:   pull-dn  Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (348) touch:   pull-dn  Z2: 0x7FC000 / 0x7FC800  ->  4088 / 4089[0m
+[0;32mI (349) touch:   pull-dn  X : 0x7FF800 / 0x378000  ->  4095 / 1776[0m
+[0;32mI (350) touch:   pull-dn  Y : 0x6D8000 / 0x718800  ->  3504 / 3633[0m
+[0;32mI (351) touch:   swap clk Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (351) touch:   swap clk Z2: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (352) touch:   swap clk X : 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (353) touch:   swap clk Y : 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (357) touch: MISO (GPIO13): pull-up=1 pull-down=0 -> pin libre (nada lo esta sosteniendo)[0m
+[0;32mI (361) touch: MISO forzado a 1 -> lee 1 | forzado a 0 -> lee 0 (no hay corto)[0m
+[0;32mI (362) touch: bit-bang CS=40: Z1=0x000000 Z2=0x7fc000 X=0x7ff800[0m
+[0;32mI (362) touch: Bit-bang: barriendo SCK x MOSI (CS=40 fijo, DO=13 fijo)...[0m
+[0;33mW (364) touch:   >>> SCK=12 MOSI=11 -> Z1=   0 Z2=4088 (estable)[0m
+[0;32mI (994) touch: Bit-bang terminado: 1 parejas SCK/MOSI validas[0m
+[0;32mI (996) st7796: version: 1.5.0[0m
+[0;32mI (996) st7796_general: LCD panel create success, version: 1.5.0[0m
+[0;32mI (1227) display: ST7796S 480x320 listo (SPI 40 MHz, BGR, invert=0)[0m
+[0;32mI (1228) app: ID del LCD por MISO=GPIO13: FF FF FF (err=ESP_OK)[0m
+[0;32mI (1228) touch: SPI crudo: CS=40 DO=13 (comando+datos en una sola transaccion)[0m
+[0;32mI (1229) touch:   2000 kHz modo 0: Z1=0x000020 Z2=0x007F20 X=0x007FF8 Y=0x007190[0m
+[0;32mI (1230) touch:   2000 kHz modo 1: Z1=0x003F50 Z2=0x007FF8 X=0x000000 Y=0x000000[0m
+[0;32mI (1230) touch:   2000 kHz modo 3: Z1=0x000000 Z2=0x007F40 X=0x007FF8 Y=0x0071A0[0m
+[0;32mI (1231) touch:   1000 kHz modo 0: Z1=0x000010 Z2=0x007FF8 X=0x007FF8 Y=0x007108[0m
+[0;32mI (1232) touch:    500 kHz modo 0: Z1=0x000000 Z2=0x007FF8 X=0x007FF8 Y=0x007140[0m
+[0;32mI (1232) touch:   pull-up en DO: Z1=0x000000 Z2=0x007EE0 X=0x007FF8 Y=0x007180[0m
+[0;32mI (1233) app: Iniciando touch XPT2046...[0m
+[0;32mI (1234) touch: Calibracion cargada: x[3926..280] y[3994..63] swap=1[0m
+[0;32mI (1234) touch: XPT2046 listo en CS=40 (2000 kHz)[0m
+[0;32mI (1234) app: Auto-test touch: err=0 pressed=0 raw=0,0 z=36[0m
+[0;32mI (1235) app: Arrancando LVGL...[0m
+[0;32mI (1235) ui: held=0 calibrado=1[0m
+[0;32mI (1504) wifi_ui: Credenciales cargadas para "ARSS"[0m
+[0;32mI (1526) pp: pp rom version: e7ae62f[0m
+[0;32mI (1526) net80211: net80211 rom version: e7ae62f[0m
+[0;32mI (1527) ui: LVGL 8.4.0: 480x320, buffer 480x40 px (x2), 20 ms[0m
+[0;32mI (1527) ui: UI lista[0m
+[0;32mI (1528) wifi:wifi driver task: 3fcd7aa0, prio:23, stack:6656, core=0[0m
+[0;32mI (1532) wifi:wifi firmware version: 0947e8b[0m
+[0;32mI (1533) wifi:wifi certification version: v7.0[0m
+[0;32mI (1533) wifi:config NVS flash: enabled[0m
+[0;32mI (1533) wifi:config nano formatting: disabled[0m
+[0;32mI (1533) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (1534) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (1534) wifi:Init management short buffer num: 32[0m
+[0;32mI (1534) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (1534) wifi:Init static tx FG buffer num: 2[0m
+[0;32mI (1534) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (1535) wifi:Init static rx buffer num: 10[0m
+[0;32mI (1535) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (1536) app: Todo listo. Si mantienes pulsada la pantalla al reiniciar,[0m
+[0;32mI (1536) wifi_init: rx ba win: 6[0m
+[0;32mI (1536) wifi_init: accept mbox: 6[0m
+[0;32mI (1536) wifi_init: tcpip mbox: 32[0m
+[0;32mI (1537) wifi_init: udp mbox: 6[0m
+[0;32mI (1537) wifi_init: tcp mbox: 6[0m
+[0;32mI (1537) wifi_init: tcp tx win: 5760[0m
+[0;32mI (1537) wifi_init: tcp rx win: 5760[0m
+[0;32mI (1537) wifi_init: tcp mss: 1440[0m
+[0;32mI (1537) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (1537) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;33mW (1538) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (1538) app: vuelve a abrir la calibracion del touch.[0m
+[0;32mI (1539) phy_init: phy_version 711,97bcf0a2,Aug 25 2025,19:04:10[0m
+[0;32mI (1575) wifi:mode : sta (1c:db:d4:45:56:b0)[0m
+[0;32mI (1576) wifi:enable tsf[0m
+[0;32mI (1576) wifi_ui: WiFi UI lista (estado=ok)[0m
+[0;32mI (1578) clock_ui: Hora restaurada de NVS: 1795928651[0m
+[0;32mI (1578) wifi_ui: Auto-conectando a "ARSS"[0m
+[0;32mI (1579) clock_ui: Hora local inicial: 2026-11-29 01:04[0m
+[0;32mI (1578) main_task: Returned from app_main()[0m
+E BOD: Brownout detector was triggered
+
+
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x3 (RTC_SW_SYS_RST),boot:0x9 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40376782
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x152c
+load:0x403c8700,len:0xce4
+load:0x403cb700,len:0x2efc
+entry 0x403c8920
+[0;32mI (24) boot: ESP-IDF v5.5.4 2nd stage bootloader[0m
+[0;32mI (24) boot: compile time Nov 27 2026 12:20:21[0m
+[0;32mI (24) boot: Multicore bootloader[0m
+[0;32mI (24) boot: chip revision: v0.2[0m
+[0;32mI (24) boot: efuse block revision: v1.3[0m
+[0;32mI (25) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (25) boot.esp32s3: SPI Mode       : DIO[0m
+[0;32mI (25) boot.esp32s3: SPI Flash Size : 16MB[0m
+[0;32mI (25) boot: Enabling RNG early entropy source...[0m
+[0;32mI (25) boot: Partition Table:[0m
+[0;32mI (25) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (26) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (26) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (27) boot:  2 factory          factory app      00 00 00010000 00177000[0m
+[0;32mI (27) boot: End of partition table[0m
+[0;32mI (27) esp_image: segment 0: paddr=00010020 vaddr=3c0f0020 size=68a8ch (428684) map[0m
+[0;32mI (103) esp_image: segment 1: paddr=00078ab4 vaddr=3fc9b600 size=059a8h ( 22952) load[0m
+[0;32mI (108) esp_image: segment 2: paddr=0007e464 vaddr=40374000 size=01bb4h (  7092) load[0m
+[0;32mI (110) esp_image: segment 3: paddr=00080020 vaddr=42000020 size=eb954h (964948) map[0m
+[0;32mI (281) esp_image: segment 4: paddr=0016b97c vaddr=40375bb4 size=159ach ( 88492) load[0m
+[0;32mI (300) esp_image: segment 5: paddr=00181330 vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (310) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (310) boot: Disabling RNG early entropy source...[0m
+[0;32mI (311) cpu_start: Multicore app[0m
+[0;32mI (321) cpu_start: Pro cpu start user code[0m
+[0;32mI (321) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (321) app_init: Application information:[0m
+[0;32mI (321) app_init: Project name:     TFT480x320[0m
+[0;32mI (321) app_init: App version:      1[0m
+[0;32mI (322) app_init: Compile time:     Nov 29 2026 00:17:00[0m
+[0;32mI (322) app_init: ELF file SHA256:  950e5cf51...[0m
+[0;32mI (322) app_init: ESP-IDF:          v5.5.4[0m
+[0;32mI (322) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (322) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (322) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (323) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (323) heap_init: At 3FCAA690 len 0003F080 (252 KiB): RAM[0m
+[0;32mI (323) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (323) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (323) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM[0m
+[0;32mI (325) spi_flash: detected chip: boya[0m
+[0;32mI (325) spi_flash: flash io: dio[0m
+[0;32mI (325) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (326) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (326) main_task: Started on CPU0[0m
+[0;32mI (327) main_task: Calling app_main()[0m
+[0;32mI (339) app: Iniciando pantalla ST7796S...[0m
+[0;32mI (340) touch: Enfoque bit-bang: CS=40 SCK=12 MOSI=11 DO=13[0m
+[0;32mI (341) touch:   normal   Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (341) touch:   normal   Z2: 0x7FC000 / 0x7FC800  ->  4088 / 4089[0m
+[0;32mI (342) touch:   normal   X : 0x7FF800 / 0x37A000  ->  4095 / 1780[0m
+[0;32mI (343) touch:   normal   Y : 0x6D1000 / 0x719800  ->  3490 / 3635[0m
+[0;32mI (344) touch:   pull-up  Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (344) touch:   pull-up  Z2: 0x7FC000 / 0x7FC800  ->  4088 / 4089[0m
+[0;32mI (345) touch:   pull-up  X : 0x7FF800 / 0x371000  ->  4095 / 1762[0m
+[0;32mI (346) touch:   pull-up  Y : 0x6D2800 / 0x717800  ->  3493 / 3631[0m
+[0;32mI (347) touch:   pull-dn  Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (348) touch:   pull-dn  Z2: 0x7FC000 / 0x7FC800  ->  4088 / 4089[0m
+[0;32mI (348) touch:   pull-dn  X : 0x7FF800 / 0x37A000  ->  4095 / 1780[0m
+[0;32mI (349) touch:   pull-dn  Y : 0x6D0000 / 0x718800  ->  3488 / 3633[0m
+[0;32mI (350) touch:   swap clk Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (351) touch:   swap clk Z2: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (351) touch:   swap clk X : 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (352) touch:   swap clk Y : 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (356) touch: MISO (GPIO13): pull-up=1 pull-down=0 -> pin libre (nada lo esta sosteniendo)[0m
+[0;32mI (360) touch: MISO forzado a 1 -> lee 1 | forzado a 0 -> lee 0 (no hay corto)[0m
+[0;32mI (361) touch: bit-bang CS=40: Z1=0x000000 Z2=0x7fc000 X=0x7ff800[0m
+[0;32mI (361) touch: Bit-bang: barriendo SCK x MOSI (CS=40 fijo, DO=13 fijo)...[0m
+[0;33mW (363) touch:   >>> SCK=12 MOSI=11 -> Z1=   0 Z2=4088 (estable)[0m
+[0;32mI (993) touch: Bit-bang terminado: 1 parejas SCK/MOSI validas[0m
+[0;32mI (995) st7796: version: 1.5.0[0m
+[0;32mI (995) st7796_general: LCD panel create success, version: 1.5.0[0m
+[0;32mI (1226) display: ST7796S 480x320 listo (SPI 40 MHz, BGR, invert=0)[0m
+[0;32mI (1227) app: ID del LCD por MISO=GPIO13: FF FF FF (err=ESP_OK)[0m
+[0;32mI (1227) touch: SPI crudo: CS=40 DO=13 (comando+datos en una sola transaccion)[0m
+[0;32mI (1228) touch:   2000 kHz modo 0: Z1=0x000000 Z2=0x007F60 X=0x007FF8 Y=0x0071D0[0m
+[0;32mI (1229) touch:   2000 kHz modo 1: Z1=0x003F9C Z2=0x007FF8 X=0x000000 Y=0x000000[0m
+[0;32mI (1229) touch:   2000 kHz modo 3: Z1=0x000000 Z2=0x007FF8 X=0x007FF8 Y=0x007878[0m
+[0;32mI (1230) touch:   1000 kHz modo 0: Z1=0x000000 Z2=0x007F20 X=0x007FF8 Y=0x007080[0m
+[0;32mI (1231) touch:    500 kHz modo 0: Z1=0x000000 Z2=0x007FF8 X=0x007FF8 Y=0x006FF8[0m
+[0;32mI (1231) touch:   pull-up en DO: Z1=0x000008 Z2=0x007FE0 X=0x007FF8 Y=0x0071F8[0m
+[0;32mI (1232) app: Iniciando touch XPT2046...[0m
+[0;32mI (1233) touch: Calibracion cargada: x[3926..280] y[3994..63] swap=1[0m
+[0;32mI (1233) touch: XPT2046 listo en CS=40 (2000 kHz)[0m
+[0;32mI (1233) app: Auto-test touch: err=0 pressed=0 raw=0,0 z=19[0m
+[0;32mI (1234) app: Arrancando LVGL...[0m
+[0;32mI (1234) ui: held=0 calibrado=1[0m
+[0;32mI (1503) wifi_ui: Credenciales cargadas para "ARSS"[0m
+[0;32mI (1524) pp: pp rom version: e7ae62f[0m
+[0;32mI (1525) net80211: net80211 rom version: e7ae62f[0m
+[0;32mI (1526) ui: LVGL 8.4.0: 480x320, buffer 480x40 px (x2), 20 ms[0m
+[0;32mI (1526) ui: UI lista[0m
+[0;32mI (1526) app: Todo listo. Si mantienes pulsada la pantalla al reiniciar,[0m
+[0;32mI (1526) app: vuelve a abrir la calibracion del touch.[0m
+[0;32mI (1527) wifi:wifi driver task: 3fcd7aa0, prio:23, stack:6656, core=0[0m
+[0;32mI (1531) wifi:wifi firmware version: 0947e8b[0m
+[0;32mI (1531) wifi:wifi certification version: v7.0[0m
+[0;32mI (1532) wifi:config NVS flash: enabled[0m
+[0;32mI (1532) wifi:config nano formatting: disabled[0m
+[0;32mI (1532) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (1532) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (1533) wifi:Init management short buffer num: 32[0m
+[0;32mI (1533) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (1533) wifi:Init static tx FG buffer num: 2[0m
+[0;32mI (1533) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (1534) wifi:Init static rx buffer num: 10[0m
+[0;32mI (1534) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (1526) main_task: Returned from app_main()[0m
+[0;32mI (1535) wifi_init: rx ba win: 6[0m
+[0;32mI (1535) wifi_init: accept mbox: 6[0m
+[0;32mI (1535) wifi_init: tcpip mbox: 32[0m
+[0;32mI (1535) wifi_init: udp mbox: 6[0m
+[0;32mI (1535) wifi_init: tcp mbox: 6[0m
+[0;32mI (1536) wifi_init: tcp tx win: 5760[0m
+[0;32mI (1536) wifi_init: tcp rx win: 5760[0m
+[0;32mI (1536) wifi_init: tcp mss: 1440[0m
+[0;32mI (1536) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (1536) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;33mW (1537) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (1537) phy_init: phy_version 711,97bcf0a2,Aug 25 2025,19:04:10[0m
+[0;32mI (1574) wifi:mode : sta (1c:db:d4:45:56:b0)[0m
+[0;32mI (1574) wifi:enable tsf[0m
+[0;32mI (1575) wifi_ui: WiFi UI lista (estado=ok)[0m
+[0;32mI (1577) clock_ui: Hora restaurada de NVS: 1795928651[0m
+[0;32mI (1577) wifi_ui: Auto-conectando a "ARSS"[0m
+[0;32mI (1578) clock_ui: Hora local inicial: 2026-11-29 01:04[0m
+E BOD: Brownout detector was triggered
+
+
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x3 (RTC_SW_SYS_RST),boot:0x9 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40376782
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x152c
+load:0x403c8700,len:0xce4
+load:0x403cb700,len:0x2efc
+entry 0x403c8920
+[0;32mI (24) boot: ESP-IDF v5.5.4 2nd stage bootloader[0m
+[0;32mI (24) boot: compile time Nov 27 2026 12:20:21[0m
+[0;32mI (24) boot: Multicore bootloader[0m
+[0;32mI (24) boot: chip revision: v0.2[0m
+[0;32mI (24) boot: efuse block revision: v1.3[0m
+[0;32mI (25) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (25) boot.esp32s3: SPI Mode       : DIO[0m
+[0;32mI (25) boot.esp32s3: SPI Flash Size : 16MB[0m
+[0;32mI (25) boot: Enabling RNG early entropy source...[0m
+[0;32mI (26) boot: Partition Table:[0m
+[0;32mI (26) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (26) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (26) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (27) boot:  2 factory          factory app      00 00 00010000 00177000[0m
+[0;32mI (27) boot: End of partition table[0m
+[0;32mI (27) esp_image: segment 0: paddr=00010020 vaddr=3c0f0020 size=68a8ch (428684) map[0m
+[0;32mI (103) esp_image: segment 1: paddr=00078ab4 vaddr=3fc9b600 size=059a8h ( 22952) load[0m
+[0;32mI (109) esp_image: segment 2: paddr=0007e464 vaddr=40374000 size=01bb4h (  7092) load[0m
+[0;32mI (110) esp_image: segment 3: paddr=00080020 vaddr=42000020 size=eb954h (964948) map[0m
+[0;32mI (281) esp_image: segment 4: paddr=0016b97c vaddr=40375bb4 size=159ach ( 88492) load[0m
+[0;32mI (300) esp_image: segment 5: paddr=00181330 vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (310) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (310) boot: Disabling RNG early entropy source...[0m
+[0;32mI (311) cpu_start: Multicore app[0m
+[0;32mI (321) cpu_start: Pro cpu start user code[0m
+[0;32mI (321) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (321) app_init: Application information:[0m
+[0;32mI (321) app_init: Project name:     TFT480x320[0m
+[0;32mI (322) app_init: App version:      1[0m
+[0;32mI (322) app_init: Compile time:     Nov 29 2026 00:17:00[0m
+[0;32mI (322) app_init: ELF file SHA256:  950e5cf51...[0m
+[0;32mI (322) app_init: ESP-IDF:          v5.5.4[0m
+[0;32mI (322) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (322) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (323) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (323) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (323) heap_init: At 3FCAA690 len 0003F080 (252 KiB): RAM[0m
+[0;32mI (323) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (323) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (324) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM[0m
+[0;32mI (325) spi_flash: detected chip: boya[0m
+[0;32mI (325) spi_flash: flash io: dio[0m
+[0;32mI (325) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (326) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (327) main_task: Started on CPU0[0m
+[0;32mI (328) main_task: Calling app_main()[0m
+[0;32mI (340) app: Iniciando pantalla ST7796S...[0m
+[0;32mI (341) touch: Enfoque bit-bang: CS=40 SCK=12 MOSI=11 DO=13[0m
+[0;32mI (342) touch:   normal   Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (342) touch:   normal   Z2: 0x7FC000 / 0x7FC800  ->  4088 / 4089[0m
+[0;32mI (343) touch:   normal   X : 0x7FF800 / 0x380800  ->  4095 / 1793[0m
+[0;32mI (344) touch:   normal   Y : 0x6D5800 / 0x71D800  ->  3499 / 3643[0m
+[0;32mI (345) touch:   pull-up  Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (345) touch:   pull-up  Z2: 0x7FB800 / 0x7FC800  ->  4087 / 4089[0m
+[0;32mI (346) touch:   pull-up  X : 0x7FF800 / 0x37D000  ->  4095 / 1786[0m
+[0;32mI (347) touch:   pull-up  Y : 0x6D1800 / 0x719000  ->  3491 / 3634[0m
+[0;32mI (348) touch:   pull-dn  Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (348) touch:   pull-dn  Z2: 0x7FC000 / 0x7FC800  ->  4088 / 4089[0m
+[0;32mI (349) touch:   pull-dn  X : 0x7FF800 / 0x36F000  ->  4095 / 1758[0m
+[0;32mI (350) touch:   pull-dn  Y : 0x6D3000 / 0x718000  ->  3494 / 3632[0m
+[0;32mI (351) touch:   swap clk Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (351) touch:   swap clk Z2: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (352) touch:   swap clk X : 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (353) touch:   swap clk Y : 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (357) touch: MISO (GPIO13): pull-up=1 pull-down=0 -> pin libre (nada lo esta sosteniendo)[0m
+[0;32mI (361) touch: MISO forzado a 1 -> lee 1 | forzado a 0 -> lee 0 (no hay corto)[0m
+[0;32mI (362) touch: bit-bang CS=40: Z1=0x000000 Z2=0x7fc000 X=0x7ff800[0m
+[0;32mI (362) touch: Bit-bang: barriendo SCK x MOSI (CS=40 fijo, DO=13 fijo)...[0m
+[0;33mW (364) touch:   >>> SCK=12 MOSI=11 -> Z1=   0 Z2=4090 (estable)[0m
+[0;32mI (994) touch: Bit-bang terminado: 1 parejas SCK/MOSI validas[0m
+[0;32mI (996) st7796: version: 1.5.0[0m
+[0;32mI (996) st7796_general: LCD panel create success, version: 1.5.0[0m
+[0;32mI (1227) display: ST7796S 480x320 listo (SPI 40 MHz, BGR, invert=0)[0m
+[0;32mI (1228) app: ID del LCD por MISO=GPIO13: FF FF FF (err=ESP_OK)[0m
+[0;32mI (1228) touch: SPI crudo: CS=40 DO=13 (comando+datos en una sola transaccion)[0m
+[0;32mI (1229) touch:   2000 kHz modo 0: Z1=0x000008 Z2=0x007F20 X=0x007FF8 Y=0x007180[0m
+[0;32mI (1230) touch:   2000 kHz modo 1: Z1=0x003F5C Z2=0x007FF8 X=0x000000 Y=0x000000[0m
+[0;32mI (1230) touch:   2000 kHz modo 3: Z1=0x000000 Z2=0x007F60 X=0x007FF8 Y=0x0071E0[0m
+[0;32mI (1231) touch:   1000 kHz modo 0: Z1=0x000000 Z2=0x007F80 X=0x007FF8 Y=0x0071F8[0m
+[0;32mI (1232) touch:    500 kHz modo 0: Z1=0x000000 Z2=0x007FE0 X=0x007FF8 Y=0x007000[0m
+[0;32mI (1233) touch:   pull-up en DO: Z1=0x000000 Z2=0x007F00 X=0x007FF8 Y=0x0071C0[0m
+[0;32mI (1233) app: Iniciando touch XPT2046...[0m
+[0;32mI (1234) touch: Calibracion cargada: x[3926..280] y[3994..63] swap=1[0m
+[0;32mI (1234) touch: XPT2046 listo en CS=40 (2000 kHz)[0m
+[0;32mI (1235) app: Auto-test touch: err=0 pressed=0 raw=0,0 z=85[0m
+[0;32mI (1235) app: Arrancando LVGL...[0m
+[0;32mI (1235) ui: held=0 calibrado=1[0m
+[0;32mI (1504) wifi_ui: Credenciales cargadas para "ARSS"[0m
+[0;32mI (1525) pp: pp rom version: e7ae62f[0m
+[0;32mI (1526) net80211: net80211 rom version: e7ae62f[0m
+[0;32mI (1527) ui: LVGL 8.4.0: 480x320, buffer 480x40 px (x2), 20 ms[0m
+[0;32mI (1527) ui: UI lista[0m
+[0;32mI (1527) app: Todo listo. Si mantienes pulsada la pantalla al reiniciar,[0m
+[0;32mI (1528) wifi:wifi driver task: 3fcd7aa0, prio:23, stack:6656, core=0[0m
+[0;32mI (1532) wifi:wifi firmware version: 0947e8b[0m
+[0;32mI (1533) wifi:wifi certification version: v7.0[0m
+[0;32mI (1533) wifi:config NVS flash: enabled[0m
+[0;32mI (1533) wifi:config nano formatting: disabled[0m
+[0;32mI (1533) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (1534) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (1534) wifi:Init management short buffer num: 32[0m
+[0;32mI (1534) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (1534) wifi:Init static tx FG buffer num: 2[0m
+[0;32mI (1534) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (1535) wifi:Init static rx buffer num: 10[0m
+[0;32mI (1535) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (1536) app: vuelve a abrir la calibracion del touch.[0m
+[0;32mI (1536) wifi_init: rx ba win: 6[0m
+[0;32mI (1536) wifi_init: accept mbox: 6[0m
+[0;32mI (1536) wifi_init: tcpip mbox: 32[0m
+[0;32mI (1536) wifi_init: udp mbox: 6[0m
+[0;32mI (1537) wifi_init: tcp mbox: 6[0m
+[0;32mI (1537) wifi_init: tcp tx win: 5760[0m
+[0;32mI (1537) wifi_init: tcp rx win: 5760[0m
+[0;32mI (1537) wifi_init: tcp mss: 1440[0m
+[0;32mI (1537) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (1537) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;33mW (1538) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (1538) main_task: Returned from app_main()[0m
+[0;32mI (1539) phy_init: phy_version 711,97bcf0a2,Aug 25 2025,19:04:10[0m
+[0;32mI (1576) wifi:mode : sta (1c:db:d4:45:56:b0)[0m
+[0;32mI (1577) wifi:enable tsf[0m
+[0;32mI (1578) wifi_ui: WiFi UI lista (estado=ok)[0m
+[0;32mI (1579) clock_ui: Hora restaurada de NVS: 1795928651[0m
+[0;32mI (1580) wifi_ui: Auto-conectando a "ARSS"[0m
+[0;32mI (1580) clock_ui: Hora local inicial: 2026-11-29 01:04[0m
+E BOD: Brownout detector was triggered
+
+
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x3 (RTC_SW_SYS_RST),boot:0x9 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40376782
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x152c
+load:0x403c8700,len:0xce4
+load:0x403cb700,len:0x2efc
+entry 0x403c8920
+[0;32mI (24) boot: ESP-IDF v5.5.4 2nd stage bootloader[0m
+[0;32mI (24) boot: compile time Nov 27 2026 12:20:21[0m
+[0;32mI (24) boot: Multicore bootloader[0m
+[0;32mI (24) boot: chip revision: v0.2[0m
+[0;32mI (24) boot: efuse block revision: v1.3[0m
+[0;32mI (25) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (25) boot.esp32s3: SPI Mode       : DIO[0m
+[0;32mI (25) boot.esp32s3: SPI Flash Size : 16MB[0m
+[0;32mI (25) boot: Enabling RNG early entropy source...[0m
+[0;32mI (25) boot: Partition Table:[0m
+[0;32mI (26) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (26) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (26) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (27) boot:  2 factory          factory app      00 00 00010000 00177000[0m
+[0;32mI (27) boot: End of partition table[0m
+[0;32mI (27) esp_image: segment 0: paddr=00010020 vaddr=3c0f0020 size=68a8ch (428684) map[0m
+[0;32mI (103) esp_image: segment 1: paddr=00078ab4 vaddr=3fc9b600 size=059a8h ( 22952) load[0m
+[0;32mI (108) esp_image: segment 2: paddr=0007e464 vaddr=40374000 size=01bb4h (  7092) load[0m
+[0;32mI (110) esp_image: segment 3: paddr=00080020 vaddr=42000020 size=eb954h (964948) map[0m
+[0;32mI (281) esp_image: segment 4: paddr=0016b97c vaddr=40375bb4 size=159ach ( 88492) load[0m
+[0;32mI (300) esp_image: segment 5: paddr=00181330 vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (310) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (310) boot: Disabling RNG early entropy source...[0m
+[0;32mI (311) cpu_start: Multicore app[0m
+[0;32mI (321) cpu_start: Pro cpu start user code[0m
+[0;32mI (321) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (321) app_init: Application information:[0m
+[0;32mI (321) app_init: Project name:     TFT480x320[0m
+[0;32mI (321) app_init: App version:      1[0m
+[0;32mI (322) app_init: Compile time:     Nov 29 2026 00:17:00[0m
+[0;32mI (322) app_init: ELF file SHA256:  950e5cf51...[0m
+[0;32mI (322) app_init: ESP-IDF:          v5.5.4[0m
+[0;32mI (322) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (322) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (322) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (323) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (323) heap_init: At 3FCAA690 len 0003F080 (252 KiB): RAM[0m
+[0;32mI (323) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (323) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (323) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM[0m
+[0;32mI (325) spi_flash: detected chip: boya[0m
+[0;32mI (325) spi_flash: flash io: dio[0m
+[0;32mI (325) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (326) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (327) main_task: Started on CPU0[0m
+[0;32mI (328) main_task: Calling app_main()[0m
+[0;32mI (340) app: Iniciando pantalla ST7796S...[0m
+[0;32mI (341) touch: Enfoque bit-bang: CS=40 SCK=12 MOSI=11 DO=13[0m
+[0;32mI (342) touch:   normal   Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (342) touch:   normal   Z2: 0x7FB000 / 0x7FC800  ->  4086 / 4089[0m
+[0;32mI (343) touch:   normal   X : 0x7FF800 / 0x37D800  ->  4095 / 1787[0m
+[0;32mI (344) touch:   normal   Y : 0x6D7000 / 0x71E800  ->  3502 / 3645[0m
+[0;32mI (345) touch:   pull-up  Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (345) touch:   pull-up  Z2: 0x7FB800 / 0x7FC800  ->  4087 / 4089[0m
+[0;32mI (346) touch:   pull-up  X : 0x7FF800 / 0x37B000  ->  4095 / 1782[0m
+[0;32mI (347) touch:   pull-up  Y : 0x6D7000 / 0x71C000  ->  3502 / 3640[0m
+[0;32mI (348) touch:   pull-dn  Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (349) touch:   pull-dn  Z2: 0x7FC000 / 0x7FC800  ->  4088 / 4089[0m
+[0;32mI (349) touch:   pull-dn  X : 0x7FF800 / 0x373800  ->  4095 / 1767[0m
+[0;32mI (350) touch:   pull-dn  Y : 0x6D6000 / 0x71C000  ->  3500 / 3640[0m
+[0;32mI (351) touch:   swap clk Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (352) touch:   swap clk Z2: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (352) touch:   swap clk X : 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (353) touch:   swap clk Y : 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (357) touch: MISO (GPIO13): pull-up=1 pull-down=0 -> pin libre (nada lo esta sosteniendo)[0m
+[0;32mI (361) touch: MISO forzado a 1 -> lee 1 | forzado a 0 -> lee 0 (no hay corto)[0m
+[0;32mI (362) touch: bit-bang CS=40: Z1=0x000000 Z2=0x7fc000 X=0x7ff800[0m
+[0;32mI (362) touch: Bit-bang: barriendo SCK x MOSI (CS=40 fijo, DO=13 fijo)...[0m
+[0;33mW (364) touch:   >>> SCK=12 MOSI=11 -> Z1=   0 Z2=4088 (estable)[0m
+[0;32mI (994) touch: Bit-bang terminado: 1 parejas SCK/MOSI validas[0m
+[0;32mI (996) st7796: version: 1.5.0[0m
+[0;32mI (996) st7796_general: LCD panel create success, version: 1.5.0[0m
+[0;32mI (1227) display: ST7796S 480x320 listo (SPI 40 MHz, BGR, invert=0)[0m
+[0;32mI (1228) app: ID del LCD por MISO=GPIO13: FF FF FF (err=ESP_OK)[0m
+[0;32mI (1228) touch: SPI crudo: CS=40 DO=13 (comando+datos en una sola transaccion)[0m
+[0;32mI (1229) touch:   2000 kHz modo 0: Z1=0x000008 Z2=0x007FF8 X=0x007FF8 Y=0x0071C0[0m
+[0;32mI (1230) touch:   2000 kHz modo 1: Z1=0x003F80 Z2=0x007FF8 X=0x000000 Y=0x000000[0m
+[0;32mI (1230) touch:   2000 kHz modo 3: Z1=0x000000 Z2=0x007F80 X=0x007FF8 Y=0x0072A0[0m
+[0;32mI (1231) touch:   1000 kHz modo 0: Z1=0x000000 Z2=0x007FF8 X=0x007FF8 Y=0x007000[0m
+[0;32mI (1232) touch:    500 kHz modo 0: Z1=0x000000 Z2=0x007FC0 X=0x007FF8 Y=0x007000[0m
+[0;32mI (1232) touch:   pull-up en DO: Z1=0x000000 Z2=0x007F20 X=0x007FF8 Y=0x007100[0m
+[0;32mI (1233) app: Iniciando touch XPT2046...[0m
+[0;32mI (1234) touch: Calibracion cargada: x[3926..280] y[3994..63] swap=1[0m
+[0;32mI (1234) touch: XPT2046 listo en CS=40 (2000 kHz)[0m
+[0;32mI (1234) app: Auto-test touch: err=0 pressed=0 raw=0,0 z=68[0m
+[0;32mI (1235) app: Arrancando LVGL...[0m
+[0;32mI (1235) ui: held=0 calibrado=1[0m
+[0;32mI (1504) wifi_ui: Credenciales cargadas para "ARSS"[0m
+[0;32mI (1525) pp: pp rom version: e7ae62f[0m
+[0;32mI (1526) net80211: net80211 rom version: e7ae62f[0m
+[0;32mI (1526) ui: LVGL 8.4.0: 480x320, buffer 480x40 px (x2), 20 ms[0m
+[0;32mI (1527) wifi:wifi driver task: 3fcd7aa0, prio:23, stack:6656, core=0[0m
+[0;32mI (1531) wifi:wifi firmware version: 0947e8b[0m
+[0;32mI (1532) wifi:wifi certification version: v7.0[0m
+[0;32mI (1532) wifi:config NVS flash: enabled[0m
+[0;32mI (1532) wifi:config nano formatting: disabled[0m
+[0;32mI (1532) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (1533) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (1533) wifi:Init management short buffer num: 32[0m
+[0;32mI (1533) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (1533) wifi:Init static tx FG buffer num: 2[0m
+[0;32mI (1534) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (1534) wifi:Init static rx buffer num: 10[0m
+[0;32mI (1534) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (1535) ui: UI lista[0m
+[0;32mI (1535) wifi_init: rx ba win: 6[0m
+[0;32mI (1536) wifi_init: accept mbox: 6[0m
+[0;32mI (1536) wifi_init: tcpip mbox: 32[0m
+[0;32mI (1536) wifi_init: udp mbox: 6[0m
+[0;32mI (1536) wifi_init: tcp mbox: 6[0m
+[0;32mI (1536) wifi_init: tcp tx win: 5760[0m
+[0;32mI (1536) wifi_init: tcp rx win: 5760[0m
+[0;32mI (1536) wifi_init: tcp mss: 1440[0m
+[0;32mI (1536) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (1537) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;33mW (1537) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (1538) app: Todo listo. Si mantienes pulsada la pantalla al reiniciar,[0m
+[0;32mI (1538) phy_init: phy_version 711,97bcf0a2,Aug 25 2025,19:04:10[0m
+[0;32mI (1576) wifi:mode : sta (1c:db:d4:45:56:b0)[0m
+[0;32mI (1577) wifi:enable tsf[0m
+[0;32mI (1578) wifi_ui: WiFi UI lista (estado=ok)[0m
+[0;32mI (1579) clock_ui: Hora restaurada de NVS: 1795928651[0m
+[0;32mI (1580) wifi_ui: Auto-conectando a "ARSS"[0m
+[0;32mI (1580) clock_ui: Hora local inicial: 2026-11-29 01:04[0m
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x8 (TG1WDT_SYS_RST),boot:0x9 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4038b3ca
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x152c
+load:0x403c8700,len:0xce4
+load:0x403cb700,len:0x2efc
+entry 0x403c8920
+[0;32mI (24) boot: ESP-IDF v5.5.4 2nd stage bootloader[0m
+[0;32mI (24) boot: compile time Nov 27 2026 12:20:21[0m
+[0;32mI (24) boot: Multicore bootloader[0m
+[0;32mI (24) boot: chip revision: v0.2[0m
+[0;32mI (25) boot: efuse block revision: v1.3[0m
+[0;32mI (25) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (25) boot.esp32s3: SPI Mode       : DIO[0m
+[0;32mI (25) boot.esp32s3: SPI Flash Size : 16MB[0m
+[0;33mW (25) boot.esp32s3: PRO CPU has been reset by WDT.[0m
+[0;33mW (26) boot.esp32s3: APP CPU has been reset by WDT.[0m
+[0;32mI (26) boot: Enabling RNG early entropy source...[0m
+[0;32mI (26) boot: Partition Table:[0m
+[0;32mI (26) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (27) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (27) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (28) boot:  2 factory          factory app      00 00 00010000 00177000[0m
+[0;32mI (28) boot: End of partition table[0m
+[0;32mI (28) esp_image: segment 0: paddr=00010020 vaddr=3c0f0020 size=68a8ch (428684) map[0m
+[0;32mI (104) esp_image: segment 1: paddr=00078ab4 vaddr=3fc9b600 size=059a8h ( 22952) load[0m
+[0;32mI (109) esp_image: segment 2: paddr=0007e464 vaddr=40374000 size=01bb4h (  7092) load[0m
+[0;32mI (111) esp_image: segment 3: paddr=00080020 vaddr=42000020 size=eb954h (964948) map[0m
+[0;32mI (282) esp_image: segment 4: paddr=0016b97c vaddr=40375bb4 size=159ach ( 88492) load[0m
+[0;32mI (301) esp_image: segment 5: paddr=00181330 vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (311) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (311) boot: Disabling RNG early entropy source...[0m
+[0;32mI (312) cpu_start: Multicore app[0m
+[0;32mI (322) cpu_start: Pro cpu start user code[0m
+[0;32mI (322) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (322) app_init: Application information:[0m
+[0;32mI (322) app_init: Project name:     TFT480x320[0m
+[0;32mI (322) app_init: App version:      1[0m
+[0;32mI (323) app_init: Compile time:     Nov 29 2026 00:17:00[0m
+[0;32mI (323) app_init: ELF file SHA256:  950e5cf51...[0m
+[0;32mI (323) app_init: ESP-IDF:          v5.5.4[0m
+[0;32mI (323) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (323) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (323) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (324) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (324) heap_init: At 3FCAA690 len 0003F080 (252 KiB): RAM[0m
+[0;32mI (324) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (324) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (324) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM[0m
+[0;32mI (326) spi_flash: detected chip: boya[0m
+[0;32mI (326) spi_flash: flash io: dio[0m
+[0;32mI (326) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (327) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (327) main_task: Started on CPU0[0m
+[0;32mI (328) main_task: Calling app_main()[0m
+[0;32mI (340) app: Iniciando pantalla ST7796S...[0m
+[0;32mI (341) touch: Enfoque bit-bang: CS=40 SCK=12 MOSI=11 DO=13[0m
+[0;32mI (342) touch:   normal   Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (342) touch:   normal   Z2: 0x7FB000 / 0x7FC800  ->  4086 / 4089[0m
+[0;32mI (343) touch:   normal   X : 0x7FF800 / 0x378000  ->  4095 / 1776[0m
+[0;32mI (344) touch:   normal   Y : 0x6D2800 / 0x71B000  ->  3493 / 3638[0m
+[0;32mI (345) touch:   pull-up  Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (345) touch:   pull-up  Z2: 0x7FB000 / 0x7FC800  ->  4086 / 4089[0m
+[0;32mI (346) touch:   pull-up  X : 0x7FF800 / 0x37A000  ->  4095 / 1780[0m
+[0;32mI (347) touch:   pull-up  Y : 0x6D4000 / 0x71B000  ->  3496 / 3638[0m
+[0;32mI (348) touch:   pull-dn  Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (348) touch:   pull-dn  Z2: 0x7FC000 / 0x7FC800  ->  4088 / 4089[0m
+[0;32mI (349) touch:   pull-dn  X : 0x7FF800 / 0x376000  ->  4095 / 1772[0m
+[0;32mI (350) touch:   pull-dn  Y : 0x6D2800 / 0x718000  ->  3493 / 3632[0m
+[0;32mI (351) touch:   swap clk Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (351) touch:   swap clk Z2: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (352) touch:   swap clk X : 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (353) touch:   swap clk Y : 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (357) touch: MISO (GPIO13): pull-up=1 pull-down=0 -> pin libre (nada lo esta sosteniendo)[0m
+[0;32mI (361) touch: MISO forzado a 1 -> lee 1 | forzado a 0 -> lee 0 (no hay corto)[0m
+[0;32mI (362) touch: bit-bang CS=40: Z1=0x000000 Z2=0x7fc000 X=0x7ff800[0m
+[0;32mI (362) touch: Bit-bang: barriendo SCK x MOSI (CS=40 fijo, DO=13 fijo)...[0m
+[0;33mW (364) touch:   >>> SCK=12 MOSI=11 -> Z1=   0 Z2=4088 (estable)[0m
+[0;32mI (994) touch: Bit-bang terminado: 1 parejas SCK/MOSI validas[0m
+[0;32mI (996) st7796: version: 1.5.0[0m
+[0;32mI (996) st7796_general: LCD panel create success, version: 1.5.0[0m
+[0;32mI (1227) display: ST7796S 480x320 listo (SPI 40 MHz, BGR, invert=0)[0m
+[0;32mI (1228) app: ID del LCD por MISO=GPIO13: FF FF FF (err=ESP_OK)[0m
+[0;32mI (1228) touch: SPI crudo: CS=40 DO=13 (comando+datos en una sola transaccion)[0m
+[0;32mI (1229) touch:   2000 kHz modo 0: Z1=0x000000 Z2=0x007F60 X=0x007FF8 Y=0x007210[0m
+[0;32mI (1230) touch:   2000 kHz modo 1: Z1=0x003F84 Z2=0x007FF8 X=0x000000 Y=0x000000[0m
+[0;32mI (1230) touch:   2000 kHz modo 3: Z1=0x000010 Z2=0x007FC0 X=0x007FF8 Y=0x007278[0m
+[0;32mI (1231) touch:   1000 kHz modo 0: Z1=0x000010 Z2=0x007FF8 X=0x007FF8 Y=0x007040[0m
+[0;32mI (1232) touch:    500 kHz modo 0: Z1=0x000000 Z2=0x007E78 X=0x007FF8 Y=0x006FF8[0m
+[0;32mI (1232) touch:   pull-up en DO: Z1=0x000000 Z2=0x007FF8 X=0x007FF8 Y=0x0070F8[0m
+[0;32mI (1233) app: Iniciando touch XPT2046...[0m
+[0;32mI (1234) touch: Calibracion cargada: x[3926..280] y[3994..63] swap=1[0m
+[0;32mI (1234) touch: XPT2046 listo en CS=40 (2000 kHz)[0m
+[0;32mI (1234) app: Auto-test touch: err=0 pressed=0 raw=0,0 z=34[0m
+[0;32mI (1235) app: Arrancando LVGL...[0m
+[0;32mI (1235) ui: held=0 calibrado=1[0m
+[0;32mI (1504) wifi_ui: Credenciales cargadas para "ARSS"[0m
+[0;32mI (1525) pp: pp rom version: e7ae62f[0m
+[0;32mI (1526) net80211: net80211 rom version: e7ae62f[0m
+[0;32mI (1527) ui: LVGL 8.4.0: 480x320, buffer 480x40 px (x2), 20 ms[0m
+[0;32mI (1527) ui: UI lista[0m
+[0;32mI (1527) app: Todo listo. Si mantienes pulsada la pantalla al reiniciar,[0m
+[0;32mI (1527) app: vuelve a abrir la calibracion del touch.[0m
+[0;32mI (1527) main_task: Returned from app_main()[0m
+[0;32mI (1528) wifi:wifi driver task: 3fcd7aa0, prio:23, stack:6656, core=0[0m
+[0;32mI (1532) wifi:wifi firmware version: 0947e8b[0m
+[0;32mI (1533) wifi:wifi certification version: v7.0[0m
+[0;32mI (1533) wifi:config NVS flash: enabled[0m
+[0;32mI (1533) wifi:config nano formatting: disabled[0m
+[0;32mI (1533) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (1534) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (1534) wifi:Init management short buffer num: 32[0m
+[0;32mI (1534) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (1534) wifi:Init static tx FG buffer num: 2[0m
+[0;32mI (1534) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (1535) wifi:Init static rx buffer num: 10[0m
+[0;32mI (1535) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (1536) wifi_init: rx ba win: 6[0m
+[0;32mI (1536) wifi_init: accept mbox: 6[0m
+[0;32mI (1536) wifi_init: tcpip mbox: 32[0m
+[0;32mI (1536) wifi_init: udp mbox: 6[0m
+[0;32mI (1537) wifi_init: tcp mbox: 6[0m
+[0;32mI (1537) wifi_init: tcp tx win: 5760[0m
+[0;32mI (1537) wifi_init: tcp rx win: 5760[0m
+[0;32mI (1537) wifi_init: tcp mss: 1440[0m
+[0;32mI (1537) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (1537) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;33mW (1538) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (1539) phy_init: phy_version 711,97bcf0a2,Aug 25 2025,19:04:10[0m
+[0;32mI (1584) wifi:mode : sta (1c:db:d4:45:56:b0)[0m
+[0;32mI (1584) wifi:enable tsf[0m
+[0;32mI (1585) wifi_ui: WiFi UI lista (estado=ok)[0m
+[0;32mI (1587) clock_ui: Hora restaurada de NVS: 1795928651[0m
+[0;32mI (1587) wifi_ui: Auto-conectando a "ARSS"[0m
+[0;32mI (1588) clock_ui: Hora local inicial: 2026-11-29 01:04[0m
+E BOD: Brownout detector was triggered
+
+
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x3 (RTC_SW_SYS_RST),boot:0x9 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40376782
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x152c
+load:0x403c8700,len:0xce4
+load:0x403cb700,len:0x2efc
+entry 0x403c8920
+[0;32mI (24) boot: ESP-IDF v5.5.4 2nd stage bootloader[0m
+[0;32mI (24) boot: compile time Nov 27 2026 12:20:21[0m
+[0;32mI (24) boot: Multicore bootloader[0m
+[0;32mI (24) boot: chip revision: v0.2[0m
+[0;32mI (24) boot: efuse block revision: v1.3[0m
+[0;32mI (25) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (25) boot.esp32s3: SPI Mode       : DIO[0m
+[0;32mI (25) boot.esp32s3: SPI Flash Size : 16MB[0m
+[0;32mI (25) boot: Enabling RNG early entropy source...[0m
+[0;32mI (26) boot: Partition Table:[0m
+[0;32mI (26) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (26) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (26) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (27) boot:  2 factory          factory app      00 00 00010000 00177000[0m
+[0;32mI (27) boot: End of partition table[0m
+[0;32mI (27) esp_image: segment 0: paddr=00010020 vaddr=3c0f0020 size=68a8ch (428684) map[0m
+[0;32mI (103) esp_image: segment 1: paddr=00078ab4 vaddr=3fc9b600 size=059a8h ( 22952) load[0m
+[0;32mI (108) esp_image: segment 2: paddr=0007e464 vaddr=40374000 size=01bb4h (  7092) load[0m
+[0;32mI (110) esp_image: segment 3: paddr=00080020 vaddr=42000020 size=eb954h (964948) map[0m
+[0;32mI (281) esp_image: segment 4: paddr=0016b97c vaddr=40375bb4 size=159ach ( 88492) load[0m
+[0;32mI (300) esp_image: segment 5: paddr=00181330 vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (310) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (310) boot: Disabling RNG early entropy source...[0m
+[0;32mI (311) cpu_start: Multicore app[0m
+[0;32mI (321) cpu_start: Pro cpu start user code[0m
+[0;32mI (321) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (321) app_init: Application information:[0m
+[0;32mI (321) app_init: Project name:     TFT480x320[0m
+[0;32mI (321) app_init: App version:      1[0m
+[0;32mI (322) app_init: Compile time:     Nov 29 2026 00:17:00[0m
+[0;32mI (322) app_init: ELF file SHA256:  950e5cf51...[0m
+[0;32mI (322) app_init: ESP-IDF:          v5.5.4[0m
+[0;32mI (322) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (322) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (322) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (323) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (323) heap_init: At 3FCAA690 len 0003F080 (252 KiB): RAM[0m
+[0;32mI (323) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (323) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (323) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM[0m
+[0;32mI (325) spi_flash: detected chip: boya[0m
+[0;32mI (325) spi_flash: flash io: dio[0m
+[0;32mI (325) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (326) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (326) main_task: Started on CPU0[0m
+[0;32mI (327) main_task: Calling app_main()[0m
+[0;32mI (339) app: Iniciando pantalla ST7796S...[0m
+[0;32mI (340) touch: Enfoque bit-bang: CS=40 SCK=12 MOSI=11 DO=13[0m
+[0;32mI (341) touch:   normal   Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (341) touch:   normal   Z2: 0x7FB000 / 0x7FC800  ->  4086 / 4089[0m
+[0;32mI (342) touch:   normal   X : 0x7FF800 / 0x372800  ->  4095 / 1765[0m
+[0;32mI (343) touch:   normal   Y : 0x6D3000 / 0x719000  ->  3494 / 3634[0m
+[0;32mI (344) touch:   pull-up  Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (344) touch:   pull-up  Z2: 0x7FB800 / 0x7FC800  ->  4087 / 4089[0m
+[0;32mI (345) touch:   pull-up  X : 0x7FF800 / 0x378800  ->  4095 / 1777[0m
+[0;32mI (346) touch:   pull-up  Y : 0x6D4000 / 0x71A000  ->  3496 / 3636[0m
+[0;32mI (347) touch:   pull-dn  Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (347) touch:   pull-dn  Z2: 0x7FC000 / 0x7FC800  ->  4088 / 4089[0m
+[0;32mI (348) touch:   pull-dn  X : 0x7FF800 / 0x377000  ->  4095 / 1774[0m
+[0;32mI (349) touch:   pull-dn  Y : 0x6D4000 / 0x719800  ->  3496 / 3635[0m
+[0;32mI (350) touch:   swap clk Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (350) touch:   swap clk Z2: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (351) touch:   swap clk X : 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (352) touch:   swap clk Y : 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (356) touch: MISO (GPIO13): pull-up=1 pull-down=0 -> pin libre (nada lo esta sosteniendo)[0m
+[0;32mI (360) touch: MISO forzado a 1 -> lee 1 | forzado a 0 -> lee 0 (no hay corto)[0m
+[0;32mI (361) touch: bit-bang CS=40: Z1=0x000000 Z2=0x7fc000 X=0x7ff800[0m
+[0;32mI (361) touch: Bit-bang: barriendo SCK x MOSI (CS=40 fijo, DO=13 fijo)...[0m
+[0;33mW (363) touch:   >>> SCK=12 MOSI=11 -> Z1=   0 Z2=4089 (estable)[0m
+[0;32mI (993) touch: Bit-bang terminado: 1 parejas SCK/MOSI validas[0m
+[0;32mI (995) st7796: version: 1.5.0[0m
+[0;32mI (995) st7796_general: LCD panel create success, version: 1.5.0[0m
+[0;32mI (1226) display: ST7796S 480x320 listo (SPI 40 MHz, BGR, invert=0)[0m
+[0;32mI (1227) app: ID del LCD por MISO=GPIO13: FF FF FF (err=ESP_OK)[0m
+[0;32mI (1227) touch: SPI crudo: CS=40 DO=13 (comando+datos en una sola transaccion)[0m
+[0;32mI (1228) touch:   2000 kHz modo 0: Z1=0x000000 Z2=0x007F08 X=0x007FF8 Y=0x007210[0m
+[0;32mI (1229) touch:   2000 kHz modo 1: Z1=0x003F90 Z2=0x007FF8 X=0x000000 Y=0x000000[0m
+[0;32mI (1229) touch:   2000 kHz modo 3: Z1=0x000000 Z2=0x007FF8 X=0x007FF8 Y=0x0071A8[0m
+[0;32mI (1230) touch:   1000 kHz modo 0: Z1=0x000000 Z2=0x007FF8 X=0x007FF8 Y=0x007100[0m
+[0;32mI (1231) touch:    500 kHz modo 0: Z1=0x000000 Z2=0x007F80 X=0x007FF8 Y=0x007000[0m
+[0;32mI (1231) touch:   pull-up en DO: Z1=0x000010 Z2=0x007F78 X=0x007FF8 Y=0x007000[0m
+[0;32mI (1232) app: Iniciando touch XPT2046...[0m
+[0;32mI (1233) touch: Calibracion cargada: x[3926..280] y[3994..63] swap=1[0m
+[0;32mI (1233) touch: XPT2046 listo en CS=40 (2000 kHz)[0m
+[0;32mI (1233) app: Auto-test touch: err=0 pressed=0 raw=0,0 z=56[0m
+[0;32mI (1234) app: Arrancando LVGL...[0m
+[0;32mI (1234) ui: held=0 calibrado=1[0m
+[0;32mI (1503) wifi_ui: Credenciales cargadas para "ARSS"[0m
+[0;32mI (1524) pp: pp rom version: e7ae62f[0m
+[0;32mI (1525) net80211: net80211 rom version: e7ae62f[0m
+[0;32mI (1526) ui: LVGL 8.4.0: 480x320, buffer 480x40 px (x2), 20 ms[0m
+[0;32mI (1526) ui: UI lista[0m
+[0;32mI (1526) app: Todo listo. Si mantienes pulsada la pantalla al reiniciar,[0m
+[0;32mI (1527) wifi:wifi driver task: 3fcd7aa0, prio:23, stack:6656, core=0[0m
+[0;32mI (1532) wifi:wifi firmware version: 0947e8b[0m
+[0;32mI (1533) wifi:wifi certification version: v7.0[0m
+[0;32mI (1533) wifi:config NVS flash: enabled[0m
+[0;32mI (1533) wifi:config nano formatting: disabled[0m
+[0;32mI (1534) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (1534) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (1534) wifi:Init management short buffer num: 32[0m
+[0;32mI (1534) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (1534) wifi:Init static tx FG buffer num: 2[0m
+[0;32mI (1535) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (1535) wifi:Init static rx buffer num: 10[0m
+[0;32mI (1535) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (1536) app: vuelve a abrir la calibracion del touch.[0m
+[0;32mI (1536) wifi_init: rx ba win: 6[0m
+[0;32mI (1537) wifi_init: accept mbox: 6[0m
+[0;32mI (1537) wifi_init: tcpip mbox: 32[0m
+[0;32mI (1537) wifi_init: udp mbox: 6[0m
+[0;32mI (1537) wifi_init: tcp mbox: 6[0m
+[0;32mI (1537) wifi_init: tcp tx win: 5760[0m
+[0;32mI (1537) wifi_init: tcp rx win: 5760[0m
+[0;32mI (1537) wifi_init: tcp mss: 1440[0m
+[0;32mI (1537) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (1537) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;33mW (1538) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (1539) main_task: Returned from app_main()[0m
+[0;32mI (1539) phy_init: phy_version 711,97bcf0a2,Aug 25 2025,19:04:10[0m
+[0;32mI (1577) wifi:mode : sta (1c:db:d4:45:56:b0)[0m
+[0;32mI (1577) wifi:enable tsf[0m
+[0;32mI (1578) wifi_ui: WiFi UI lista (estado=ok)[0m
+[0;32mI (1579) clock_ui: Hora restaurada de NVS: 1795928651[0m
+[0;32mI (1580) wifi_ui: Auto-conectando a "ARSS"[0m
+[0;32mI (1581) clock_ui: Hora local inicial: 2026-11-29 01:04[0m
+E BOD: Brownout detector was triggered
+
+
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x3 (RTC_SW_SYS_RST),boot:0x9 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40376782
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x152c
+load:0x403c8700,len:0xce4
+load:0x403cb700,len:0x2efc
+entry 0x403c8920
+[0;32mI (24) boot: ESP-IDF v5.5.4 2nd stage bootloader[0m
+[0;32mI (24) boot: compile time Nov 27 2026 12:20:21[0m
+[0;32mI (24) boot: Multicore bootloader[0m
+[0;32mI (24) boot: chip revision: v0.2[0m
+[0;32mI (24) boot: efuse block revision: v1.3[0m
+[0;32mI (25) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (25) boot.esp32s3: SPI Mode       : DIO[0m
+[0;32mI (25) boot.esp32s3: SPI Flash Size : 16MB[0m
+[0;32mI (25) boot: Enabling RNG early entropy source...[0m
+[0;32mI (26) boot: Partition Table:[0m
+[0;32mI (26) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (26) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (26) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (27) boot:  2 factory          factory app      00 00 00010000 00177000[0m
+[0;32mI (27) boot: End of partition table[0m
+[0;32mI (27) esp_image: segment 0: paddr=00010020 vaddr=3c0f0020 size=68a8ch (428684) map[0m
+[0;32mI (103) esp_image: segment 1: paddr=00078ab4 vaddr=3fc9b600 size=059a8h ( 22952) load[0m
+[0;32mI (108) esp_image: segment 2: paddr=0007e464 vaddr=40374000 size=01bb4h (  7092) load[0m
+[0;32mI (110) esp_image: segment 3: paddr=00080020 vaddr=42000020 size=eb954h (964948) map[0m
+[0;32mI (281) esp_image: segment 4: paddr=0016b97c vaddr=40375bb4 size=159ach ( 88492) load[0m
+[0;32mI (300) esp_image: segment 5: paddr=00181330 vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (310) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (310) boot: Disabling RNG early entropy source...[0m
+[0;32mI (311) cpu_start: Multicore app[0m
+[0;32mI (321) cpu_start: Pro cpu start user code[0m
+[0;32mI (321) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (321) app_init: Application information:[0m
+[0;32mI (321) app_init: Project name:     TFT480x320[0m
+[0;32mI (322) app_init: App version:      1[0m
+[0;32mI (322) app_init: Compile time:     Nov 29 2026 00:17:00[0m
+[0;32mI (322) app_init: ELF file SHA256:  950e5cf51...[0m
+[0;32mI (322) app_init: ESP-IDF:          v5.5.4[0m
+[0;32mI (322) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (322) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (323) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (323) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (323) heap_init: At 3FCAA690 len 0003F080 (252 KiB): RAM[0m
+[0;32mI (323) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (323) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (324) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM[0m
+[0;32mI (325) spi_flash: detected chip: boya[0m
+[0;32mI (325) spi_flash: flash io: dio[0m
+[0;32mI (325) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (326) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (327) main_task: Started on CPU0[0m
+[0;32mI (328) main_task: Calling app_main()[0m
+[0;32mI (340) app: Iniciando pantalla ST7796S...[0m
+[0;32mI (341) touch: Enfoque bit-bang: CS=40 SCK=12 MOSI=11 DO=13[0m
+[0;32mI (342) touch:   normal   Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (342) touch:   normal   Z2: 0x7FA800 / 0x7FC000  ->  4085 / 4088[0m
+[0;32mI (343) touch:   normal   X : 0x7FF800 / 0x380800  ->  4095 / 1793[0m
+[0;32mI (344) touch:   normal   Y : 0x6D6000 / 0x71B800  ->  3500 / 3639[0m
+[0;32mI (345) touch:   pull-up  Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (345) touch:   pull-up  Z2: 0x7FB000 / 0x7FC000  ->  4086 / 4088[0m
+[0;32mI (346) touch:   pull-up  X : 0x7FF800 / 0x382800  ->  4095 / 1797[0m
+[0;32mI (347) touch:   pull-up  Y : 0x6D4800 / 0x719800  ->  3497 / 3635[0m
+[0;32mI (348) touch:   pull-dn  Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (349) touch:   pull-dn  Z2: 0x7FC000 / 0x7FC000  ->  4088 / 4088[0m
+[0;32mI (349) touch:   pull-dn  X : 0x7FF800 / 0x380800  ->  4095 / 1793[0m
+[0;32mI (350) touch:   pull-dn  Y : 0x6D7000 / 0x718000  ->  3502 / 3632[0m
+[0;32mI (351) touch:   swap clk Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (352) touch:   swap clk Z2: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (352) touch:   swap clk X : 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (353) touch:   swap clk Y : 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (357) touch: MISO (GPIO13): pull-up=1 pull-down=0 -> pin libre (nada lo esta sosteniendo)[0m
+[0;32mI (361) touch: MISO forzado a 1 -> lee 1 | forzado a 0 -> lee 0 (no hay corto)[0m
+[0;32mI (362) touch: bit-bang CS=40: Z1=0x000000 Z2=0x7fa800 X=0x7ff800[0m
+[0;32mI (362) touch: Bit-bang: barriendo SCK x MOSI (CS=40 fijo, DO=13 fijo)...[0m
+[0;33mW (364) touch:   >>> SCK=12 MOSI=11 -> Z1=   0 Z2=4086 (estable)[0m
+[0;32mI (994) touch: Bit-bang terminado: 1 parejas SCK/MOSI validas[0m
+[0;32mI (996) st7796: version: 1.5.0[0m
+[0;32mI (996) st7796_general: LCD panel create success, version: 1.5.0[0m
+[0;32mI (1226) display: ST7796S 480x320 listo (SPI 40 MHz, BGR, invert=0)[0m
+[0;32mI (1227) app: ID del LCD por MISO=GPIO13: FF FF FF (err=ESP_OK)[0m
+[0;32mI (1227) touch: SPI crudo: CS=40 DO=13 (comando+datos en una sola transaccion)[0m
+[0;32mI (1228) touch:   2000 kHz modo 0: Z1=0x000000 Z2=0x007F78 X=0x007FF8 Y=0x007298[0m
+[0;32mI (1229) touch:   2000 kHz modo 1: Z1=0x003FFC Z2=0x007FF8 X=0x000000 Y=0x000000[0m
+[0;32mI (1230) touch:   2000 kHz modo 3: Z1=0x000000 Z2=0x007F58 X=0x007FF8 Y=0x007200[0m
+[0;32mI (1230) touch:   1000 kHz modo 0: Z1=0x000000 Z2=0x007F20 X=0x007FF8 Y=0x007100[0m
+[0;32mI (1231) touch:    500 kHz modo 0: Z1=0x000008 Z2=0x007F80 X=0x007FF8 Y=0x007000[0m
+[0;32mI (1232) touch:   pull-up en DO: Z1=0x000010 Z2=0x007F40 X=0x007FF8 Y=0x007180[0m
+[0;32mI (1232) app: Iniciando touch XPT2046...[0m
+[0;32mI (1233) touch: Calibracion cargada: x[3926..280] y[3994..63] swap=1[0m
+[0;32mI (1233) touch: XPT2046 listo en CS=40 (2000 kHz)[0m
+[0;32mI (1234) app: Auto-test touch: err=0 pressed=0 raw=0,0 z=35[0m
+[0;32mI (1234) app: Arrancando LVGL...[0m
+[0;32mI (1234) ui: held=0 calibrado=1[0m
+[0;32mI (1504) wifi_ui: Credenciales cargadas para "ARSS"[0m
+[0;32mI (1525) pp: pp rom version: e7ae62f[0m
+[0;32mI (1526) net80211: net80211 rom version: e7ae62f[0m
+[0;32mI (1526) ui: LVGL 8.4.0: 480x320, buffer 480x40 px (x2), 20 ms[0m
+[0;32mI (1527) wifi:wifi driver task: 3fcd7aa0, prio:23, stack:6656, core=0[0m
+[0;32mI (1531) wifi:wifi firmware version: 0947e8b[0m
+[0;32mI (1532) wifi:wifi certification version: v7.0[0m
+[0;32mI (1532) wifi:config NVS flash: enabled[0m
+[0;32mI (1532) wifi:config nano formatting: disabled[0m
+[0;32mI (1532) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (1533) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (1533) wifi:Init management short buffer num: 32[0m
+[0;32mI (1533) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (1533) wifi:Init static tx FG buffer num: 2[0m
+[0;32mI (1533) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (1534) wifi:Init static rx buffer num: 10[0m
+[0;32mI (1534) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (1535) ui: UI lista[0m
+[0;32mI (1535) wifi_init: rx ba win: 6[0m
+[0;32mI (1535) wifi_init: accept mbox: 6[0m
+[0;32mI (1535) wifi_init: tcpip mbox: 32[0m
+[0;32mI (1535) wifi_init: udp mbox: 6[0m
+[0;32mI (1536) wifi_init: tcp mbox: 6[0m
+[0;32mI (1536) wifi_init: tcp tx win: 5760[0m
+[0;32mI (1536) wifi_init: tcp rx win: 5760[0m
+[0;32mI (1536) wifi_init: tcp mss: 1440[0m
+[0;32mI (1536) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (1536) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;33mW (1537) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (1537) app: Todo listo. Si mantienes pulsada la pantalla al reiniciar,[0m
+[0;32mI (1538) phy_init: phy_version 711,97bcf0a2,Aug 25 2025,19:04:10[0m
+[0;32mI (1574) wifi:mode : sta (1c:db:d4:45:56:b0)[0m
+[0;32mI (1574) wifi:enable tsf[0m
+[0;32mI (1575) wifi_ui: WiFi UI lista (estado=ok)[0m
+[0;32mI (1576) clock_ui: Hora restaurada de NVS: 1795928651[0m
+[0;32mI (1577) wifi_ui: Auto-conectando a "ARSS"[0m
+[0;32mI (1578) clock_ui: Hora local inicial: 2026-11-29 01:04[0m
+[0;32mI (1577) app: vuelve a abrir la calibracion del touch.[0m
+[0;32mI (1581) main_task: Returned from app_main()[0m
+[0;32mI (1624) clock_ui: Clock UI lista (UTC-4)[0m
+[0;32mI (1682) ui: heap libre tras UI+WiFi: 78832 bytes[0m
+[0;32mI (2384) wifi:new:<7,0>, old:<1,0>, ap:<255,255>, sta:<7,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (2385) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (3386) wifi:state: auth -> init (0x200)[0m
+[0;32mI (3387) wifi:new:<7,0>, old:<7,0>, ap:<255,255>, sta:<7,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;33mW (3388) wifi_ui: Desconectado, reason=2[0m
+[0;32mI (5020) wifi_ui: Reintento de conexion (1/3)[0m
+[0;33mW (7435) wifi_ui: Desconectado, reason=205[0m
+[0;32mI (9031) wifi_ui: Reintento de conexion (2/3)[0m
+[0;32mI (9040) wifi:new:<7,0>, old:<7,0>, ap:<255,255>, sta:<7,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (9041) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (9055) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (9064) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (9088) wifi:connected with ARSS, aid = 10, channel 7, BW20, bssid = a2:31:db:87:dd:ec[0m
+[0;32mI (9089) wifi:security: WPA2-PSK, phy: bgn, rssi: -42, cipher(pairwise:0x3, group:0x1), pmf:0[0m
+[0;32mI (9089) wifi:pm start, type: 1[0m
+
+[0;32mI (9089) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us[0m
+[0;32mI (9090) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000[0m
+[0;32mI (9172) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;32mI (12268) esp_netif_handlers: sta ip: 10.0.0.20, mask: 255.255.255.0, gw: 10.0.0.1[0m
+[0;32mI (12269) wifi_ui: IP obtenida: 10.0.0.20[0m
+[0;32mI (12830) clock_ui: SNTP iniciado (pool.ntp.org)[0m
+[0;32mI (13830) clock_ui: Hora sincronizada por NTP[0m
+[0;32mI (23102) wifi:<ba-add>idx:0 (ifx:0, a2:31:db:87:dd:ec), tid:0, ssn:1, winSize:64[0m
+[0;32mI (31719) wifi_ui: Pantalla WiFi activa[0m
+[0;32mI (34566) wifi_ui: Escaneo: 2 redes visibles[0m
+[0;32mI (43846) wifi_ui: Red seleccionada: Carolin Pereyra  (WPA/WPA2)[0m
+[0;32mI (44363) wifi_ui: Red seleccionada: ARSS (WPA/WPA2)[0m
+[0;32mI (49172) wifi_ui: Red seleccionada: ARSS (WPA/WPA2)[0m
+[0;32mI (49642) wifi_ui: Red seleccionada: Carolin Pereyra  (WPA/WPA2)[0m
+[0;32mI (49919) wifi_ui: Escaneo: 2 redes visibles[0m
+[0;32mI (50135) wifi_ui: Red seleccionada: ARSS (WPA/WPA2)[0m
+E BOD: Brownout detector was triggered
+
+
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x3 (RTC_SW_SYS_RST),boot:0x9 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40376782
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x152c
+load:0x403c8700,len:0xce4
+load:0x403cb700,len:0x2efc
+entry 0x403c8920
+[0;32mI (280) esp_image: segment 4: paddr=0016b97c vaddr=40375bb4 sizeE BOD: Brownout detector was triggered[0m
+
+
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40376782
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x152c
+load:0x403c8700,len:0xce4
+load:0x403cb700,len:0x2efc
+entry 0x403c8920
+[0;32mI (24) boot: ESP-IDF v5.5.4 2nd stage bootloader[0m
+[0;32mI (24) boot: compile time Nov 27 2026 12:20:21[0m
+[0;32mI (24) boot: Multicore bootloader[0m
+[0;32mI (24) boot: chip revision: v0.2[0m
+[0;32mI (24) boot: efuse block revision: v1.3[0m
+[0;32mI (25) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (25) boot.esp32s3: SPI Mode       : DIO[0m
+[0;32mI (25) boot.esp32s3: SPI Flash Size : 16MB[0m
+[0;32mI (25) boot: Enabling RNG early entropy source...[0m
+[0;32mI (26) boot: Partition Table:[0m
+[0;32mI (26) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (26) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (26) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (27) boot:  2 factory          factory app      00 00 00010000 00177000[0m
+[0;32mI (27) boot: End of partition table[0m
+[0;32mI (27) esp_image: segment 0: paddr=00010020 vaddr=3c0f0020 size=68a8ch (428684) map[0m
+[0;32mI (280) esp_image: segment 4: paddr=0016b97c vaddr=40375bb4 sizeI (389) app: Iniciando pantalla ST7796S...[0m
+[0;32mI (390) touch: Enfoque bit-bang: CS=40 SCK=12 MOSI=11 DO=13[0m
+[0;32mI (391) touch:   normal   Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (391) touch:   normal   Z2: 0x7FA000 / 0x7F8000  ->  4084 / 4080[0m
+[0;32mI (392) touch:   normal   X : 0x7FF800 / 0x380000  ->  4095 / 1792[0m
+[0;32mI (393) touch:   normal   Y : 0x6DD800 / 0x726800  ->  3515 / 3661[0m
+[0;32mI (394) touch:   pull-up  Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (394) touch:   pull-up  Z2: 0x7FD800 / 0x7FE800  ->  4091 / 4093[0m
+[0;32mI (395) touch:   pull-up  X : 0x7FF800 / 0x394800  ->  4095 / 1833[0m
+[0;32mI (396) touch:   pull-up  Y : 0x6A0000 / 0x6E3000  ->  3392 / 3526[0m
+[0;32mI (397) touch:   pull-dn  Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (397) touch:   pull-dn  Z2: 0x7FE800 / 0x7FC800  ->  4093 / 4089[0m
+[0;32mI (398) touch:   pull-dn  X : 0x7FF800 / 0x389800  ->  4095 / 1811[0m
+[0;32mI (399) touch:   pull-dn  Y : 0x6D3000 / 0x718000  ->  3494 / 3632[0m
+[0;32mI (400) touch:   swap clk Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (400) touch:   swap clk Z2: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (401) touch:   swap clk X : 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (402) touch:   swap clk Y : 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (406) touch: MISO (GPIO13): pull-up=1 pull-down=0 -> pin libre (nada lo esta sosteniendo)[0m
+[0;32mI (410) touch: MISO forzado a 1 -> lee 1 | forzado a 0 -> lee 0 (no hay corto)[0m
+[0;32mI (411) touch: bit-bang CS=40: Z1=0x000000 Z2=0x7fe000 X=0x7ff800[0m
+[0;32mI (411) touch: Bit-bang: barriendo SCK x MOSI (CS=40 fijo, DO=13 fijo)...[0m
+[0;33mW (413) touch:   >>> SCK=12 MOSI=11 -> Z1=   0 Z2=4084 (estable)[0m
+E BOD: Brownout detector was triggered
+
+
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40376782
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x152c
+load:0x403c8700,len:0xce4
+load:0x403cb700,len:0x2efc
+entry 0x403c8920
+[0;32mI (24) boot: ESP-IDF v5.5.4 2nd stage bootloader[0m
+[0;32mI (24) boot: compile time Nov 27 2026 12:20:21[0m
+[0;32mI (24) boot: Multicore bootloader[0m
+[0;32mI (24) boot: chip revision: v0.2[0m
+[0;32mI (24) boot: efuse block revision: v1.3[0m
+[0;32mI (25) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (25) boot.esp32s3: SPI Mode       : DIO[0m
+[0;32mI (25) boot.esp32s3: SPI Flash Size : 16MB[0m
+[0;32mI (25) boot: Enabling RNG early entropy source...[0m
+[0;32mI (25) boot: Partition Table:[0m
+[0;32mI (25) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (26) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (26) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (27) boot:  2 factory          factory app      00 00 00010000 00177000[0m
+[0;32mI (27) boot: End of partition table[0m
+[0;32mI (27) esp_image: segment 0: paddr=00010020 vaddr=3c0f0020 size=68a8ch (428684) map[0m
+[0;32mI (277) esp_image: segment 4: paddr=0016b97c vaddr=40375bb4 sizeI (1039) touch: Bit-bang terminado: 1 parejas SCK/MOSI validas[0m
+[0;32mI (1040) st7796: version: 1.5.0[0m
+[0;32mI (1041) st7796_general: LCD panel create success, version: 1.5.0[0m
+[0;32mI (1272) display: ST7796S 480x320 listo (SPI 40 MHz, BGR, invert=0)[0m
+[0;32mI (1273) app: ID del LCD por MISO=GPIO13: FF FF FF (err=ESP_OK)[0m
+[0;32mI (1273) touch: SPI crudo: CS=40 DO=13 (comando+datos en una sola transaccion)[0m
+[0;32mI (1274) touch:   2000 kHz modo 0: Z1=0x000000 Z2=0x007EC0 X=0x007FF8 Y=0x0072C0[0m
+[0;32mI (1275) touch:   2000 kHz modo 1: Z1=0x003FC0 Z2=0x007FF8 X=0x000000 Y=0x000000[0m
+[0;32mI (1275) touch:   2000 kHz modo 3: Z1=0x000058 Z2=0x007F00 X=0x007FF8 Y=0x007200[0m
+[0;32mI (1276) touch:   1000 kHz modo 0: Z1=0x000000 Z2=0x007F00 X=0x007FF8 Y=0x007200[0m
+[0;32mI (1277) touch:    500 kHz modo 0: Z1=0x000000 Z2=0x007E18 X=0x007FF8 Y=0x007078[0m
+[0;32mI (1277) touch:   pull-up en DO: Z1=0x000018 Z2=0x007FF8 X=0x007FF8 Y=0x0071F8[0m
+[0;32mI (1278) app: Iniciando touch XPT2046...[0m
+[0;32mI (1279) touch: Calibracion cargada: x[3926..280] y[3994..63] swap=1[0m
+[0;32mI (1279) touch: XPT2046 listo en CS=40 (2000 kHz)[0m
+[0;32mI (1279) app: Auto-test touch: err=0 pressed=0 raw=0,0 z=75[0m
+[0;32mI (1280) app: Arrancando LVGL...[0m
+[0;32mI (1280) ui: held=0 calibrado=1[0m
+[0;32mI (1550) wifi_ui: Credenciales cargadas para "ARSS"[0m
+[0;32mI (1571) pp: pp rom version: e7ae62f[0m
+[0;32mI (1572) net80211: net80211 rom version: e7ae62f[0m
+[0;32mI (1572) ui: LVGL 8.4.0: 480x320, buffer 480x40 px (x2), 20 ms[0m
+[0;32mI (1573) wifi:wifi driver task: 3fcd7aa0, prio:23, stack:6656, core=0[0m
+[0;32mI (1577) wifi:wifi firmware version: 0947e8b[0m
+[0;32mI (1578) wifi:wifi certification version: v7.0[0m
+[0;32mI (1578) wifi:config NVS flash: enabled[0m
+[0;32mI (1578) wifi:config nano formatting: disabled[0m
+[0;32mI (1578) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (1579) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (1579) wifi:Init management short buffer num: 32[0m
+[0;32mI (1579) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (1579) wifi:Init static tx FG buffer num: 2[0m
+[0;32mI (1579) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (1580) wifi:Init static rx buffer num: 10[0m
+[0;32mI (1580) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (1581) ui: UI lista[0m
+[0;32mI (1581) wifi_init: rx ba win: 6[0m
+[0;32mI (1581) wifi_init: accept mbox: 6[0m
+[0;32mI (1581) wifi_init: tcpip mbox: 32[0m
+[0;32mI (1581) wifi_init: udp mbox: 6[0m
+[0;32mI (1582) wifi_init: tcp mbox: 6[0m
+[0;32mI (1582) wifi_init: tcp tx win: 5760[0m
+[0;32mI (1582) wifi_init: tcp rx win: 5760[0m
+[0;32mI (1582) wifi_init: tcp mss: 1440[0m
+[0;32mI (1582) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (1582) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;33mW (1583) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (1583) app: Todo listo. Si mantienes pulsada la pantalla al reiniciar,[0m
+[0;32mI (1584) phy_init: phy_version 711,97bcf0a2,Aug 25 2025,19:04:10[0m
+[0;32mI (1620) wifi:mode : sta (1c:db:d4:45:56:b0)[0m
+[0;32mI (1621) wifi:enable tsf[0m
+[0;32mI (1622) wifi_ui: WiFi UI lista (estado=ok)[0m
+[0;32mI (1623) clock_ui: Hora restaurada de NVS: 1795928876[0m
+[0;32mI (1624) wifi_ui: Auto-conectando a "ARSS"[0m
+[0;32mI (1624) clock_ui: Hora local inicial: 2026-11-29 01:07[0m
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x8 (TG1WDT_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4038b435
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x152c
+load:0x403c8700,len:0xce4
+load:0x403cb700,len:0x2efc
+entry 0x403c8920
+[0;32mI (24) boot: ESP-IDF v5.5.4 2nd stage bootloader[0m
+[0;32mI (24) boot: compile time Nov 27 2026 12:20:21[0m
+[0;32mI (24) boot: Multicore bootloader[0m
+[0;32mI (24) boot: chip revision: v0.2[0m
+[0;32mI (24) boot: efuse block revision: v1.3[0m
+[0;32mI (25) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (25) boot.esp32s3: SPI Mode       : DIO[0m
+[0;32mI (25) boot.esp32s3: SPI Flash Size : 16MB[0m
+[0;33mW (25) boot.esp32s3: PRO CPU has been reset by WDT.[0m
+[0;33mW (26) boot.esp32s3: APP CPU has been reset by WDT.[0m
+[0;32mI (26) boot: Enabling RNG early entropy source...[0m
+[0;32mI (26) boot: Partition Table:[0m
+[0;32mI (26) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (27) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (27) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (27) boot:  2 factory          factory app      00 00 00010000 00177000[0m
+[0;32mI (28) boot: End of partition table[0m
+[0;32mI (28) esp_image: segment 0: paddr=00010020 vaddr=3c0f0020 size=68a8ch (428684) map[0m
+[0;32mI (104) esp_image: segment 1: paddr=00078ab4 vaddr=3fc9b600 size=059a8h ( 22952) load[0m
+[0;32mI (109) esp_image: segment 2: paddr=0007e464 vaddr=40374000 size=01bb4h (  7092) load[0m
+[0;32mI (111) esp_image: segment 3: paddr=00080020 vaddr=42000020 size=eb954h (964948) map[0m
+[0;32mI (281) esp_image: segment 4: paddr=0016b97c vaddr=40375bb4 size=159ach ( 88492) load[0m
+[0;32mI (301) esp_image: segment 5: paddr=00181330 vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (311) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (311) boot: Disabling RNG early entropy source...[0m
+[0;32mI (312) cpu_start: Multicore app[0m
+[0;32mI (322) cpu_start: Pro cpu start user code[0m
+[0;32mI (322) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (322) app_init: Application information:[0m
+[0;32mI (322) app_init: Project name:     TFT480x320[0m
+[0;32mI (322) app_init: App version:      1[0m
+[0;32mI (322) app_init: Compile time:     Nov 29 2026 00:17:00[0m
+[0;32mI (323) app_init: ELF file SHA256:  950e5cf51...[0m
+[0;32mI (323) app_init: ESP-IDF:          v5.5.4[0m
+[0;32mI (323) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (323) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (323) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (323) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (324) heap_init: At 3FCAA690 len 0003F080 (252 KiB): RAM[0m
+[0;32mI (324) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (324) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (324) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM[0m
+[0;32mI (325) spi_flash: detected chip: boya[0m
+[0;32mI (325) spi_flash: flash io: dio[0m
+[0;32mI (326) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (326) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (327) main_task: Started on CPU0[0m
+[0;32mI (328) main_task: Calling app_main()[0m
+[0;32mI (340) app: Iniciando pantalla ST7796S...[0m
+[0;32mI (341) touch: Enfoque bit-bang: CS=40 SCK=12 MOSI=11 DO=13[0m
+[0;32mI (342) touch:   normal   Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (342) touch:   normal   Z2: 0x7FB000 / 0x7FC800  ->  4086 / 4089[0m
+[0;32mI (343) touch:   normal   X : 0x7FF800 / 0x383000  ->  4095 / 1798[0m
+[0;32mI (344) touch:   normal   Y : 0x6D9000 / 0x71F800  ->  3506 / 3647[0m
+[0;32mI (345) touch:   pull-up  Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (345) touch:   pull-up  Z2: 0x7FB000 / 0x7FC000  ->  4086 / 4088[0m
+[0;32mI (346) touch:   pull-up  X : 0x7FF800 / 0x379000  ->  4095 / 1778[0m
+[0;32mI (347) touch:   pull-up  Y : 0x6D7800 / 0x71D000  ->  3503 / 3642[0m
+[0;32mI (348) touch:   pull-dn  Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (348) touch:   pull-dn  Z2: 0x7FC000 / 0x7FC000  ->  4088 / 4088[0m
+[0;32mI (349) touch:   pull-dn  X : 0x7FF800 / 0x375800  ->  4095 / 1771[0m
+[0;32mI (350) touch:   pull-dn  Y : 0x6D7000 / 0x71B000  ->  3502 / 3638[0m
+[0;32mI (351) touch:   swap clk Z1: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (351) touch:   swap clk Z2: 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (352) touch:   swap clk X : 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (353) touch:   swap clk Y : 0x000000 / 0x000000  ->     0 /    0[0m
+[0;32mI (357) touch: MISO (GPIO13): pull-up=1 pull-down=0 -> pin libre (nada lo esta sosteniendo)[0m
+[0;32mI (361) touch: MISO forzado a 1 -> lee 1 | forzado a 0 -> lee 0 (no hay corto)[0m
+[0;32mI (362) touch: bit-bang CS=40: Z1=0x000000 Z2=0x7f8800 X=0x7ff800[0m
+[0;32mI (362) touch: Bit-bang: barriendo SCK x MOSI (CS=40 fijo, DO=13 fijo)...[0m
+[0;33mW (364) touch:   >>> SCK=12 MOSI=11 -> Z1=   0 Z2=4088 (estable)[0m
+[0;32mI (994) touch: Bit-bang terminado: 1 parejas SCK/MOSI validas[0m
+[0;32mI (996) st7796: version: 1.5.0[0m
+[0;32mI (996) st7796_general: LCD panel create success, version: 1.5.0[0m
+[0;32mI (1226) display: ST7796S 480x320 listo (SPI 40 MHz, BGR, invert=0)[0m
+[0;32mI (1227) app: ID del LCD por MISO=GPIO13: FF FF FF (err=ESP_OK)[0m
+[0;32mI (1227) touch: SPI crudo: CS=40 DO=13 (comando+datos en una sola transaccion)[0m
+[0;32mI (1228) touch:   2000 kHz modo 0: Z1=0x000000 Z2=0x007F00 X=0x007FF8 Y=0x007360[0m
+[0;32mI (1229) touch:   2000 kHz modo 1: Z1=0x003F80 Z2=0x007FF8 X=0x000000 Y=0x000000[0m
+[0;32mI (1229) touch:   2000 kHz modo 3: Z1=0x000010 Z2=0x007F20 X=0x007FF8 Y=0x0072E0[0m
+[0;32mI (1230) touch:   1000 kHz modo 0: Z1=0x000040 Z2=0x007EF8 X=0x007FF8 Y=0x007200[0m
+[0;32mI (1231) touch:    500 kHz modo 0: Z1=0x000000 Z2=0x007FC0 X=0x007FF8 Y=0x007200[0m
+[0;32mI (1231) touch:   pull-up en DO: Z1=0x000000 Z2=0x007E80 X=0x007FF8 Y=0x0073F8[0m
+[0;32mI (1232) app: Iniciando touch XPT2046...[0m
+[0;32mI (1233) touch: Calibracion cargada: x[3926..280] y[3994..63] swap=1[0m
+[0;32mI (1233) touch: XPT2046 listo en CS=40 (2000 kHz)[0m
+[0;32mI (1233) app: Auto-test touch: err=0 pressed=0 raw=0,0 z=11[0m
+[0;32mI (1234) app: Arrancando LVGL...[0m
+[0;32mI (1234) ui: held=0 calibrado=1[0m
+[0;32mI (1503) wifi_ui: Credenciales cargadas para "ARSS"[0m
+[0;32mI (1524) pp: pp rom version: e7ae62f[0m
+[0;32mI (1525) net80211: net80211 rom version: e7ae62f[0m
+[0;32mI (1526) ui: LVGL 8.4.0: 480x320, buffer 480x40 px (x2), 20 ms[0m
+[0;32mI (1526) ui: UI lista[0m
+[0;32mI (1526) app: Todo listo. Si mantienes pulsada la pantalla al reiniciar,[0m
+[0;32mI (1526) app: vuelve a abrir la calibracion del touch.[0m
+[0;32mI (1527) wifi:wifi driver task: 3fcd7aa0, prio:23, stack:6656, core=0[0m
+[0;32mI (1531) wifi:wifi firmware version: 0947e8b[0m
+[0;32mI (1532) wifi:wifi certification version: v7.0[0m
+[0;32mI (1532) wifi:config NVS flash: enabled[0m
+[0;32mI (1532) wifi:config nano formatting: disabled[0m
+[0;32mI (1532) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (1533) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (1533) wifi:Init management short buffer num: 32[0m
+[0;32mI (1533) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (1533) wifi:Init static tx FG buffer num: 2[0m
+[0;32mI (1533) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (1534) wifi:Init static rx buffer num: 10[0m
+[0;32mI (1534) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (1526) main_task: Returned from app_main()[0m
+[0;32mI (1535) wifi_init: rx ba win: 6[0m
+[0;32mI (1535) wifi_init: accept mbox: 6[0m
+[0;32mI (1535) wifi_init: tcpip mbox: 32[0m
+[0;32mI (1535) wifi_init: udp mbox: 6[0m
+[0;32mI (1536) wifi_init: tcp mbox: 6[0m
+[0;32mI (1536) wifi_init: tcp tx win: 5760[0m
+[0;32mI (1536) wifi_init: tcp rx win: 5760[0m
+[0;32mI (1536) wifi_init: tcp mss: 1440[0m
+[0;32mI (1536) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (1536) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;33mW (1537) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (1538) phy_init: phy_version 711,97bcf0a2,Aug 25 2025,19:04:10[0m
+[0;32mI (1573) wifi:mode : sta (1c:db:d4:45:56:b0)[0m
+[0;32mI (1574) wifi:enable tsf[0m
+[0;32mI (1575) wifi_ui: WiFi UI lista (estado=ok)[0m
+[0;32mI (1576) clock_ui: Hora restaurada de NVS: 1795928876[0m
+[0;32mI (1577) wifi_ui: Auto-conectando a "ARSS"[0m
+[0;32mI (1577) clock_ui: Hora local inicial: 2026-11-29 01:07[0m
+[0;32mI (1623) clock_ui: Clock UI lista (UTC-4)[0m
+[0;32mI (1683) ui: heap libre tras UI+WiFi: 78736 bytes[0m
+[0;32mI (2392) wifi:new:<7,0>, old:<1,0>, ap:<255,255>, sta:<7,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (2393) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (3394) wifi:state: auth -> init (0x200)[0m
+[0;32mI (3395) wifi:new:<7,0>, old:<7,0>, ap:<255,255>, sta:<7,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;33mW (3396) wifi_ui: Desconectado, reason=2[0m
+[0;32mI (4942) wifi_ui: Reintento de conexion (1/3)[0m
+[0;33mW (4944) wifi_ui: Tiempo de conexion agotado[0m
+[0;32mI (4945) wifi_ui: Pantalla WiFi activa[0m
+[0;33mW (4946) wifi_ui: Desconectado, reason=36[0m
+[0;32mI (7581) wifi_ui: Escaneo: 4 redes visibles[0m
+[0;32mI (7606) wifi_ui: Red seleccionada: ARSS (WPA/WPA2)[0m

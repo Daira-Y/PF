@@ -1,0 +1,46 @@
+# ---- Target ----
+CONFIG_IDF_TARGET="esp32s3"
+
+# ---- Flash / particiones ----
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_ESPTOOLPY_FLASHSIZE="16MB"
+
+# ---- Rendimiento ----
+CONFIG_COMPILER_OPTIMIZATION_PERF=y
+CONFIG_FREERTOS_HZ=1000
+
+# ---- Consola por USB-Serial/JTAG (la placa no tiene UART-USB aparte) ----
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+
+# ---- Tareas ----
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+
+# ---- Logs ----
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y
+
+# ==========================================================================
+#  LVGL 8.4 (se configura por Kconfig, no hace falta lv_conf.h)
+# ==========================================================================
+CONFIG_LV_COLOR_DEPTH_16=y
+# El panel ST7796 por SPI espera el byte alto primero: esto lo hace gratis
+CONFIG_LV_COLOR_16_SWAP=y
+# Con 8 pantallas creadas a la vez el pool interno de LVGL no alcanza.
+# Usando malloc del sistema se evita el crash por OOM al arrancar la UI.
+CONFIG_LV_MEM_CUSTOM=y
+CONFIG_LV_MEM_SIZE_KILOBYTES=64
+CONFIG_LV_DPI_DEF=140
+# Fuentes usadas por los archivos generados por EEZ
+CONFIG_LV_FONT_MONTSERRAT_8=y
+CONFIG_LV_FONT_MONTSERRAT_10=y
+CONFIG_LV_FONT_MONTSERRAT_12=y
+CONFIG_LV_FONT_MONTSERRAT_14=y
+CONFIG_LV_FONT_MONTSERRAT_16=y
+CONFIG_LV_FONT_MONTSERRAT_18=y
+CONFIG_LV_FONT_MONTSERRAT_20=y
+CONFIG_LV_FONT_MONTSERRAT_22=y
+CONFIG_LV_FONT_MONTSERRAT_24=y
+CONFIG_LV_FONT_MONTSERRAT_26=y
+
+# Particion custom: app 4MB + NVS + storage restante
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"

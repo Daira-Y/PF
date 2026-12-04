@@ -1,0 +1,154 @@
+Command: ninja flash
+[0/1] Re-running CMake...
+-- Minimal build - OFF
+-- git rev-parse returned 'fatal: not a git repository (or any of the parent directories): .git'
+-- Could not use 'git describe' to determine PROJECT_VER.
+-- Building ESP-IDF components for target esp32s3
+NOTICE: Processing 4 dependencies:
+NOTICE: [1/4] espressif/cmake_utilities (0.5.3)
+NOTICE: [2/4] espressif/esp_lcd_st7796 (1.5.0)
+NOTICE: [3/4] lvgl/lvgl (8.4.0)
+NOTICE: [4/4] idf (5.5.4)
+-- ESP-TEE is currently supported only on the esp32c6;esp32h2;esp32c5 SoCs
+-- Project sdkconfig file C:/Users/alexr/Desktop/TFT480x320/sdkconfig
+Loading defaults file C:/Users/alexr/Desktop/TFT480x320/sdkconfig.defaults...
+C:\Users\alexr\AppData\Local\Temp\kconfgen_tmpb3k18qld:22 line was updated to # ==========================================================================n
+C:\Users\alexr\AppData\Local\Temp\kconfgen_tmpb3k18qld:24 line was updated to # ==========================================================================n
+-- Compiler supported targets: xtensa-esp-elf
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- USING O3
+-- App "TFT480x320" version: 1
+-- Adding linker script C:/Users/alexr/Desktop/TFT480x320/build/esp-idf/esp_system/ld/memory.ld
+-- Adding linker script C:/Users/alexr/Desktop/TFT480x320/build/esp-idf/esp_system/ld/sections.ld.in
+-- Adding linker script D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.ld
+-- Adding linker script D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.api.ld
+-- Adding linker script D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.bt_funcs.ld
+-- Adding linker script D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.libgcc.ld
+-- Adding linker script D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.wdt.ld
+-- Adding linker script D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.version.ld
+-- Adding linker script D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.ble_master.ld
+-- Adding linker script D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.ble_50.ld
+-- Adding linker script D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.ble_smp.ld
+-- Adding linker script D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.ble_dtm.ld
+-- Adding linker script D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.ble_test.ld
+-- Adding linker script D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.ble_scan.ld
+-- Adding linker script D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.libc.ld
+-- Adding linker script D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.newlib.ld
+-- Adding linker script D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/soc/esp32s3/ld/esp32s3.peripherals.ld
+-- ESP_LCD_ST7796: 1.5.0
+-- Components: app_trace app_update bootloader bootloader_support bt clock_ui cmock console cxx display driver efuse esp-tls esp_adc esp_app_format esp_bootloader_format esp_coex esp_common esp_driver_ana_cmpr esp_driver_bitscrambler esp_driver_cam esp_driver_dac esp_driver_gpio esp_driver_gptimer esp_driver_i2c esp_driver_i2s esp_driver_isp esp_driver_jpeg esp_driver_ledc esp_driver_mcpwm esp_driver_parlio esp_driver_pcnt esp_driver_ppa esp_driver_rmt esp_driver_sdio esp_driver_sdm esp_driver_sdmmc esp_driver_sdspi esp_driver_spi esp_driver_touch_sens esp_driver_tsens esp_driver_twai esp_driver_uart esp_driver_usb_serial_jtag esp_eth esp_event esp_gdbstub esp_hal_ieee802154 esp_hid esp_http_client esp_http_server esp_https_ota esp_https_server esp_hw_support esp_lcd esp_local_ctrl esp_mm esp_netif esp_netif_stack esp_partition esp_phy esp_pm esp_psram esp_ringbuf esp_rom esp_security esp_system esp_timer esp_vfs_console esp_wifi espcoredump espressif__cmake_utilities espressif__esp_lcd_st7796 esptool_py fatfs freertos gui hal heap http_parser idf_test ieee802154 json log lvgl__lvgl lwip main mbedtls mqtt newlib nvs_flash nvs_sec_provider openthread partition_table perfmon protobuf-c protocomm pthread rt sdmmc soc spi_flash spiffs tcp_transport touch touch_element ui ulp unity usb vfs wear_levelling wifi_provisioning wifi_ui wpa_supplicant xtensa
+-- Component paths: D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/app_trace D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/app_update D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/bootloader D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/bootloader_support D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/bt C:/Users/alexr/Desktop/TFT480x320/components/clock_ui D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/cmock D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/console D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/cxx C:/Users/alexr/Desktop/TFT480x320/components/display D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/driver D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/efuse D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp-tls D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_adc D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_app_format D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_bootloader_format D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_coex D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_common D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_ana_cmpr D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_bitscrambler D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_cam D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_dac D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_gpio D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_gptimer D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_i2c D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_i2s D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_isp D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_jpeg D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_ledc D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_mcpwm D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_parlio D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_pcnt D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_ppa D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_rmt D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_sdio D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_sdm D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_sdmmc D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_sdspi D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_spi D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_touch_sens D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_tsens D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_twai D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_uart D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_usb_serial_jtag D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_eth D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_event D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_gdbstub D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_hal_ieee802154 D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_hid D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_http_client D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_http_server D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_https_ota D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_https_server D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_hw_support D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_lcd D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_local_ctrl D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_mm D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_netif D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_netif_stack D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_partition D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_phy D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_pm D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_psram D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_ringbuf D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_rom D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_security D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_system D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_timer D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_vfs_console D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_wifi D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/espcoredump C:/Users/alexr/Desktop/TFT480x320/managed_components/espressif__cmake_utilities C:/Users/alexr/Desktop/TFT480x320/managed_components/espressif__esp_lcd_st7796 D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esptool_py D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/fatfs D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/freertos C:/Users/alexr/Desktop/TFT480x320/components/gui D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/hal D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/heap D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/http_parser D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/idf_test D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/ieee802154 D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/json D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/log C:/Users/alexr/Desktop/TFT480x320/managed_components/lvgl__lvgl D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/lwip C:/Users/alexr/Desktop/TFT480x320/main D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/mbedtls D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/mqtt D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/newlib D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/nvs_flash D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/nvs_sec_provider D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/openthread D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/partition_table D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/perfmon D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/protobuf-c D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/protocomm D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/pthread D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/rt D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/sdmmc D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/soc D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/spi_flash D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/spiffs D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/tcp_transport C:/Users/alexr/Desktop/TFT480x320/components/touch D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/touch_element C:/Users/alexr/Desktop/TFT480x320/components/ui D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/ulp D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/unity D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/usb D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/vfs D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/wear_levelling D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/wifi_provisioning C:/Users/alexr/Desktop/TFT480x320/components/wifi_ui D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/wpa_supplicant D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/xtensa
+-- Configuring done (16.8s)
+-- Generating done (4.3s)
+-- Build files have been written to: C:/Users/alexr/Desktop/TFT480x320/build
+[1/11] Performing build step for 'bootloader'
+[1/1] C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Users\alexr\Desktop\TFT480x320\build\bootloader\esp-idf\esptool_py && C:\Espressif\tools\python\v5.5.4\venv\Scripts\python.exe D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 C:/Users/alexr/Desktop/TFT480x320/build/bootloader/bootloader.bin"
+Bootloader binary size 0x5160 bytes. 0x2ea0 bytes (36%) free.
+[2/11] No install step for 'bootloader'
+[3/11] Completed 'bootloader'
+[4/11] Building C object esp-idf/clock_ui/CMakeFiles/__idf_clock_ui.dir/clock_ui.c.obj
+[5/11] Linking C static library esp-idf\clock_ui\libclock_ui.a
+[6/11] Generating esp-idf/esp_system/ld/sections.ld
+[7/11] Linking CXX executable TFT480x320.elf
+[8/11] Generating binary image from built executable
+esptool.py v4.12.dev3
+Creating esp32s3 image...
+Merged 2 ELF sections
+Successfully created esp32s3 image.
+Generated C:/Users/alexr/Desktop/TFT480x320/build/TFT480x320.bin
+[9/11] C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Users\alexr\Desktop\TFT480x320\build\esp-idf\esptool_py && C:\Espressif\tools\python\v5.5.4\venv\Scripts\python.exe D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app C:/Users/alexr/Desktop/TFT480x320/build/partition_table/partition-table.bin C:/Users/alexr/Desktop/TFT480x320/build/TFT480x320.bin"
+TFT480x320.bin binary size 0x155c70 bytes. Smallest app partition is 0x177000 bytes. 0x21390 bytes (9%) free.
+[9/11] C:\WINDOWS\system32\cmd.exe /C "cd /D D:\Others\Descargas\.espressif\v5.5.4\esp-idf\components\esptool_py && C:\Espressif\tools\cmake\3.30.2\bin\cmake.exe -D IDF_PATH=D:/Others/Descargas/.espressif/v5.5.4/esp-idf -D SERIAL_TOOL=C:/Espressif/tools/python/v5.5.4/venv/Scripts/python.exe;;D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esptool_py/esptool/esptool.py;--chip;esp32s3 -D SERIAL_TOOL_ARGS=--before=default_reset;--after=hard_reset;write_flash;@flash_args -D WORKING_DIRECTORY=C:/Users/alexr/Desktop/TFT480x320/build -P D:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esptool_py/run_serial_tool.cmake"
+esptool.py --chip esp32s3 -p COM12 -b 460800 --before=default_reset --after=hard_reset write_flash --flash_mode dio --flash_freq 80m --flash_size 16MB 0x0 bootloader/bootloader.bin 0x10000 TFT480x320.bin 0x8000 partition_table/partition-table.bin
+esptool.py v4.12.dev3
+Serial port COM12
+Connecting...
+Chip is ESP32-S3 (QFN56) (revision v0.2)
+Features: WiFi, BLE, Embedded PSRAM 8MB (AP_3v3)
+Crystal is 40MHz
+USB mode: USB-Serial/JTAG
+MAC: 1c:db:d4:45:56:b0
+Uploading stub...
+Running stub...
+Stub running...
+Changing baud rate to 460800
+Changed.
+Configuring flash size...
+Flash will be erased from 0x00000000 to 0x00005fff...
+Flash will be erased from 0x00010000 to 0x00165fff...
+Flash will be erased from 0x00008000 to 0x00008fff...
+SHA digest in image updated
+Compressed 20832 bytes to 13355...
+Writing at 0x00000000... (100 %)
+Wrote 20832 bytes (13355 compressed) at 0x00000000 in 0.3 seconds (effective 495.0 kbit/s)...
+Hash of data verified.
+Compressed 1399920 bytes to 864727...
+Writing at 0x00010000... (1 %)
+Writing at 0x0001c398... (3 %)
+Writing at 0x0002a088... (5 %)
+Writing at 0x00033664... (7 %)
+Writing at 0x0003b644... (9 %)
+Writing at 0x0004426f... (11 %)
+Writing at 0x0004d097... (13 %)
+Writing at 0x0005644b... (15 %)
+Writing at 0x0005f5a4... (16 %)
+Writing at 0x00065592... (18 %)
+Writing at 0x0006b003... (20 %)
+Writing at 0x00070f9b... (22 %)
+Writing at 0x00077420... (24 %)
+Writing at 0x0007f676... (26 %)
+Writing at 0x000889e1... (28 %)
+Writing at 0x0009257d... (30 %)
+Writing at 0x0009860c... (32 %)
+Writing at 0x0009dbb4... (33 %)
+Writing at 0x000a3652... (35 %)
+Writing at 0x000a9460... (37 %)
+Writing at 0x000ae755... (39 %)
+Writing at 0x000b39f4... (41 %)
+Writing at 0x000b9022... (43 %)
+Writing at 0x000be267... (45 %)
+Writing at 0x000c3b43... (47 %)
+Writing at 0x000c9213... (49 %)
+Writing at 0x000ce849... (50 %)
+Writing at 0x000d3ecc... (52 %)
+Writing at 0x000d9156... (54 %)
+Writing at 0x000de299... (56 %)
+Writing at 0x000e32a9... (58 %)
+Writing at 0x000e8d52... (60 %)
+Writing at 0x000ee2f0... (62 %)
+Writing at 0x000f38a9... (64 %)
+Writing at 0x000f8dab... (66 %)
+Writing at 0x000fe87b... (67 %)
+Writing at 0x00103e1a... (69 %)
+Writing at 0x00108e8a... (71 %)
+Writing at 0x0010e0b7... (73 %)
+Writing at 0x00113193... (75 %)
+Writing at 0x00118352... (77 %)
+Writing at 0x0011d55c... (79 %)
+Writing at 0x00122731... (81 %)
+Writing at 0x00127e12... (83 %)
+Writing at 0x0012d86b... (84 %)
+Writing at 0x00132c59... (86 %)
+Writing at 0x0013c03c... (88 %)
+Writing at 0x00142186... (90 %)
+Writing at 0x00147942... (92 %)
+Writing at 0x001505da... (94 %)
+Writing at 0x00155f99... (96 %)
+Writing at 0x0015bff8... (98 %)
+Writing at 0x00161398... (100 %)
+Wrote 1399920 bytes (864727 compressed) at 0x00010000 in 9.1 seconds (effective 1226.8 kbit/s)...
+Hash of data verified.
+Compressed 3072 bytes to 105...
+Writing at 0x00008000... (100 %)
+Wrote 3072 bytes (105 compressed) at 0x00008000 in 0.1 seconds (effective 459.9 kbit/s)...
+Hash of data verified.
+
+Leaving...
+Hard resetting via RTS pin...

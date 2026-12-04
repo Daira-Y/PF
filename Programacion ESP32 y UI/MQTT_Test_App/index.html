@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VerMqtt · Monitor ESP32</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f9cff'/%3E%3Ccircle cx='32' cy='32' r='13' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">◈</span>
+    <div>
+      <h1>VerMqtt</h1>
+      <p>Monitor del ESP32 por MQTT</p>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <span id="connPill" class="pill pill-idle"><span class="dot"></span><span id="connPillText">Desconectado</span></span>
+    <button id="themeBtn" class="btn btn-ghost" title="Cambiar tema">🌙 Tema</button>
+  </div>
+</header>
+
+<nav class="anchors">
+  <a href="#conexion">Conexión</a>
+  <a href="#diagnostico">Diagnóstico</a>
+  <a href="#estado">Estado</a>
+  <a href="#telemetria">Telemetría</a>
+  <a href="#activas">Activas</a>
+  <a href="#reglas">Reglas</a>
+  <a href="#eventos">Eventos</a>
+  <a href="#comandos">Comandos</a>
+  <a href="#acks">Acks</a>
+  <a href="#raw">JSON crudo</a>
+</nav>
+
+<main>
+  <!-- ================= CONEXION ================= -->
+  <section id="conexion" class="card span2">
+    <div class="card-head">
+      <h2><span class="dot-accent"></span>Conexión</h2>
+      <span class="hint">El navegador usa MQTT sobre WebSocket (no TCP 1883).</span>
+    </div>
+
+    <div class="grid-form">
+      <label class="field span2">
+        <span>URL WebSocket del broker</span>
+        <input id="wsUrl" type="text" spellcheck="false" placeholder="ws://broker.emqx.io:8083/mqtt">
+      </label>
+
+      <div class="span2 preset-row">
+        <button type="button" class="btn btn-ghost btn-sm" data-preset="ws://broker.emqx.io:8083/mqtt">ws · 8083 (sin TLS)</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-preset="wss://broker.emqx.io:8084/mqtt">wss · 8084 (TLS)</button>
+        <span id="mixedWarn" class="inline-warn" hidden>⚠ Página en HTTPS: usa <code>wss://</code>.</span>
+      </div>
+
+      <label class="field">
+        <span>Prefijo del equipo</span>
+        <input id="prefix" type="text" spellcheck="false" placeholder="tft480x320/4556b0">
+      </label>
+
+      <label class="field">
+        <span>Token (comandos)</span>
+        <input id="token" type="text" spellcheck="false" placeholder="16 hex">
+      </label>
+
+      <label class="field">
+        <span>Client ID</span>
+        <input id="clientId" type="text" spellcheck="false">
+      </label>
+
+      <label class="field">
+        <span>Usuario (opcional)</span>
+        <input id="username" type="text" autocomplete="off">
+      </label>
+
+      <label class="field">
+        <span>Password (opcional)</span>
+        <input id="password" type="password" autocomplete="off">
+      </label>
+    </div>
+
+    <div class="btn-row">
+      <button id="connectBtn" class="btn btn-primary">Conectar</button>
+      <button id="disconnectBtn" class="btn btn-ghost" disabled>Desconectar</button>
+      <button id="pingBtn" class="btn" disabled>Ping</button>
+      <button id="detectBtn" class="btn btn-ghost btn-sm" title="Buscar prefijos tft480x320/*/status">Detectar prefijo</button>
+    </div>
+
+    <div id="detectWrap" class="detect" hidden>
+      Detectado: <code id="detectPrefix"></code>
+      <button id="useDetectedBtn" class="btn btn-sm">Usar</button>
+    </div>
+
+    <div class="conn-meta">
+      <span id="connMeta">Sin conexión.</span>
+      <span id="tokenNote" class="hint"></span>
+    </div>
+  </section>
+
+  <!-- ================= DIAGNOSTICO ================= -->
+  <section id="diagnostico" class="card">
+    <div class="card-head">
+      <h2><span class="dot-accent"></span>¿Funciona mi servidor?</h2>
+    </div>
+    <ul id="diagList" class="checklist"></ul>
+    <div class="btn-row">
+      <button id="selfTestBtn" class="btn btn-primary" disabled>Probar servidor</button>
+      <span id="selfTestState" class="hint"></span>
+    </div>
+  </section>
+
+  <!-- ================= ESTADO ================= -->
+  <section id="estado" class="card">
+    <div class="card-head">
+      <h2><span class="dot-accent"></span>Estado</h2>
+      <span id="statusBadge" class="pill pill-idle"><span class="dot"></span><span>sin dato</span></span>
+    </div>
+    <div class="meta-grid">
+      <div class="meta"><span>Último status</span><strong id="statusAge">—</strong></div>
+      <div class="meta"><span>Retenido</span><strong id="statusRetained">—</strong></div>
+      <div class="meta"><span>Reglas</span><strong id="statRules">0</strong></div>
+      <div class="meta"><span>Activas</span><strong id="statActive">0</strong></div>
+      <div class="meta"><span>Mensajes recibidos</span><strong id="statIn">0</strong></div>
+      <div class="meta"><span>Enviados</span><strong id="statOut">0</strong></div>
+    </div>
+  </section>
+
+  <!-- ================= TELEMETRIA ================= -->
+  <section id="telemetria" class="card span2">
+    <div class="card-head">
+      <h2><span class="dot-accent"></span>Telemetría</h2>
+      <span id="telemetryAge" class="hint">sin datos</span>
+    </div>
+
+    <div class="tiles">
+      <div class="tile"><span>Uptime</span><strong id="tUptime">—</strong></div>
+      <div class="tile"><span>Heap libre</span><strong id="tHeap">—</strong></div>
+      <div class="tile"><span>RSSI</span><strong id="tRssi">—</strong></div>
+      <div class="tile"><span>IP</span><strong id="tIp">—</strong></div>
+      <div class="tile"><span>Alarmas</span><strong id="tAlarms">—</strong></div>
+      <div class="tile"><span>Activas</span><strong id="tActive">—</strong></div>
+      <div class="tile"><span>Timestamp</span><strong id="tTs">—</strong></div>
+      <div class="tile"><span>Token</span><strong id="tToken" class="mono">—</strong></div>
+    </div>
+
+    <div class="two-col">
+      <div class="subcard">
+        <div class="subcard-head"><h3>Sensores</h3><span id="sensorsHint" class="hint"></span></div>
+        <div id="sensors" class="sensor-list"><p class="empty">Sin lecturas todavía.</p></div>
+      </div>
+      <div class="subcard">
+        <div class="subcard-head"><h3>Histórico</h3><span class="hint">últimas 60 muestras</span></div>
+        <div class="spark-row">
+          <div class="spark-box"><span>Heap (KB)</span><svg id="sparkHeap" viewBox="0 0 100 30" preserveAspectRatio="none"></svg></div>
+          <div class="spark-box"><span>RSSI (dBm)</span><svg id="sparkRssi" viewBox="0 0 100 30" preserveAspectRatio="none"></svg></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ACTIVAS ================= -->
+  <section id="activas" class="card">
+    <div class="card-head">
+      <h2><span class="dot-accent"></span>Alarmas activas</h2>
+      <span id="activeCount" class="badge badge-idle">0</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>ID</th><th>Nombre</th><th>Sensor</th><th>Sev.</th><th>Estado</th><th>Valor</th><th>Desde</th></tr></thead>
+        <tbody id="activeBody"><tr><td colspan="7" class="empty">Sin alarmas activas.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= REGLAS ================= -->
+  <section id="reglas" class="card span2">
+    <div class="card-head">
+      <h2><span class="dot-accent"></span>Reglas de alarma</h2>
+      <div class="btn-row tight">
+        <button id="newRuleBtn" class="btn btn-primary btn-sm">Nueva regla</button>
+        <button id="resetSensorBtn" class="btn btn-ghost btn-sm">Reset sensor</button>
+        <button id="refreshRulesBtn" class="btn btn-ghost btn-sm">Refrescar</button>
+        <span id="rulesCount" class="badge badge-idle">0</span>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="rules-table">
+        <thead>
+          <tr>
+            <th>ID</th><th>Nombre</th><th>Sensor</th><th>Condición</th><th>Sev.</th>
+            <th>Activa</th><th>Rango</th><th>Clear</th><th>Retardos</th><th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="rulesBody"><tr><td colspan="10" class="empty">Sin reglas. Pulsa «Refrescar» o envía <code>alarms.list</code>.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= EVENTOS ================= -->
+  <section id="eventos" class="card">
+    <div class="card-head">
+      <h2><span class="dot-accent"></span>Eventos del sistema</h2>
+      <span class="hint">events/system</span>
+    </div>
+    <ul id="sysEvents" class="log"><li class="empty">Sin eventos.</li></ul>
+  </section>
+
+  <section id="aeventos" class="card">
+    <div class="card-head">
+      <h2><span class="dot-accent"></span>Eventos de alarma</h2>
+      <span class="hint">events/alarm</span>
+    </div>
+    <ul id="alarmEvents" class="log"><li class="empty">Sin eventos.</li></ul>
+  </section>
+
+  <!-- ================= COMANDOS ================= -->
+  <section id="comandos" class="card span2">
+    <div class="card-head">
+      <h2><span class="dot-accent"></span>Comandos</h2>
+      <span class="hint">publica en <code id="cmdTopicLabel">…/cmd</code> · QoS 1</span>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-sm" data-quick="ping">Ping</button>
+      <button class="btn btn-sm" data-quick="alarms.list">Listar alarmas</button>
+      <button class="btn btn-sm" data-quick="alarms.get">Ver regla…</button>
+      <button class="btn btn-sm" data-quick="alarms.reset">Reset sensor…</button>
+      <button class="btn btn-sm" data-quick="sensor.simulate">Simular sensor…</button>
+    </div>
+
+    <div class="two-col">
+      <div class="subcard">
+        <div class="subcard-head"><h3>Comando libre</h3></div>
+        <div class="grid-form">
+          <label class="field"><span>cmd</span><input id="freeCmd" type="text" placeholder="alarms.list" spellcheck="false"></label>
+          <label class="field"><span>id</span><input id="freeId" type="text" spellcheck="false"></label>
+          <label class="field span2"><span>payload (JSON, opcional)</span><textarea id="freePayload" rows="3" spellcheck="false" placeholder='{"id":"al-000001"}'></textarea></label>
+        </div>
+        <div class="btn-row">
+          <button id="sendFreeBtn" class="btn btn-primary btn-sm">Enviar</button>
+          <span class="hint">El token se añade automáticamente (salvo en ping).</span>
+        </div>
+      </div>
+
+      <div class="subcard">
+        <div class="subcard-head"><h3>Simular sensor</h3></div>
+        <div class="grid-form">
+          <label class="field"><span>sensor</span><input id="simSensor" type="number" min="0" value="0"></label>
+          <label class="field"><span>value</span><input id="simValue" type="number" step="0.1" value="1"></label>
+          <label class="field"><span>duration_ms</span><input id="simDuration" type="number" min="0" step="500" value="5000"></label>
+          <label class="field"><span>restore</span>
+            <select id="simRestore">
+              <option value="previous">previous</option>
+              <option value="hold">hold</option>
+              <option value="">(invalidar)</option>
+            </select>
+          </label>
+          <label class="field checkbox"><input id="simValid" type="checkbox" checked><span>valid</span></label>
+        </div>
+        <div class="btn-row"><button id="simSendBtn" class="btn btn-primary btn-sm">Enviar simulación</button></div>
+      </div>
+    </div>
+
+    <div id="lastAckBox" class="last-ack">
+      <span class="hint">Último ack:</span>
+      <div id="lastAck" class="mono empty">—</div>
+    </div>
+  </section>
+
+  <!-- ================= ACKS ================= -->
+  <section id="acks" class="card span2">
+    <div class="card-head">
+      <h2><span class="dot-accent"></span>Acks</h2>
+      <span class="hint">respuestas del equipo a tus comandos</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Hora</th><th>ID</th><th>cmd</th><th>ok</th><th>code</th><th>msg</th><th>applied</th></tr></thead>
+        <tbody id="acksBody"><tr><td colspan="7" class="empty">Sin acks.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= RAW ================= -->
+  <section id="raw" class="card span2">
+    <div class="card-head">
+      <h2><span class="dot-accent"></span>JSON crudo</h2>
+      <div class="btn-row tight">
+        <label class="checkbox inline"><input id="rawPretty" type="checkbox" checked><span>Formatear</span></label>
+        <button id="rawCopyBtn" class="btn btn-ghost btn-sm">Copiar</button>
+        <button id="rawClearBtn" class="btn btn-ghost btn-sm">Limpiar stream</button>
+      </div>
+    </div>
+
+    <div class="raw-grid">
+      <div>
+        <label class="field">
+          <span>Tema</span>
+          <select id="rawTopic"></select>
+        </label>
+        <pre id="rawView" class="raw-view">Selecciona un tema con datos.</pre>
+      </div>
+      <div class="subcard raw-stream-card">
+        <div class="subcard-head"><h3>Stream</h3><span id="rawCount" class="hint">0</span></div>
+        <ul id="rawStream" class="raw-stream"><li class="empty">Sin mensajes.</li></ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= DIALOGO REGLA ================= -->
+<dialog id="ruleDialog">
+  <form id="ruleForm" method="dialog">
+    <h2 id="ruleDialogTitle">Regla</h2>
+    <div class="grid-form">
+      <label class="field"><span>sensor</span><input id="ruleSensor" type="number" min="0" required></label>
+      <label class="field"><span>name</span><input id="ruleName" type="text" maxlength="31"></label>
+      <label class="field"><span>condition</span>
+        <select id="ruleCondition">
+          <option value="out_of_range">out_of_range</option>
+          <option value="above">above</option>
+          <option value="below">below</option>
+          <option value="rapid_change">rapid_change</option>
+        </select>
+      </label>
+      <label class="field"><span>severity</span>
+        <select id="ruleSeverity">
+          <option value="warn">warn</option>
+          <option value="critical">critical</option>
+        </select>
+      </label>
+      <label class="field"><span>low</span><input id="ruleLow" type="number" step="0.01" value="0"></label>
+      <label class="field"><span>high</span><input id="ruleHigh" type="number" step="0.01" value="100"></label>
+      <label class="field"><span>clear_low</span><input id="ruleClearLow" type="number" step="0.01" value="0"></label>
+      <label class="field"><span>clear_high</span><input id="ruleClearHigh" type="number" step="0.01" value="100"></label>
+      <label class="field"><span>delay_on_ms</span><input id="ruleDelayOn" type="number" min="0" step="100" value="0"></label>
+      <label class="field"><span>delay_off_ms</span><input id="ruleDelayOff" type="number" min="0" step="100" value="0"></label>
+      <label class="field checkbox"><input id="ruleEnabled" type="checkbox" checked><span>enabled</span></label>
+    </div>
+    <div class="btn-row dialog-actions">
+      <button type="button" id="ruleCancelBtn" class="btn btn-ghost">Cancelar</button>
+      <button type="submit" id="ruleSaveBtn" class="btn btn-primary">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toasts" class="toasts"></div>
+
+<script src="vendor/mqtt.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

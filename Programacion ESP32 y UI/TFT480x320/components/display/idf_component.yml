@@ -1,0 +1,4 @@
+dependencies:
+  idf: ">=5.0"
+  # Driver oficial del controlador ST7796 (SPI / I80 / MIPI-DSI)
+  espressif/esp_lcd_st7796: "^1.4.0"
