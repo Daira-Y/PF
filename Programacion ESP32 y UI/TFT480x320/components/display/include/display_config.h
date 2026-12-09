@@ -26,8 +26,8 @@
 #define DISPLAY_SPI_MODE    0
 
 /* Lineas que se envian por transaccion (buffer parcial de LVGL).
- * 40 lineas = 480*40*2 = 38.4 KB por buffer. */
-#define DISPLAY_BUF_LINES   40
+ * 20 lineas = 480*20*2 = 19.2 KB por buffer. */
+#define DISPLAY_BUF_LINES   20
 
 /* -------------------- Panel / orientacion / color ----------------------- */
 /* Resolucion nativa del panel (vertical, tal como sale de fabrica) */

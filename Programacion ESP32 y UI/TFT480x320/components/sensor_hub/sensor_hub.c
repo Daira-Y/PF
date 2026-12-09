@@ -9,12 +9,12 @@
 #include "history.h"
 
 static sensor_reading_t s_sensors[SENSOR_HUB_COUNT] = {
-    { .label = "Turbidez",     .unit = "NTU",   .decimals = 2 },
+    { .label = "Turbidez",     .unit = "%",     .decimals = 1 },
     { .label = "pH",           .unit = "pH",    .decimals = 2 },
-    { .label = "Conductividad",.unit = "uS/cm", .decimals = 0 },
+    { .label = "Conductividad",.unit = "mS/cm", .decimals = 2 },
     { .label = "Temperatura",  .unit = "C",     .decimals = 1 },
     { .label = "ORP",          .unit = "mV",    .decimals = 0 },
-    { .label = "TDS",          .unit = "ppm",   .decimals = 0 },
+    { .label = "TDS",          .unit = "mg/L",  .decimals = 0 },
 };
 
 static SemaphoreHandle_t s_lock;

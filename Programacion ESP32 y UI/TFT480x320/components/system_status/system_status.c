@@ -7,6 +7,7 @@
 #include "esp_system.h"
 #include "history.h"
 #include "nvs_flash.h"
+#include "sensor_hub.h"
 #include "wifi_ui.h"
 
 #define SENSOR_COUNT 6
@@ -62,11 +63,17 @@ esp_err_t system_status_get(diag_snapshot_t *out)
         out->wifi_ip[0] = '\0';
     }
 
-    /* No hay todavia driver/ADC real. Dejamos 6 sensores declarados y
-     * pendientes; no se inventa "sensores OK". */
-    out->sensors_total = SENSOR_COUNT;
-    out->sensors_ok = 0;
+    /* Sensores reales: pendiente hasta la primera muestra; OK solo si valida. */
+    out->sensors_total = sensor_hub_count();
+    out->sensors_ok = sensor_hub_valid_count();
     out->sensors_pending = true;
+    for (uint8_t i = 0; i < out->sensors_total; i++) {
+        const sensor_reading_t *r = sensor_hub_get(i);
+        if (r && r->has_sample) {
+            out->sensors_pending = false;
+            break;
+        }
+    }
 
     out->errors_active = 0;
     out->last_error[0] = '\0';

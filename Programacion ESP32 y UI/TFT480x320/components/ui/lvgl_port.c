@@ -4,6 +4,7 @@
 #include "alarms_ui.h"
 #include "alarm_engine.h"
 #include "dash_ui.h"
+#include "sensor_driver.h"
 #include "diag_ui.h"
 #include "settings_ui.h"
 #include "mqtt_link.h"
@@ -39,6 +40,8 @@ static esp_timer_handle_t s_tick_timer;
 static SemaphoreHandle_t s_flush_sem;
 static volatile uint32_t s_frames;
 static volatile uint32_t s_ui_ready;
+/* Touch calibration must own the active screen before EEZ is created. */
+static volatile bool s_calibrating;
 
 /* ------------------------------------------------------------------------- */
 
@@ -120,7 +123,7 @@ static void lvgl_task(void *arg)
             /* La UI (EEZ: eez_flow_init + create_screens) se arranca en esta
              * tarea, que tiene suficiente pila, y ui_tick() solo cuando esta
              * lista, para que tick_screen(g_currentScreen) no salga del array. */
-            if (!s_ui_ready) {
+            if (!s_ui_ready && !s_calibrating) {
                 ui_init();
                 esp_err_t wifi_err = wifi_ui_start();
                 if (wifi_err != ESP_OK) {
@@ -140,6 +143,10 @@ static void lvgl_task(void *arg)
                 if (dash_err != ESP_OK) { ESP_LOGW(TAG, "dash_ui_start: %s", esp_err_to_name(dash_err)); }
                 esp_err_t engine_err = alarm_engine_start();
                 if (engine_err != ESP_OK) { ESP_LOGW(TAG, "alarm_engine_start: %s", esp_err_to_name(engine_err)); }
+                /* Sensores reales ADS1115+DS18B20 -> sensor_hub_set_measurement.
+                 * Se lanza antes de MQTT pero no muestrea hasta despues; MQTT sigue siendo el ultimo. */
+                esp_err_t sensor_err = sensor_driver_start();
+                if (sensor_err != ESP_OK) { ESP_LOGW(TAG, "sensor_driver_start: %s", esp_err_to_name(sensor_err)); }
                 esp_err_t mqtt_err = mqtt_link_start();
                 if (mqtt_err != ESP_OK) { ESP_LOGW(TAG, "mqtt_link_start: %s", esp_err_to_name(mqtt_err)); }
                 ESP_LOGI(TAG, "heap libre tras UI+WiFi: %u bytes",
@@ -225,18 +232,27 @@ static esp_err_t lvgl_port_init(void)
 
 esp_err_t app_ui_start(void)
 {
-    /* Se lee el touch ANTES de arrancar la tarea de LVGL: si lo estas
-     * manteniendo pulsado al encender, abrimos la calibracion. */
+    /* Se lee el touch antes de calibrar; en calibracion hay que bloquear
+     * temporalmente la creacion EEZ para que no se limpien objetos vivos. */
     touch_point_t p = {0};
     bool held = (touch_read(&p) == ESP_OK) && p.pressed;
+    bool need_calibration = !touch_is_calibrated() || held;
     ESP_LOGI(TAG, "held=%d calibrado=%d", held, touch_is_calibrated());
 
-    lv_init();
-    ESP_RETURN_ON_ERROR(lvgl_port_init(), TAG, "lvgl_port_init");
+    /* Do not let LVGL create/clean EEZ screens while calibration owns scr. */
+    s_calibrating = need_calibration;
 
-    if (!touch_is_calibrated() || held) {
+    lv_init();
+    esp_err_t init_err = lvgl_port_init();
+    if (init_err != ESP_OK) {
+        s_calibrating = false;
+        return init_err;
+    }
+
+    if (need_calibration) {
         ESP_LOGI(TAG, "Abriendo calibracion del touch...");
         ui_calibration_run();
+        s_calibrating = false;
     }
 
     /* ui_init() se hace en la tarea LVGL, tras la calibracion, ver lvgl_task() */

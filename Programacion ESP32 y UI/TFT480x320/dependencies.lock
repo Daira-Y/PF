@@ -9,6 +9,17 @@ dependencies:
       registry_url: https://components.espressif.com
       type: service
     version: 0.5.3
+  espressif/ds18b20:
+    component_hash: 05745ed2a307aa3a1f67698a02713bec8da19537912bf7c58578694ff05ab3b8
+    dependencies:
+    - name: espressif/onewire_bus
+      registry_url: https://components.espressif.com
+      require: private
+      version: ^1.1.0
+    source:
+      registry_url: https://components.espressif.com/
+      type: service
+    version: 0.3.1~1
   espressif/esp_lcd_st7796:
     component_hash: cf252db91cd7b0928b0e03916047d1b90fde8502f9ed00328aa22587d37246a1
     dependencies:
@@ -29,6 +40,16 @@ dependencies:
     - esp32p4
     - esp32c3
     version: 1.5.0
+  espressif/onewire_bus:
+    component_hash: dcce4fb1c2fc43c3d02de1cc9abdf062127468a785578723696de3817c526f99
+    dependencies:
+    - name: idf
+      require: private
+      version: '>=5.0'
+    source:
+      registry_url: https://components.espressif.com/
+      type: service
+    version: 1.1.2
   idf:
     source:
       type: idf
@@ -41,9 +62,11 @@ dependencies:
       type: service
     version: 8.4.0
 direct_dependencies:
+- espressif/ds18b20
 - espressif/esp_lcd_st7796
+- espressif/onewire_bus
 - idf
 - lvgl/lvgl
-manifest_hash: df857f708e8ee6b07bb6853335bb5680227b1a5c6fb8246ddcfdf443f902b661
+manifest_hash: df91b7fc34ebf49c816d216680426d72b45990717a5d7855e5b716d5b3a56224
 target: esp32s3
 version: 2.0.0
