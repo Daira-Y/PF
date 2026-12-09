@@ -7,6 +7,7 @@
 
 #include "driver/gpio.h"
 #include "driver/i2c_master.h"
+#include "driver/ledc.h"
 #include "ds18b20.h"
 #include "esp_log.h"
 #include "esp_timer.h"
@@ -41,7 +42,24 @@ static const char *TAG = "sensor_driver";
 #define EC_ALPHA            0.0185f
 #define ORP_ALIMENTACION_MV 5000.0f
 #define FACTOR_TDS          0.50f   /* estimacion; ajustar a composicion */
-#define SAMPLE_PERIOD_MS    2000
+
+/* Ciclo hidraulico. NO se usa sensor de nivel; tiempos provisionales. */
+#define PUMP_GPIO           GPIO_NUM_5   /* ACT2 */
+#define VALVE_GPIO          GPIO_NUM_4   /* ACT1 */
+#define ACT_EN_GPIO         GPIO_NUM_15
+#define T_FILL_MS           5000u
+#define T_DRAIN_MS          5000u
+#define T_WAIT_MS_DEFAULT   60000u   /* 1 minuto; ajustable por API */
+#define T_MEASURE_MS        2000u
+#define PUMP_PWM_FREQ_HZ    1000u
+#define PUMP_PWM_DUTY_PCT   10u         /* potencia bajita inicial; verificar pump */
+#define PUMP_PWM_BITS       10u
+#define PUMP_PWM_MAX        ((1u << PUMP_PWM_BITS) - 1u)
+#define PUMP_PWM_DUTY       ((PUMP_PWM_MAX * PUMP_PWM_DUTY_PCT) / 100u)
+#define PUMP_LEDC_MODE      LEDC_LOW_SPEED_MODE
+#define PUMP_LEDC_TIMER     LEDC_TIMER_0
+#define PUMP_LEDC_CHANNEL   LEDC_CHANNEL_0
+
 #define TASK_STACK          4096
 
 /* Indices sensor_hub (no se renombran). */
@@ -52,7 +70,7 @@ static const char *TAG = "sensor_driver";
 #define IDX_ORP        4
 #define IDX_TDS        5
 
-#define NVS_NAMESPACE  "sensor-driver-v1"
+#define NVS_NAMESPACE  "sensor-drv-v1"
 
 typedef enum {
     EST_OK,
@@ -198,6 +216,86 @@ static bool voltaje_valido(float mv, float maximo)
 static bool temperatura_ec_valida(float c) { return isfinite(c) && c >= 0.0f && c <= 40.0f; }
 static float compensacion_ec(float c) { return 1.0f + EC_ALPHA * (c - 25.0f); }
 
+/* ------------------- actuadores seguros ------------------- */
+typedef enum {
+    CYCLE_FILL,
+    CYCLE_MEASURE,
+    CYCLE_DRAIN,
+    CYCLE_WAIT,
+} cycle_state_t;
+
+static cycle_state_t s_cycle_state = CYCLE_WAIT;
+static bool s_outputs_ready;
+static volatile uint32_t s_wait_ms = T_WAIT_MS_DEFAULT;
+
+static const char *cycle_state_text(cycle_state_t st)
+{
+    switch (st) {
+    case CYCLE_FILL: return "FILL";
+    case CYCLE_MEASURE: return "MEASURE";
+    case CYCLE_DRAIN: return "DRAIN";
+    case CYCLE_WAIT: return "WAIT";
+    default: return "UNKNOWN";
+    }
+}
+
+static void pump_off(void)
+{
+    if (!s_outputs_ready) return;
+    ledc_set_duty(PUMP_LEDC_MODE, PUMP_LEDC_CHANNEL, 0);
+    ledc_update_duty(PUMP_LEDC_MODE, PUMP_LEDC_CHANNEL);
+}
+
+static void valve_off(void);
+
+static void pump_on_low(void)
+{
+    if (!s_outputs_ready) return;
+    valve_off();                  /* nunca llenar y vaciar */
+    ledc_set_duty(PUMP_LEDC_MODE, PUMP_LEDC_CHANNEL, PUMP_PWM_DUTY);
+    ledc_update_duty(PUMP_LEDC_MODE, PUMP_LEDC_CHANNEL);
+}
+
+static void valve_off(void)
+{
+    if (!s_outputs_ready) return;
+    gpio_set_level(VALVE_GPIO, 0);
+}
+
+static void valve_on(void)
+{
+    if (!s_outputs_ready) return;
+    pump_off();                   /* siempre parar bomba antes de vaciar */
+    valve_off();
+    /* ON/OFF electroválvula, pin ACT1=HIGH activa; verificar N.C. + sentido. */
+    gpio_set_level(VALVE_GPIO, 1);
+}
+
+static void cycle_safe_stop(void)
+{
+    pump_off();
+    valve_off();
+    if (s_outputs_ready) gpio_set_level(ACT_EN_GPIO, 0);
+}
+
+static void enter_cycle(cycle_state_t st)
+{
+    s_cycle_state = st;
+    ESP_LOGI(TAG, "CICLO %s", cycle_state_text(st));
+}
+
+static bool cycle_wait(uint32_t ms)
+{
+    /* Trocea esperas para poder parar seguro; no hay condicion de nivel. */
+    uint32_t chunks = ms / 50u;
+    for (uint32_t i = 0; i < chunks; i++) {
+        if (!s_run) return false;
+        esperar_ms(50u);
+    }
+    if (ms % 50u && s_run) esperar_ms(ms % 50u);
+    return s_run;
+}
+
 /* ----------------------- publicar ------------------------- */
 static void publish(uint8_t idx, float value, bool valid)
 {
@@ -211,8 +309,11 @@ static void sample_once(void)
     /* Temperatura una vez; se usa para publicar T y compensar EC/TDS. */
     ajuste_t temp_cal = snapshot(&s_temperatura);
     float cruda = NAN, tempC = NAN;
-    bool temp_ok = (leer_temperatura(&cruda) == EST_OK);
+    estado_t temp_st = leer_temperatura(&cruda);
+    bool temp_ok = (temp_st == EST_OK);
     if (temp_ok) tempC = cruda + (temp_cal.valido ? temp_cal.a : 0.0f);
+    ESP_LOGI(TAG, "RAW T st=%d cruda=%.2f comp=%.2f cal=%d", (int)temp_st,
+             (double)(temp_ok ? cruda : NAN), (double)tempC, (int)temp_cal.valido);
 
     /* Temperatura (txt: raw + offset; valido solo si calibrada). */
     publish(IDX_TEMP, tempC, temp_ok && temp_cal.valido);
@@ -223,6 +324,8 @@ static void sample_once(void)
         lectura_t r = { .valor = NAN, .mVadc = NAN, .mVmodulo = NAN, .temperaturaC = NAN, .nivelGPIO = -1 };
         estado_t st = leer_analogico(CANAL_PH, 1.0f, &r);
         ajuste_t ph = snapshot(&s_ph);
+        ESP_LOGI(TAG, "RAW pH st=%d mVadc=%.1f mVmod=%.1f cal=%d",
+                 (int)st, (double)r.mVadc, (double)r.mVmodulo, (int)ph.valido);
         if (st == EST_OK && ph.valido) {
             float v = ph.a * r.mVmodulo + ph.b;
             bool ok = (v >= 0.0f && v <= 14.0f);
@@ -237,6 +340,8 @@ static void sample_once(void)
         lectura_t r = { .valor = NAN, .mVadc = NAN, .mVmodulo = NAN, .temperaturaC = NAN, .nivelGPIO = -1 };
         estado_t st = leer_analogico(CANAL_ORP, 2.0f, &r);
         ajuste_t orp = snapshot(&s_orp);
+        ESP_LOGI(TAG, "RAW ORP st=%d mVadc=%.1f mVmod=%.1f cal=%d",
+                 (int)st, (double)r.mVadc, (double)r.mVmodulo, (int)orp.valido);
         if (st == EST_OK && !(r.mVmodulo > ORP_ALIMENTACION_MV + 50.0f)) {
             float v = 0.4f * ORP_ALIMENTACION_MV - r.mVmodulo;
             if (orp.valido) v += orp.a;
@@ -251,6 +356,8 @@ static void sample_once(void)
         lectura_t r = { .valor = NAN, .mVadc = NAN, .mVmodulo = NAN, .temperaturaC = NAN, .nivelGPIO = -1 };
         estado_t st = leer_analogico(CANAL_TURBIDEZ, 2.0f, &r);
         ajuste_t turb = snapshot(&s_turbidez);
+        ESP_LOGI(TAG, "RAW TURB st=%d mVadc=%.1f mVmod=%.1f cal=%d",
+                 (int)st, (double)r.mVadc, (double)r.mVmodulo, (int)turb.valido);
         if (st == EST_OK && turb.valido && turb.a != turb.b) {
             float v = 100.0f * (turb.a - r.mVmodulo) / (turb.a - turb.b);
             bool ok = (v >= 0.0f && v <= 100.0f);
@@ -267,6 +374,8 @@ static void sample_once(void)
         ajuste_t ec = snapshot(&s_ec);
         bool ok = false;
         float ec25 = NAN, tds = NAN;
+        ESP_LOGI(TAG, "RAW EC st=%d mVadc=%.1f mVmod=%.1f cal=%d temp_ok=%d",
+                 (int)st, (double)r.mVadc, (double)r.mVmodulo, (int)ec.valido, (int)temp_ok);
 
         if (st == EST_OK && temp_ok && temperatura_ec_valida(tempC)) {
             r.temperaturaC = tempC;
@@ -288,18 +397,90 @@ static void sample_once(void)
     }
 }
 
-static void sensor_task(void *arg)
+static void cycle_task(void *arg)
 {
     (void)arg;
+
+    /* FILL -> MEASURE -> DRAIN -> WAIT -> FILL ... */
     while (s_run) {
-        esperar_ms(SAMPLE_PERIOD_MS);     /* deja que MQTT arranque tras nosotros */
-        if (!s_run) break;
-        sample_once();
+        /* ---------- FILL: bomba ON/PWM_LOW; valvula OFF ---------- */
+        pump_off(); valve_off();
+        enter_cycle(CYCLE_FILL);
+        pump_on_low();                /* internamente vuelve a dejar valvula OFF */
+        if (!cycle_wait(T_FILL_MS)) break;
+        pump_off();                    /* PUMP OFF antes de medir */
+
+        /* ---------- MEASURE: pump OFF; valvula OFF; leer TODOS ---------- */
+        pump_off(); valve_off();
+        enter_cycle(CYCLE_MEASURE);
+        uint32_t measure_start = instante_ms();
+        sample_once();                 /* invalidos se registran; no bloquea indefinidamente */
+        uint32_t elapsed = instante_ms() - measure_start;
+        if (s_run && elapsed < T_MEASURE_MS && !cycle_wait(T_MEASURE_MS - elapsed)) break;
+        pump_off(); valve_off();
+
+        /* ---------- DRAIN: pump OFF; valvula ON despues de TODOS ---------- */
+        enter_cycle(CYCLE_DRAIN);
+        valve_on();                    /* internamente vuelve a dejar pump OFF */
+        if (!cycle_wait(T_DRAIN_MS)) break;
+        valve_off();                    /* valvula OFF tras T_DRAIN */
+        pump_off();
+
+        /* ---------- WAIT: outputs OFF; repetir tras T_WAIT ---------- */
+        pump_off(); valve_off();
+        enter_cycle(CYCLE_WAIT);
+        if (!cycle_wait(s_wait_ms)) break;
     }
+
+    cycle_safe_stop();
+    s_cycle_state = CYCLE_WAIT;
     vTaskDelete(NULL);
 }
 
 /* --------------------- hardware init ---------------------- */
+static esp_err_t iniciar_actuadores(void)
+{
+    /* ACTIVE-HIGH con pull-down hardware; iniciar seguro: outputs LOW. */
+    gpio_reset_pin(PUMP_GPIO);
+    gpio_reset_pin(VALVE_GPIO);
+    gpio_reset_pin(ACT_EN_GPIO);
+    gpio_set_level(PUMP_GPIO, 0);
+    gpio_set_level(VALVE_GPIO, 0);
+    gpio_set_level(ACT_EN_GPIO, 0);
+    gpio_set_direction(PUMP_GPIO, GPIO_MODE_OUTPUT);
+    gpio_set_direction(VALVE_GPIO, GPIO_MODE_OUTPUT);
+    gpio_set_direction(ACT_EN_GPIO, GPIO_MODE_OUTPUT);
+    gpio_set_level(PUMP_GPIO, 0);
+    gpio_set_level(VALVE_GPIO, 0);
+    gpio_set_level(ACT_EN_GPIO, 0);
+
+    ledc_timer_config_t timer = {0};
+    timer.speed_mode = PUMP_LEDC_MODE;
+    timer.timer_num = PUMP_LEDC_TIMER;
+    timer.duty_resolution = LEDC_TIMER_10_BIT;
+    timer.freq_hz = PUMP_PWM_FREQ_HZ;
+    timer.clk_cfg = LEDC_AUTO_CLK;
+    esp_err_t err = ledc_timer_config(&timer);
+    if (err != ESP_OK) return err;
+
+    ledc_channel_config_t ch = {0};
+    ch.gpio_num = PUMP_GPIO;
+    ch.speed_mode = PUMP_LEDC_MODE;
+    ch.channel = PUMP_LEDC_CHANNEL;
+    ch.intr_type = LEDC_INTR_DISABLE;
+    ch.timer_sel = PUMP_LEDC_TIMER;
+    ch.duty = 0;
+    ch.hpoint = 0;
+    err = ledc_channel_config(&ch);
+    if (err != ESP_OK) return err;
+
+    s_outputs_ready = true;
+    pump_off();
+    valve_off();
+    gpio_set_level(ACT_EN_GPIO, 0);
+    return ESP_OK;
+}
+
 static esp_err_t iniciar_i2c(void)
 {
     i2c_master_bus_config_t bc = {0};
@@ -331,7 +512,8 @@ esp_err_t sensor_driver_start(void)
     if (err != ESP_OK) return err;
 
     /* NVS ya inicializado en app_main; NO nvs_flash_init aqui. */
-    if (nvs_open(NVS_NAMESPACE, NVS_READWRITE, &s_nvs) == ESP_OK) {
+    esp_err_t nvs_err = nvs_open(NVS_NAMESPACE, NVS_READWRITE, &s_nvs);
+    if (nvs_err == ESP_OK) {
         s_nvs_ok = true;
         cargar("ph", &s_ph);
         cargar("ec", &s_ec);
@@ -340,29 +522,53 @@ esp_err_t sensor_driver_start(void)
         cargar("temp", &s_temperatura);
     } else {
         s_nvs_ok = false;
-        ESP_LOGW(TAG, "NVS calibracion no disponible");
+        ESP_LOGW(TAG, "NVS calibracion no disponible: %s", esp_err_to_name(nvs_err));
+    }
+
+    err = iniciar_actuadores();
+    if (err != ESP_OK) {
+        cycle_safe_stop();
+        ESP_LOGE(TAG, "ACT init %s", esp_err_to_name(err));
+        return err;
     }
 
     err = iniciar_i2c();
     if (err != ESP_OK) {
+        cycle_safe_stop();
         ESP_LOGE(TAG, "I2C init %s", esp_err_to_name(err));
         return err;
     }
 
+    /* Con outputs ya inactivos, habilitar drivers. Ciclo comienza en FILL. */
+    gpio_set_level(ACT_EN_GPIO, 1);
     s_run = true;
-    if (xTaskCreate(sensor_task, "sensor_driver", TASK_STACK, NULL, 1, &s_task) != pdPASS) {
+    s_cycle_state = CYCLE_WAIT;
+    if (xTaskCreate(cycle_task, "sensor_cycle", TASK_STACK, NULL, 1, &s_task) != pdPASS) {
         s_task = NULL; s_run = false;
-        ESP_LOGE(TAG, "No se pudo crear sensor_task");
+        cycle_safe_stop();
+        ESP_LOGE(TAG, "No se pudo crear sensor_cycle");
         return ESP_ERR_NO_MEM;
     }
-    ESP_LOGI(TAG, "Sensor driver arrancado (ADS1115@0x48 SDA=%d SCL=%d DS18B20=%d)",
+    ESP_LOGI(TAG, "Sensor driver + CICLO arrancado (FILL=%u MEASURE=%u DRAIN=%u WAIT=%u; PWM=%u%%)",
+             (unsigned)T_FILL_MS, (unsigned)T_MEASURE_MS, (unsigned)T_DRAIN_MS,
+             (unsigned)s_wait_ms, (unsigned)PUMP_PWM_DUTY_PCT);
+    ESP_LOGI(TAG, "I2C SDA=%d SCL=%d DS18B20=%d; PUMP=ACT2/GPIO5 VALVE=ACT1/GPIO4 ACT_EN=GPIO15",
              (int)PIN_I2C_SDA, (int)PIN_I2C_SCL, (int)PIN_DS18B20);
     return ESP_OK;
+}
+
+void sensor_driver_set_wait_ms(uint32_t wait_ms)
+{
+    /* Con ciclo en marcha; se aplica cuando comience el siguiente WAIT.
+     * No acorta una espera WAIT que ya este en curso.
+     * wait_ms=60000 = 1 min; valores mayores para periodo definido. */
+    s_wait_ms = wait_ms;
 }
 
 void sensor_driver_stop(void)
 {
     s_run = false;
+    cycle_safe_stop();
     if (s_adc) { i2c_master_bus_rm_device(s_adc); s_adc = NULL; }
     if (s_bus) { i2c_del_master_bus(s_bus); s_bus = NULL; }
     if (s_nvs_ok) { nvs_close(s_nvs); s_nvs_ok = false; }

@@ -1,6 +1,7 @@
 #pragma once
 
 #include <stdbool.h>
+#include <stdint.h>
 
 #include "esp_err.h"
 
@@ -9,12 +10,30 @@ extern "C" {
 #endif
 
 /** Sensores reales ADS1115 + DS18B20 (Sensores.txt, PCB rev 1.0).
- *  Alimenta sensor_hub_set_measurement(); no toca EEZ ni eventos. */
+ *  Alimenta sensor_hub_set_measurement(); no toca EEZ ni eventos.
+ *
+ *  Ciclo hidraulico automatico (sin sensor de nivel):
+ *    FILL 5 s: PUMP=ACT2/GPIO5 PWM 10%, VALVE=ACT1/GPIO4 OFF
+ *    MEASURE 2 s provisional: PUMP OFF, VALVE OFF, leer todos; T invalido no bloquea
+ *    DRAIN 5 s: PUMP OFF, VALVE ON
+ *    WAIT 60 s provisional (ajustable): outputs OFF; repetir
+ *  ACT_EN=GPIO15. Todo output inicia LOW; pump PWM duty=0; VALVE OFF;
+ *  ACT_EN se habilita con outputs inactivos. ACTIVE-HIGH con pull-down hardware.
+ *  ACT1/ACT2: pin1 +12V, pin2 retorno conmutado a GND; no output +12V por GPIO.
+ *  Tiempos y PWM son provisionales; verificar pump, electrovalvula, tanque, hidraulica. */
 
 esp_err_t sensor_driver_start(void);
 void sensor_driver_stop(void);
 
-/* Calibracion persistente NVS. Las funciones leen la sonda estabilizada.
+/** WAIT despues de DRAIN antes del siguiente FILL.
+ *  Por defecto 60000 ms (1 min); valores mayores para periodo definido.
+ *  Con el ciclo en marcha se aplica cuando comience el siguiente WAIT;
+ *  no acorta una espera WAIT que ya este en curso. */
+void sensor_driver_set_wait_ms(uint32_t wait_ms);
+
+/* Calibracion persistente NVS. La sonda debe estar estabilizada en el
+ * estandar correspondiente. Las funciones leen la sonda actual; si el ciclo
+ * hidraulico puede interferir, detenerlo/proteger el tanque antes de calibrar.
  * Devuelven ESP_OK o ESP_ERR_INVALID_ARG; la persistencia puede fallar
  * (ESP_ERR_NVS_*). Equivalentes a calibrar* del Sensores.txt. */
 esp_err_t sensor_driver_cal_ph(float mv7, float ph7, float mv4, float ph4);
