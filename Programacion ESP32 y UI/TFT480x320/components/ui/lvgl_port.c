@@ -1,5 +1,6 @@
 #include "app_ui.h"
 
+#include "calibration_ui.h"
 #include "clock_ui.h"
 #include "alarms_ui.h"
 #include "alarm_engine.h"
@@ -135,6 +136,9 @@ static void lvgl_task(void *arg)
                 }
                 esp_err_t diag_err = diag_ui_start();
                 if (diag_err != ESP_OK) { ESP_LOGW(TAG, "diag_ui_start: %s", esp_err_to_name(diag_err)); }
+                /* Calibration interactiva sobre pantalla EEZ `calibration`. */
+                esp_err_t cal_err = calibration_ui_start();
+                if (cal_err != ESP_OK) { ESP_LOGW(TAG, "calibration_ui_start: %s", esp_err_to_name(cal_err)); }
                 esp_err_t alarms_err = alarms_ui_start();
                 if (alarms_err != ESP_OK) { ESP_LOGW(TAG, "alarms_ui_start: %s", esp_err_to_name(alarms_err)); }
                 esp_err_t settings_err = settings_ui_start();

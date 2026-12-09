@@ -36,6 +36,19 @@ void sensor_driver_set_wait_ms(uint32_t wait_ms);
  * hidraulico puede interferir, detenerlo/proteger el tanque antes de calibrar.
  * Devuelven ESP_OK o ESP_ERR_INVALID_ARG; la persistencia puede fallar
  * (ESP_ERR_NVS_*). Equivalentes a calibrar* del Sensores.txt. */
+
+/* Consulta + pausa/reanuda para calibrar un sensor a la vez. */
+bool sensor_driver_is_calibrated(uint8_t sensor);
+uint32_t sensor_driver_calibration_epoch(uint8_t sensor);   /* UTC epoch; 0=no */
+void sensor_driver_calibration_enter(void);                 /* outputs OFF; pausa ciclo */
+void sensor_driver_calibration_leave(void);                 /* reanuda ciclo */
+
+/* Lecturas raw para calibracion. */
+esp_err_t sensor_driver_read_ph_mv(float *mv_module);
+esp_err_t sensor_driver_read_ec_mv(float *mv_module);
+esp_err_t sensor_driver_read_orp_mv(float *mv_module);
+esp_err_t sensor_driver_read_turbidez_mv(float *mv_module);
+esp_err_t sensor_driver_read_temperature_c(float *temperature_c);
 esp_err_t sensor_driver_cal_ph(float mv7, float ph7, float mv4, float ph4);
 esp_err_t sensor_driver_cal_ec(float mv1413, float temp1413, float mv12880, float temp12880);
 esp_err_t sensor_driver_cal_orp(float referencia_mv);

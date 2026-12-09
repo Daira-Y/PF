@@ -1,0 +1,157 @@
+Command: C:\Espressif\tools\python\v5.5.4\venv\Scripts\python.exe D:\Others\Descargas\.espressif\v5.5.4\esp-idf\tools/idf_monitor.py -p COM14 -b 115200 --toolchain-prefix xtensa-esp32s3-elf- --target esp32s3 --revision 0 C:\Users\alexr\Desktop\TFT480x320\build\TFT480x320.elf C:\Users\alexr\Desktop\TFT480x320\build\bootloader\bootloader.elf --force-color -m 'C:\Espressif\tools\python\v5.5.4\venv\Scripts\python.exe' 'D:\Others\Descargas\.espressif\v5.5.4\esp-idf\tools\idf.py' '-p' 'COM14'
+[0;33m--- Warning: GDB cannot open serial ports accessed as COMx[0m
+[0;33m--- Using \\.\COM14 instead...[0m
+[0;33m--- esp-idf-monitor 1.9.0 on \\.\COM14 115200[0m
+[0;33m--- Quit: Ctrl+] | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H[0m
+[0m--- 0x4038343c: [0;33mspimem_flash_ll_cmd_is_done[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/hal/esp32s3/include/hal/spimem_flash_ll.h[0m[0m:[1;31m63[0m
+[0m--- (inlined by) [0;33mspi_flash_hal_poll_cmd_done[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/hal/spi_flash_hal_common.inc[0m[0m:[1;31m40[0m
+[0m--- 0x403c8700: [0;33m_stext[0m[0m at [0;32m??[0m[0m:[1;31m?[0m
+[0m--- 0x403c8920: [0;33mcall_start_cpu0[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/bootloader/subproject/main/bootloader_start.c[0m[0m:[1;31m27[0m
+[0m--- 0x40056f9c: [0;33mmemcpy[0m[0m in [0;32mROM[0m
+[0m--- 0x40056f5c: [0;33mmemcpy[0m[0m in [0;32mROM[0m
+[0m--- 0x40056f72: [0;33mmemcpy[0m[0m in [0;32mROM[0m
+[0m--- 0x40056f99: [0;33mmemcpy[0m[0m in [0;32mROM[0m
+[0m--- 0x403785cc: [0;33muninstall_priv_desc[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_spi/src/gpspi/spi_master.c[0m[0m:[1;31m1176[0m
+[0m--- 0x40378d3e: [0;33msetup_priv_desc[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_spi/src/gpspi/spi_master.c[0m[0m:[1;31m1253[0m
+[0m--- 0x40379399: [0;33mspi_device_polling_start[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_spi/src/gpspi/spi_master.c[0m[0m:[1;31m1429[0m
+[0m--- 0x40379540: [0;33mspi_device_polling_transmit[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_spi/src/gpspi/spi_master.c[0m[0m:[1;31m1503[0m
+[0m--- 0x4200d6b7: [0;33mpanel_io_spi_rx_param[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_lcd/spi/esp_lcd_panel_io_spi.c[0m[0m:[1;31m306[0m
+[0m--- 0x4200cc89: [0;33mesp_lcd_panel_io_rx_param[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_lcd/src/esp_lcd_panel_io.c[0m[0m:[1;31m17[0m
+[0m--- 0x4200b337: [0;33mxpt_read_cmd[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/touch/touch.c[0m[0m:[1;31m49[0m
+[0m--- 0x4200b9fd: [0;33mtouch_read[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/touch/touch.c[0m[0m:[1;31m255[0m
+[0m--- 0x4200a8ad: [0;33mindev_read_cb[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/ui/lvgl_port.c[0m[0m:[1;31m103[0m
+[0m--- 0x4205a15a: [0;33m_lv_indev_read[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/managed_components/lvgl__lvgl/src/hal/lv_hal_indev.c[0m[0m:[1;31m186[0m
+[0m--- 0x420436b6: [0;33mlv_indev_read_timer_cb[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/managed_components/lvgl__lvgl/src/core/lv_indev.c[0m[0m:[1;31m83[0m
+[0m--- 0x4205c807: [0;33mlv_timer_exec[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/managed_components/lvgl__lvgl/src/misc/lv_timer.c[0m[0m:[1;31m313[0m
+[0m--- (inlined by) [0;33mlv_timer_handler[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/managed_components/lvgl__lvgl/src/misc/lv_timer.c[0m[0m:[1;31m109[0m
+[0m--- 0x4200aac5: [0;33mlvgl_task[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/ui/lvgl_port.c[0m[0m:[1;31m154[0m
+[0m--- 0x4037c3ae: [0;33mesp_cpu_wait_for_intr[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_hw_support/cpu.c[0m[0m:[1;31m64[0m
+[0m--- 0x403c8700: [0;33m_stext[0m[0m at [0;32m??[0m[0m:[1;31m?[0m
+[0m--- 0x403c8920: [0;33mcall_start_cpu0[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/bootloader/subproject/main/bootloader_start.c[0m[0m:[1;31m27[0m
+[0m--- 0x40056f9c: [0;33mmemcpy[0m[0m in [0;32mROM[0m
+[0m--- 0x40056f5c: [0;33mmemcpy[0m[0m in [0;32mROM[0m
+[0m--- 0x40056f72: [0;33mmemcpy[0m[0m in [0;32mROM[0m
+[0m--- 0x40056f99: [0;33mmemcpy[0m[0m in [0;32mROM[0m
+[0m--- 0x403785cc: [0;33muninstall_priv_desc[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_spi/src/gpspi/spi_master.c[0m[0m:[1;31m1176[0m
+[0m--- 0x40378d3e: [0;33msetup_priv_desc[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_spi/src/gpspi/spi_master.c[0m[0m:[1;31m1253[0m
+[0m--- 0x40379399: [0;33mspi_device_polling_start[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_spi/src/gpspi/spi_master.c[0m[0m:[1;31m1429[0m
+[0m--- 0x40379540: [0;33mspi_device_polling_transmit[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_spi/src/gpspi/spi_master.c[0m[0m:[1;31m1503[0m
+[0m--- 0x4200d6b7: [0;33mpanel_io_spi_rx_param[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_lcd/spi/esp_lcd_panel_io_spi.c[0m[0m:[1;31m306[0m
+[0m--- 0x4200cc89: [0;33mesp_lcd_panel_io_rx_param[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_lcd/src/esp_lcd_panel_io.c[0m[0m:[1;31m17[0m
+[0m--- 0x4200b337: [0;33mxpt_read_cmd[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/touch/touch.c[0m[0m:[1;31m49[0m
+[0m--- 0x4200b9fd: [0;33mtouch_read[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/touch/touch.c[0m[0m:[1;31m255[0m
+[0m--- 0x4200a8ad: [0;33mindev_read_cb[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/ui/lvgl_port.c[0m[0m:[1;31m103[0m
+[0m--- 0x4205a15a: [0;33m_lv_indev_read[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/managed_components/lvgl__lvgl/src/hal/lv_hal_indev.c[0m[0m:[1;31m186[0m
+[0m--- 0x420436b6: [0;33mlv_indev_read_timer_cb[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/managed_components/lvgl__lvgl/src/core/lv_indev.c[0m[0m:[1;31m83[0m
+[0m--- 0x4205c807: [0;33mlv_timer_exec[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/managed_components/lvgl__lvgl/src/misc/lv_timer.c[0m[0m:[1;31m313[0m
+[0m--- (inlined by) [0;33mlv_timer_handler[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/managed_components/lvgl__lvgl/src/misc/lv_timer.c[0m[0m:[1;31m109[0m
+[0m--- 0x4200aac5: [0;33mlvgl_task[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/ui/lvgl_port.c[0m[0m:[1;31m154[0m
+[0m--- 0x4037c3ae: [0;33mesp_cpu_wait_for_intr[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_hw_support/cpu.c[0m[0m:[1;31m64[0m
+[0m--- 0x403c8700: [0;33m_stext[0m[0m at [0;32m??[0m[0m:[1;31m?[0m
+[0m--- 0x403c8920: [0;33mcall_start_cpu0[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/bootloader/subproject/main/bootloader_start.c[0m[0m:[1;31m27[0m
+[0m--- 0x40056f9c: [0;33mmemcpy[0m[0m in [0;32mROM[0m
+[0m--- 0x40056f5c: [0;33mmemcpy[0m[0m in [0;32mROM[0m
+[0m--- 0x40056f72: [0;33mmemcpy[0m[0m in [0;32mROM[0m
+[0m--- 0x40056f99: [0;33mmemcpy[0m[0m in [0;32mROM[0m
+[0m--- 0x403785cc: [0;33muninstall_priv_desc[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_spi/src/gpspi/spi_master.c[0m[0m:[1;31m1176[0m
+[0m--- 0x40378d3e: [0;33msetup_priv_desc[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_spi/src/gpspi/spi_master.c[0m[0m:[1;31m1253[0m
+[0m--- 0x40379399: [0;33mspi_device_polling_start[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_spi/src/gpspi/spi_master.c[0m[0m:[1;31m1429[0m
+[0m--- 0x40379540: [0;33mspi_device_polling_transmit[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_spi/src/gpspi/spi_master.c[0m[0m:[1;31m1503[0m
+[0m--- 0x4200d6b7: [0;33mpanel_io_spi_rx_param[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_lcd/spi/esp_lcd_panel_io_spi.c[0m[0m:[1;31m306[0m
+[0m--- 0x4200cc89: [0;33mesp_lcd_panel_io_rx_param[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_lcd/src/esp_lcd_panel_io.c[0m[0m:[1;31m17[0m
+[0m--- 0x4200b337: [0;33mxpt_read_cmd[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/touch/touch.c[0m[0m:[1;31m49[0m
+[0m--- 0x4200b9fd: [0;33mtouch_read[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/touch/touch.c[0m[0m:[1;31m255[0m
+[0m--- 0x4200a8ad: [0;33mindev_read_cb[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/ui/lvgl_port.c[0m[0m:[1;31m103[0m
+[0m--- 0x4205a15a: [0;33m_lv_indev_read[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/managed_components/lvgl__lvgl/src/hal/lv_hal_indev.c[0m[0m:[1;31m186[0m
+[0m--- 0x420436b6: [0;33mlv_indev_read_timer_cb[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/managed_components/lvgl__lvgl/src/core/lv_indev.c[0m[0m:[1;31m83[0m
+[0m--- 0x4205c807: [0;33mlv_timer_exec[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/managed_components/lvgl__lvgl/src/misc/lv_timer.c[0m[0m:[1;31m313[0m
+[0m--- (inlined by) [0;33mlv_timer_handler[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/managed_components/lvgl__lvgl/src/misc/lv_timer.c[0m[0m:[1;31m109[0m
+[0m--- 0x4200aac5: [0;33mlvgl_task[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/ui/lvgl_port.c[0m[0m:[1;31m154[0m
+[0m--- 0x4037c3ae: [0;33mesp_cpu_wait_for_intr[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_hw_support/cpu.c[0m[0m:[1;31m64[0m
+[0m--- 0x403c8700: [0;33m_stext[0m[0m at [0;32m??[0m[0m:[1;31m?[0m
+[0m--- 0x403c8920: [0;33mcall_start_cpu0[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/bootloader/subproject/main/bootloader_start.c[0m[0m:[1;31m27[0m
+[0m--- 0x40056f9c: [0;33mmemcpy[0m[0m in [0;32mROM[0m
+[0m--- 0x40056f5c: [0;33mmemcpy[0m[0m in [0;32mROM[0m
+[0m--- 0x40056f72: [0;33mmemcpy[0m[0m in [0;32mROM[0m
+[0m--- 0x40056f99: [0;33mmemcpy[0m[0m in [0;32mROM[0m
+[0m--- 0x403785cc: [0;33muninstall_priv_desc[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_spi/src/gpspi/spi_master.c[0m[0m:[1;31m1176[0m
+[0m--- 0x40378d3e: [0;33msetup_priv_desc[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_spi/src/gpspi/spi_master.c[0m[0m:[1;31m1253[0m
+[0m--- 0x40379399: [0;33mspi_device_polling_start[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_spi/src/gpspi/spi_master.c[0m[0m:[1;31m1429[0m
+[0m--- 0x40379540: [0;33mspi_device_polling_transmit[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_spi/src/gpspi/spi_master.c[0m[0m:[1;31m1503[0m
+[0m--- 0x4200d6b7: [0;33mpanel_io_spi_rx_param[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_lcd/spi/esp_lcd_panel_io_spi.c[0m[0m:[1;31m306[0m
+[0m--- 0x4200cc89: [0;33mesp_lcd_panel_io_rx_param[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_lcd/src/esp_lcd_panel_io.c[0m[0m:[1;31m17[0m
+[0m--- 0x4200b337: [0;33mxpt_read_cmd[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/touch/touch.c[0m[0m:[1;31m49[0m
+[0m--- 0x4200b9fd: [0;33mtouch_read[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/touch/touch.c[0m[0m:[1;31m255[0m
+[0m--- 0x4200a8ad: [0;33mindev_read_cb[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/ui/lvgl_port.c[0m[0m:[1;31m103[0m
+[0m--- 0x4205a15a: [0;33m_lv_indev_read[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/managed_components/lvgl__lvgl/src/hal/lv_hal_indev.c[0m[0m:[1;31m186[0m
+[0m--- 0x420436b6: [0;33mlv_indev_read_timer_cb[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/managed_components/lvgl__lvgl/src/core/lv_indev.c[0m[0m:[1;31m83[0m
+[0m--- 0x4205c807: [0;33mlv_timer_exec[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/managed_components/lvgl__lvgl/src/misc/lv_timer.c[0m[0m:[1;31m313[0m
+[0m--- (inlined by) [0;33mlv_timer_handler[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/managed_components/lvgl__lvgl/src/misc/lv_timer.c[0m[0m:[1;31m109[0m
+[0m--- 0x4200aac5: [0;33mlvgl_task[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/ui/lvgl_port.c[0m[0m:[1;31m154[0m
+[0m--- 0x4037b8fb: [0;33mrmt_isr_handle_rx_done[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_rmt/src/rmt_rx.c[0m[0m:[1;31m583[0m
+[0m--- 0x403c8700: [0;33m_stext[0m[0m at [0;32m??[0m[0m:[1;31m?[0m
+[0m--- 0x403c8920: [0;33mcall_start_cpu0[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/bootloader/subproject/main/bootloader_start.c[0m[0m:[1;31m27[0m
+[0m--- 0x40056f9c: [0;33mmemcpy[0m[0m in [0;32mROM[0m
+[0m--- 0x40056f5c: [0;33mmemcpy[0m[0m in [0;32mROM[0m
+[0m--- 0x40056f72: [0;33mmemcpy[0m[0m in [0;32mROM[0m
+[0m--- 0x40056f99: [0;33mmemcpy[0m[0m in [0;32mROM[0m
+[0m--- 0x403785cc: [0;33muninstall_priv_desc[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_spi/src/gpspi/spi_master.c[0m[0m:[1;31m1176[0m
+[0m--- 0x40378d3e: [0;33msetup_priv_desc[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_spi/src/gpspi/spi_master.c[0m[0m:[1;31m1253[0m
+[0m--- 0x40379399: [0;33mspi_device_polling_start[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_spi/src/gpspi/spi_master.c[0m[0m:[1;31m1429[0m
+[0m--- 0x40379540: [0;33mspi_device_polling_transmit[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_spi/src/gpspi/spi_master.c[0m[0m:[1;31m1503[0m
+[0m--- 0x4200d6b7: [0;33mpanel_io_spi_rx_param[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_lcd/spi/esp_lcd_panel_io_spi.c[0m[0m:[1;31m306[0m
+[0m--- 0x4200cc89: [0;33mesp_lcd_panel_io_rx_param[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_lcd/src/esp_lcd_panel_io.c[0m[0m:[1;31m17[0m
+[0m--- 0x4200b337: [0;33mxpt_read_cmd[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/touch/touch.c[0m[0m:[1;31m49[0m
+[0m--- 0x4200b9fd: [0;33mtouch_read[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/touch/touch.c[0m[0m:[1;31m255[0m
+[0m--- 0x4200a8ad: [0;33mindev_read_cb[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/ui/lvgl_port.c[0m[0m:[1;31m103[0m
+[0m--- 0x4205a15a: [0;33m_lv_indev_read[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/managed_components/lvgl__lvgl/src/hal/lv_hal_indev.c[0m[0m:[1;31m186[0m
+[0m--- 0x420436b6: [0;33mlv_indev_read_timer_cb[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/managed_components/lvgl__lvgl/src/core/lv_indev.c[0m[0m:[1;31m83[0m
+[0m--- 0x4205c807: [0;33mlv_timer_exec[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/managed_components/lvgl__lvgl/src/misc/lv_timer.c[0m[0m:[1;31m313[0m
+[0m--- (inlined by) [0;33mlv_timer_handler[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/managed_components/lvgl__lvgl/src/misc/lv_timer.c[0m[0m:[1;31m109[0m
+[0m--- 0x4200aac5: [0;33mlvgl_task[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/ui/lvgl_port.c[0m[0m:[1;31m154[0m
+[0m--- 0x4037c3ae: [0;33mesp_cpu_wait_for_intr[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_hw_support/cpu.c[0m[0m:[1;31m64[0m
+[0m--- 0x403c8700: [0;33m_stext[0m[0m at [0;32m??[0m[0m:[1;31m?[0m
+[0m--- 0x403c8920: [0;33mcall_start_cpu0[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/bootloader/subproject/main/bootloader_start.c[0m[0m:[1;31m27[0m
+[0m--- 0x40056f9c: [0;33mmemcpy[0m[0m in [0;32mROM[0m
+[0m--- 0x40056f5c: [0;33mmemcpy[0m[0m in [0;32mROM[0m
+[0m--- 0x40056f72: [0;33mmemcpy[0m[0m in [0;32mROM[0m
+[0m--- 0x40056f99: [0;33mmemcpy[0m[0m in [0;32mROM[0m
+[0m--- 0x403785cc: [0;33muninstall_priv_desc[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_spi/src/gpspi/spi_master.c[0m[0m:[1;31m1176[0m
+[0m--- 0x40378d3e: [0;33msetup_priv_desc[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_spi/src/gpspi/spi_master.c[0m[0m:[1;31m1253[0m
+[0m--- 0x40379399: [0;33mspi_device_polling_start[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_spi/src/gpspi/spi_master.c[0m[0m:[1;31m1429[0m
+[0m--- 0x40379540: [0;33mspi_device_polling_transmit[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_spi/src/gpspi/spi_master.c[0m[0m:[1;31m1503[0m
+[0m--- 0x4200d6b7: [0;33mpanel_io_spi_rx_param[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_lcd/spi/esp_lcd_panel_io_spi.c[0m[0m:[1;31m306[0m
+[0m--- 0x4200cc89: [0;33mesp_lcd_panel_io_rx_param[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_lcd/src/esp_lcd_panel_io.c[0m[0m:[1;31m17[0m
+[0m--- 0x4200b337: [0;33mxpt_read_cmd[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/touch/touch.c[0m[0m:[1;31m49[0m
+[0m--- 0x4200b9fd: [0;33mtouch_read[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/touch/touch.c[0m[0m:[1;31m255[0m
+[0m--- 0x4200a8ad: [0;33mindev_read_cb[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/ui/lvgl_port.c[0m[0m:[1;31m103[0m
+[0m--- 0x4205a15a: [0;33m_lv_indev_read[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/managed_components/lvgl__lvgl/src/hal/lv_hal_indev.c[0m[0m:[1;31m186[0m
+[0m--- 0x420436b6: [0;33mlv_indev_read_timer_cb[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/managed_components/lvgl__lvgl/src/core/lv_indev.c[0m[0m:[1;31m83[0m
+[0m--- 0x4205c807: [0;33mlv_timer_exec[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/managed_components/lvgl__lvgl/src/misc/lv_timer.c[0m[0m:[1;31m313[0m
+[0m--- (inlined by) [0;33mlv_timer_handler[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/managed_components/lvgl__lvgl/src/misc/lv_timer.c[0m[0m:[1;31m109[0m
+[0m--- 0x4200aac5: [0;33mlvgl_task[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/ui/lvgl_port.c[0m[0m:[1;31m154[0m
+[0m--- 0x4037c3ae: [0;33mesp_cpu_wait_for_intr[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_hw_support/cpu.c[0m[0m:[1;31m64[0m
+[0m--- 0x403c8700: [0;33m_stext[0m[0m at [0;32m??[0m[0m:[1;31m?[0m
+[0m--- 0x403c8920: [0;33mcall_start_cpu0[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/bootloader/subproject/main/bootloader_start.c[0m[0m:[1;31m27[0m
+[0m--- 0x40056f9c: [0;33mmemcpy[0m[0m in [0;32mROM[0m
+[0m--- 0x40056f5c: [0;33mmemcpy[0m[0m in [0;32mROM[0m
+[0m--- 0x40056f72: [0;33mmemcpy[0m[0m in [0;32mROM[0m
+[0m--- 0x40056f99: [0;33mmemcpy[0m[0m in [0;32mROM[0m
+[0m--- 0x403785cc: [0;33muninstall_priv_desc[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_spi/src/gpspi/spi_master.c[0m[0m:[1;31m1176[0m
+[0m--- 0x40378d3e: [0;33msetup_priv_desc[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_spi/src/gpspi/spi_master.c[0m[0m:[1;31m1253[0m
+[0m--- 0x40379399: [0;33mspi_device_polling_start[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_spi/src/gpspi/spi_master.c[0m[0m:[1;31m1429[0m
+[0m--- 0x40379540: [0;33mspi_device_polling_transmit[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_driver_spi/src/gpspi/spi_master.c[0m[0m:[1;31m1503[0m
+[0m--- 0x4200d6b7: [0;33mpanel_io_spi_rx_param[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_lcd/spi/esp_lcd_panel_io_spi.c[0m[0m:[1;31m306[0m
+[0m--- 0x4200cc89: [0;33mesp_lcd_panel_io_rx_param[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_lcd/src/esp_lcd_panel_io.c[0m[0m:[1;31m17[0m
+[0m--- 0x4200b337: [0;33mxpt_read_cmd[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/touch/touch.c[0m[0m:[1;31m49[0m
+[0m--- 0x4200b9fd: [0;33mtouch_read[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/touch/touch.c[0m[0m:[1;31m255[0m
+[0m--- 0x4200a8ad: [0;33mindev_read_cb[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/ui/lvgl_port.c[0m[0m:[1;31m103[0m
+[0m--- 0x4205a15a: [0;33m_lv_indev_read[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/managed_components/lvgl__lvgl/src/hal/lv_hal_indev.c[0m[0m:[1;31m186[0m
+[0m--- 0x420436b6: [0;33mlv_indev_read_timer_cb[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/managed_components/lvgl__lvgl/src/core/lv_indev.c[0m[0m:[1;31m83[0m
+[0m--- 0x4205c807: [0;33mlv_timer_exec[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/managed_components/lvgl__lvgl/src/misc/lv_timer.c[0m[0m:[1;31m313[0m
+[0m--- (inlined by) [0;33mlv_timer_handler[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/managed_components/lvgl__lvgl/src/misc/lv_timer.c[0m[0m:[1;31m109[0m
+[0m--- 0x4200aac5: [0;33mlvgl_task[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/ui/lvgl_port.c[0m[0m:[1;31m154[0m
+[0m--- 0x4037c3ae: [0;33mesp_cpu_wait_for_intr[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_hw_support/cpu.c[0m[0m:[1;31m64[0m
+[0m--- 0x403c8700: [0;33m_stext[0m[0m at [0;32m??[0m[0m:[1;31m?[0m
+[0m--- 0x403c8920: [0;33mcall_start_cpu0[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/bootloader/subproject/main/bootloader_start.c[0m[0m:[1;31m27[0m
+[0m

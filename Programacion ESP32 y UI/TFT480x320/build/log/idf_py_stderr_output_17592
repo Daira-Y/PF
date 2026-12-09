@@ -1,0 +1,276 @@
+Command: C:\Espressif\tools\python\v5.5.4\venv\Scripts\python.exe D:\Others\Descargas\.espressif\v5.5.4\esp-idf\tools/idf_monitor.py -p COM14 -b 115200 --toolchain-prefix xtensa-esp32s3-elf- --target esp32s3 --revision 0 C:\Users\alexr\Desktop\TFT480x320\build\TFT480x320.elf C:\Users\alexr\Desktop\TFT480x320\build\bootloader\bootloader.elf --force-color -m 'C:\Espressif\tools\python\v5.5.4\venv\Scripts\python.exe' 'D:\Others\Descargas\.espressif\v5.5.4\esp-idf\tools\idf.py' '-p' 'COM14'
+[0;33m--- Warning: GDB cannot open serial ports accessed as COMx[0m
+[0;33m--- Using \\.\COM14 instead...[0m
+[0;33m--- esp-idf-monitor 1.9.0 on \\.\COM14 115200[0m
+[0;33m--- Quit: Ctrl+] | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H[0m
+[0m--- 0x40041a79: [0;33mets_delay_us[0m[0m in [0;32mROM[0m
+[1;31m--- Error: ClearCommError failed (PermissionError(13, 'El dispositivo no reconoce el comando.', None, 22))[0m
+[0;33m--- Waiting for the device to reconnect[0m[0;33m[0m
+[0m--- 0x4005544e: [0;33mstrcmp[0m[0m in [0;32mROM[0m
+[0m--- 0x400557e1: [0;33mstrncpy[0m[0m in [0;32mROM[0m
+[0m--- 0x400557e5: [0;33mstrncpy[0m[0m in [0;32mROM[0m
+[0m--- 0x4005544b: [0;33mstrcmp[0m[0m in [0;32mROM[0m
+[0m--- 0x4201c3d8: [0;33mtick_screen_main[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m1354[0m
+[0m--- 0x420218b9: [0;33mtick_screen[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m4476[0m
+[0m--- (inlined by) [0;33mtick_screen[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m4474[0m
+[0m--- 0x4202194c: [0;33mui_tick[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/ui.c[0m[0m:[1;31m2096[0m
+[0m--- 0x4200aad1: [0;33mlvgl_task[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/ui/lvgl_port.c[0m[0m:[1;31m156[0m
+[0m--- 0x4037c3ae: [0;33mesp_cpu_wait_for_intr[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_hw_support/cpu.c[0m[0m:[1;31m64[0m
+[0m--- 0x403c8700: [0;33m_stext[0m[0m at [0;32m??[0m[0m:[1;31m?[0m
+[0m--- 0x403c8920: [0;33mcall_start_cpu0[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/bootloader/subproject/main/bootloader_start.c[0m[0m:[1;31m27[0m
+[0m--- 0x4005544e: [0;33mstrcmp[0m[0m in [0;32mROM[0m
+[0m--- 0x400557e1: [0;33mstrncpy[0m[0m in [0;32mROM[0m
+[0m--- 0x400557e5: [0;33mstrncpy[0m[0m in [0;32mROM[0m
+[0m--- 0x4005544b: [0;33mstrcmp[0m[0m in [0;32mROM[0m
+[0m--- 0x4201c3d8: [0;33mtick_screen_main[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m1354[0m
+[0m--- 0x420218b9: [0;33mtick_screen[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m4476[0m
+[0m--- (inlined by) [0;33mtick_screen[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m4474[0m
+[0m--- 0x4202194c: [0;33mui_tick[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/ui.c[0m[0m:[1;31m2096[0m
+[0m--- 0x4200aad1: [0;33mlvgl_task[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/ui/lvgl_port.c[0m[0m:[1;31m156[0m
+[0m--- 0x4037c3ae: [0;33mesp_cpu_wait_for_intr[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_hw_support/cpu.c[0m[0m:[1;31m64[0m
+[0m--- 0x403c8700: [0;33m_stext[0m[0m at [0;32m??[0m[0m:[1;31m?[0m
+[0m--- 0x403c8920: [0;33mcall_start_cpu0[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/bootloader/subproject/main/bootloader_start.c[0m[0m:[1;31m27[0m
+[0m--- 0x4005544e: [0;33mstrcmp[0m[0m in [0;32mROM[0m
+[0m--- 0x400557e1: [0;33mstrncpy[0m[0m in [0;32mROM[0m
+[0m--- 0x400557e5: [0;33mstrncpy[0m[0m in [0;32mROM[0m
+[0m--- 0x4005544b: [0;33mstrcmp[0m[0m in [0;32mROM[0m
+[0m--- 0x4201c3d8: [0;33mtick_screen_main[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m1354[0m
+[0m--- 0x420218b9: [0;33mtick_screen[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m4476[0m
+[0m--- (inlined by) [0;33mtick_screen[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m4474[0m
+[0m--- 0x4202194c: [0;33mui_tick[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/ui.c[0m[0m:[1;31m2096[0m
+[0m--- 0x4200aad1: [0;33mlvgl_task[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/ui/lvgl_port.c[0m[0m:[1;31m156[0m
+[0m--- 0x4037c3ae: [0;33mesp_cpu_wait_for_intr[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_hw_support/cpu.c[0m[0m:[1;31m64[0m
+[0m--- 0x403c8700: [0;33m_stext[0m[0m at [0;32m??[0m[0m:[1;31m?[0m
+[0m--- 0x403c8920: [0;33mcall_start_cpu0[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/bootloader/subproject/main/bootloader_start.c[0m[0m:[1;31m27[0m
+[0m--- 0x4005544e: [0;33mstrcmp[0m[0m in [0;32mROM[0m
+[0m--- 0x400557e1: [0;33mstrncpy[0m[0m in [0;32mROM[0m
+[0m--- 0x400557e5: [0;33mstrncpy[0m[0m in [0;32mROM[0m
+[0m--- 0x4005544b: [0;33mstrcmp[0m[0m in [0;32mROM[0m
+[0m--- 0x4201c3d8: [0;33mtick_screen_main[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m1354[0m
+[0m--- 0x420218b9: [0;33mtick_screen[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m4476[0m
+[0m--- (inlined by) [0;33mtick_screen[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m4474[0m
+[0m--- 0x4202194c: [0;33mui_tick[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/ui.c[0m[0m:[1;31m2096[0m
+[0m--- 0x4200aad1: [0;33mlvgl_task[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/ui/lvgl_port.c[0m[0m:[1;31m156[0m
+[0m--- 0x4037c3ae: [0;33mesp_cpu_wait_for_intr[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_hw_support/cpu.c[0m[0m:[1;31m64[0m
+[0m--- 0x403c8700: [0;33m_stext[0m[0m at [0;32m??[0m[0m:[1;31m?[0m
+[0m--- 0x403c8920: [0;33mcall_start_cpu0[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/bootloader/subproject/main/bootloader_start.c[0m[0m:[1;31m27[0m
+[0m--- 0x4005544e: [0;33mstrcmp[0m[0m in [0;32mROM[0m
+[0m--- 0x400557e1: [0;33mstrncpy[0m[0m in [0;32mROM[0m
+[0m--- 0x400557e5: [0;33mstrncpy[0m[0m in [0;32mROM[0m
+[0m--- 0x4005544b: [0;33mstrcmp[0m[0m in [0;32mROM[0m
+[0m--- 0x4201c3d8: [0;33mtick_screen_main[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m1354[0m
+[0m--- 0x420218b9: [0;33mtick_screen[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m4476[0m
+[0m--- (inlined by) [0;33mtick_screen[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m4474[0m
+[0m--- 0x4202194c: [0;33mui_tick[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/ui.c[0m[0m:[1;31m2096[0m
+[0m--- 0x4200aad1: [0;33mlvgl_task[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/ui/lvgl_port.c[0m[0m:[1;31m156[0m
+[0m--- 0x4037c3ae: [0;33mesp_cpu_wait_for_intr[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_hw_support/cpu.c[0m[0m:[1;31m64[0m
+[0m--- 0x403c8700: [0;33m_stext[0m[0m at [0;32m??[0m[0m:[1;31m?[0m
+[0m--- 0x403c8920: [0;33mcall_start_cpu0[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/bootloader/subproject/main/bootloader_start.c[0m[0m:[1;31m27[0m
+[0m--- 0x4005544e: [0;33mstrcmp[0m[0m in [0;32mROM[0m
+[0m--- 0x400557e1: [0;33mstrncpy[0m[0m in [0;32mROM[0m
+[0m--- 0x400557e5: [0;33mstrncpy[0m[0m in [0;32mROM[0m
+[0m--- 0x4005544b: [0;33mstrcmp[0m[0m in [0;32mROM[0m
+[0m--- 0x4201c3d8: [0;33mtick_screen_main[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m1354[0m
+[0m--- 0x420218b9: [0;33mtick_screen[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m4476[0m
+[0m--- (inlined by) [0;33mtick_screen[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m4474[0m
+[0m--- 0x4202194c: [0;33mui_tick[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/ui.c[0m[0m:[1;31m2096[0m
+[0m--- 0x4200aad1: [0;33mlvgl_task[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/ui/lvgl_port.c[0m[0m:[1;31m156[0m
+[0m--- 0x4037c3ae: [0;33mesp_cpu_wait_for_intr[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_hw_support/cpu.c[0m[0m:[1;31m64[0m
+[0m--- 0x403c8700: [0;33m_stext[0m[0m at [0;32m??[0m[0m:[1;31m?[0m
+[0m--- 0x403c8920: [0;33mcall_start_cpu0[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/bootloader/subproject/main/bootloader_start.c[0m[0m:[1;31m27[0m
+[0m--- 0x4005544e: [0;33mstrcmp[0m[0m in [0;32mROM[0m
+[0m--- 0x400557e1: [0;33mstrncpy[0m[0m in [0;32mROM[0m
+[0m--- 0x400557e5: [0;33mstrncpy[0m[0m in [0;32mROM[0m
+[0m--- 0x4005544b: [0;33mstrcmp[0m[0m in [0;32mROM[0m
+[0m--- 0x4201c3d8: [0;33mtick_screen_main[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m1354[0m
+[0m--- 0x420218b9: [0;33mtick_screen[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m4476[0m
+[0m--- (inlined by) [0;33mtick_screen[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m4474[0m
+[0m--- 0x4202194c: [0;33mui_tick[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/ui.c[0m[0m:[1;31m2096[0m
+[0m--- 0x4200aad1: [0;33mlvgl_task[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/ui/lvgl_port.c[0m[0m:[1;31m156[0m
+[0m--- 0x4037ed82: [0;33mxt_utils_get_raw_core_id[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/xtensa/include/xt_utils.h[0m[0m:[1;31m52[0m
+[0m--- (inlined by) [0;33mspinlock_acquire[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_hw_support/include/spinlock.h[0m[0m:[1;31m89[0m
+[0m--- (inlined by) [0;33mxPortEnterCriticalTimeout[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c[0m[0m:[1;31m479[0m
+[0m--- 0x403c8700: [0;33m_stext[0m[0m at [0;32m??[0m[0m:[1;31m?[0m
+[0m--- 0x403c8920: [0;33mcall_start_cpu0[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/bootloader/subproject/main/bootloader_start.c[0m[0m:[1;31m27[0m
+[0m--- 0x4005544e: [0;33mstrcmp[0m[0m in [0;32mROM[0m
+[0m--- 0x400557e1: [0;33mstrncpy[0m[0m in [0;32mROM[0m
+[0m--- 0x400557e5: [0;33mstrncpy[0m[0m in [0;32mROM[0m
+[0m--- 0x4005544b: [0;33mstrcmp[0m[0m in [0;32mROM[0m
+[0m--- 0x4201c3d8: [0;33mtick_screen_main[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m1354[0m
+[0m--- 0x420218b9: [0;33mtick_screen[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m4476[0m
+[0m--- (inlined by) [0;33mtick_screen[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m4474[0m
+[0m--- 0x4202194c: [0;33mui_tick[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/ui.c[0m[0m:[1;31m2096[0m
+[0m--- 0x4200aad1: [0;33mlvgl_task[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/ui/lvgl_port.c[0m[0m:[1;31m156[0m
+[0m--- 0x4037c3ae: [0;33mesp_cpu_wait_for_intr[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_hw_support/cpu.c[0m[0m:[1;31m64[0m
+[0m--- 0x403c8700: [0;33m_stext[0m[0m at [0;32m??[0m[0m:[1;31m?[0m
+[0m--- 0x403c8920: [0;33mcall_start_cpu0[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/bootloader/subproject/main/bootloader_start.c[0m[0m:[1;31m27[0m
+[0m--- 0x4005544e: [0;33mstrcmp[0m[0m in [0;32mROM[0m
+[0m--- 0x400557e1: [0;33mstrncpy[0m[0m in [0;32mROM[0m
+[0m--- 0x400557e5: [0;33mstrncpy[0m[0m in [0;32mROM[0m
+[0m--- 0x4005544b: [0;33mstrcmp[0m[0m in [0;32mROM[0m
+[0m--- 0x4201c3d8: [0;33mtick_screen_main[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m1354[0m
+[0m--- 0x420218b9: [0;33mtick_screen[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m4476[0m
+[0m--- (inlined by) [0;33mtick_screen[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m4474[0m
+[0m--- 0x4202194c: [0;33mui_tick[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/ui.c[0m[0m:[1;31m2096[0m
+[0m--- 0x4200aad1: [0;33mlvgl_task[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/ui/lvgl_port.c[0m[0m:[1;31m156[0m
+[0m--- 0x4037c3ae: [0;33mesp_cpu_wait_for_intr[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_hw_support/cpu.c[0m[0m:[1;31m64[0m
+[0m--- 0x403c8700: [0;33m_stext[0m[0m at [0;32m??[0m[0m:[1;31m?[0m
+[0m--- 0x403c8920: [0;33mcall_start_cpu0[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/bootloader/subproject/main/bootloader_start.c[0m[0m:[1;31m27[0m
+[0m--- 0x4005544e: [0;33mstrcmp[0m[0m in [0;32mROM[0m
+[0m--- 0x400557e1: [0;33mstrncpy[0m[0m in [0;32mROM[0m
+[0m--- 0x400557e5: [0;33mstrncpy[0m[0m in [0;32mROM[0m
+[0m--- 0x4005544b: [0;33mstrcmp[0m[0m in [0;32mROM[0m
+[0m--- 0x4201c3d8: [0;33mtick_screen_main[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m1354[0m
+[0m--- 0x420218b9: [0;33mtick_screen[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m4476[0m
+[0m--- (inlined by) [0;33mtick_screen[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m4474[0m
+[0m--- 0x4202194c: [0;33mui_tick[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/ui.c[0m[0m:[1;31m2096[0m
+[0m--- 0x4200aad1: [0;33mlvgl_task[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/ui/lvgl_port.c[0m[0m:[1;31m156[0m
+[0m--- 0x4037c3ae: [0;33mesp_cpu_wait_for_intr[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_hw_support/cpu.c[0m[0m:[1;31m64[0m
+[0m--- 0x403c8700: [0;33m_stext[0m[0m at [0;32m??[0m[0m:[1;31m?[0m
+[0m--- 0x403c8920: [0;33mcall_start_cpu0[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/bootloader/subproject/main/bootloader_start.c[0m[0m:[1;31m27[0m
+[0m--- 0x4005544e: [0;33mstrcmp[0m[0m in [0;32mROM[0m
+[0m--- 0x400557e1: [0;33mstrncpy[0m[0m in [0;32mROM[0m
+[0m--- 0x400557e5: [0;33mstrncpy[0m[0m in [0;32mROM[0m
+[0m--- 0x4005544b: [0;33mstrcmp[0m[0m in [0;32mROM[0m
+[0m--- 0x4201c3d8: [0;33mtick_screen_main[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m1354[0m
+[0m--- 0x420218b9: [0;33mtick_screen[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m4476[0m
+[0m--- (inlined by) [0;33mtick_screen[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m4474[0m
+[0m--- 0x4202194c: [0;33mui_tick[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/ui.c[0m[0m:[1;31m2096[0m
+[0m--- 0x4200aad1: [0;33mlvgl_task[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/ui/lvgl_port.c[0m[0m:[1;31m156[0m
+[0m--- 0x4037c3ae: [0;33mesp_cpu_wait_for_intr[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_hw_support/cpu.c[0m[0m:[1;31m64[0m
+[0m--- 0x403c8700: [0;33m_stext[0m[0m at [0;32m??[0m[0m:[1;31m?[0m
+[0m--- 0x403c8920: [0;33mcall_start_cpu0[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/bootloader/subproject/main/bootloader_start.c[0m[0m:[1;31m27[0m
+[0m--- 0x4005544e: [0;33mstrcmp[0m[0m in [0;32mROM[0m
+[0m--- 0x400557e1: [0;33mstrncpy[0m[0m in [0;32mROM[0m
+[0m--- 0x400557e5: [0;33mstrncpy[0m[0m in [0;32mROM[0m
+[0m--- 0x4005544b: [0;33mstrcmp[0m[0m in [0;32mROM[0m
+[0m--- 0x4201c3d8: [0;33mtick_screen_main[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m1354[0m
+[0m--- 0x420218b9: [0;33mtick_screen[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m4476[0m
+[0m--- (inlined by) [0;33mtick_screen[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m4474[0m
+[0m--- 0x4202194c: [0;33mui_tick[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/ui.c[0m[0m:[1;31m2096[0m
+[0m--- 0x4200aad1: [0;33mlvgl_task[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/ui/lvgl_port.c[0m[0m:[1;31m156[0m
+[0m--- 0x4037c3ae: [0;33mesp_cpu_wait_for_intr[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_hw_support/cpu.c[0m[0m:[1;31m64[0m
+[0m--- 0x403c8700: [0;33m_stext[0m[0m at [0;32m??[0m[0m:[1;31m?[0m
+[0m--- 0x403c8920: [0;33mcall_start_cpu0[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/bootloader/subproject/main/bootloader_start.c[0m[0m:[1;31m27[0m
+[0m--- 0x4005544e: [0;33mstrcmp[0m[0m in [0;32mROM[0m
+[0m--- 0x400557e1: [0;33mstrncpy[0m[0m in [0;32mROM[0m
+[0m--- 0x400557e5: [0;33mstrncpy[0m[0m in [0;32mROM[0m
+[0m--- 0x4005544b: [0;33mstrcmp[0m[0m in [0;32mROM[0m
+[0m--- 0x4201c3d8: [0;33mtick_screen_main[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m1354[0m
+[0m--- 0x420218b9: [0;33mtick_screen[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m4476[0m
+[0m--- (inlined by) [0;33mtick_screen[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m4474[0m
+[0m--- 0x4202194c: [0;33mui_tick[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/ui.c[0m[0m:[1;31m2096[0m
+[0m--- 0x4200aad1: [0;33mlvgl_task[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/ui/lvgl_port.c[0m[0m:[1;31m156[0m
+[0m--- 0x400559d5: [0;33m_xtos_set_intlevel[0m[0m in [0;32mROM[0m
+[0m--- 0x403c8700: [0;33m_stext[0m[0m at [0;32m??[0m[0m:[1;31m?[0m
+[0m--- 0x403c8920: [0;33mcall_start_cpu0[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/bootloader/subproject/main/bootloader_start.c[0m[0m:[1;31m27[0m
+[0m--- 0x4005544e: [0;33mstrcmp[0m[0m in [0;32mROM[0m
+[0m--- 0x400557e1: [0;33mstrncpy[0m[0m in [0;32mROM[0m
+[0m--- 0x400557e5: [0;33mstrncpy[0m[0m in [0;32mROM[0m
+[0m--- 0x4005544b: [0;33mstrcmp[0m[0m in [0;32mROM[0m
+[0m--- 0x4201c3d8: [0;33mtick_screen_main[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m1354[0m
+[0m--- 0x420218b9: [0;33mtick_screen[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m4476[0m
+[0m--- (inlined by) [0;33mtick_screen[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m4474[0m
+[0m--- 0x4202194c: [0;33mui_tick[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/ui.c[0m[0m:[1;31m2096[0m
+[0m--- 0x4200aad1: [0;33mlvgl_task[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/ui/lvgl_port.c[0m[0m:[1;31m156[0m
+[0m--- 0x4037c3ae: [0;33mesp_cpu_wait_for_intr[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_hw_support/cpu.c[0m[0m:[1;31m64[0m
+[0m--- 0x403c8700: [0;33m_stext[0m[0m at [0;32m??[0m[0m:[1;31m?[0m
+[0m--- 0x403c8920: [0;33mcall_start_cpu0[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/bootloader/subproject/main/bootloader_start.c[0m[0m:[1;31m27[0m
+[0m--- 0x4005544e: [0;33mstrcmp[0m[0m in [0;32mROM[0m
+[0m--- 0x400557e1: [0;33mstrncpy[0m[0m in [0;32mROM[0m
+[0m--- 0x400557e5: [0;33mstrncpy[0m[0m in [0;32mROM[0m
+[0m--- 0x4005544b: [0;33mstrcmp[0m[0m in [0;32mROM[0m
+[0m--- 0x4201c3d8: [0;33mtick_screen_main[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m1354[0m
+[0m--- 0x420218b9: [0;33mtick_screen[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m4476[0m
+[0m--- (inlined by) [0;33mtick_screen[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m4474[0m
+[0m--- 0x4202194c: [0;33mui_tick[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/ui.c[0m[0m:[1;31m2096[0m
+[0m--- 0x4200aad1: [0;33mlvgl_task[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/ui/lvgl_port.c[0m[0m:[1;31m156[0m
+[0m--- 0x4037c3ae: [0;33mesp_cpu_wait_for_intr[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_hw_support/cpu.c[0m[0m:[1;31m64[0m
+[0m--- 0x403c8700: [0;33m_stext[0m[0m at [0;32m??[0m[0m:[1;31m?[0m
+[0m--- 0x403c8920: [0;33mcall_start_cpu0[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/bootloader/subproject/main/bootloader_start.c[0m[0m:[1;31m27[0m
+[0m--- 0x4005544e: [0;33mstrcmp[0m[0m in [0;32mROM[0m
+[0m--- 0x400557e1: [0;33mstrncpy[0m[0m in [0;32mROM[0m
+[0m--- 0x400557e5: [0;33mstrncpy[0m[0m in [0;32mROM[0m
+[0m--- 0x4005544b: [0;33mstrcmp[0m[0m in [0;32mROM[0m
+[0m--- 0x4201c3d8: [0;33mtick_screen_main[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m1354[0m
+[0m--- 0x420218b9: [0;33mtick_screen[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m4476[0m
+[0m--- (inlined by) [0;33mtick_screen[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m4474[0m
+[0m--- 0x4202194c: [0;33mui_tick[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/ui.c[0m[0m:[1;31m2096[0m
+[0m--- 0x4200aad1: [0;33mlvgl_task[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/ui/lvgl_port.c[0m[0m:[1;31m156[0m
+[0m--- 0x4037c3ae: [0;33mesp_cpu_wait_for_intr[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_hw_support/cpu.c[0m[0m:[1;31m64[0m
+[0m--- 0x403c8700: [0;33m_stext[0m[0m at [0;32m??[0m[0m:[1;31m?[0m
+[0m--- 0x403c8920: [0;33mcall_start_cpu0[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/bootloader/subproject/main/bootloader_start.c[0m[0m:[1;31m27[0m
+[0m--- 0x4005544e: [0;33mstrcmp[0m[0m in [0;32mROM[0m
+[0m--- 0x400557e1: [0;33mstrncpy[0m[0m in [0;32mROM[0m
+[0m--- 0x400557e5: [0;33mstrncpy[0m[0m in [0;32mROM[0m
+[0m--- 0x4005544b: [0;33mstrcmp[0m[0m in [0;32mROM[0m
+[0m--- 0x4201c3d8: [0;33mtick_screen_main[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m1354[0m
+[0m--- 0x420218b9: [0;33mtick_screen[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m4476[0m
+[0m--- (inlined by) [0;33mtick_screen[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m4474[0m
+[0m--- 0x4202194c: [0;33mui_tick[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/ui.c[0m[0m:[1;31m2096[0m
+[0m--- 0x4200aad1: [0;33mlvgl_task[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/ui/lvgl_port.c[0m[0m:[1;31m156[0m
+[0m--- 0x4037c3ae: [0;33mesp_cpu_wait_for_intr[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_hw_support/cpu.c[0m[0m:[1;31m64[0m
+[0m--- 0x403c8700: [0;33m_stext[0m[0m at [0;32m??[0m[0m:[1;31m?[0m
+[0m--- 0x403c8920: [0;33mcall_start_cpu0[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/bootloader/subproject/main/bootloader_start.c[0m[0m:[1;31m27[0m
+[0m--- 0x4005544e: [0;33mstrcmp[0m[0m in [0;32mROM[0m
+[0m--- 0x400557e1: [0;33mstrncpy[0m[0m in [0;32mROM[0m
+[0m--- 0x400557e5: [0;33mstrncpy[0m[0m in [0;32mROM[0m
+[0m--- 0x4005544b: [0;33mstrcmp[0m[0m in [0;32mROM[0m
+[0m--- 0x4201c3d8: [0;33mtick_screen_main[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m1354[0m
+[0m--- 0x420218b9: [0;33mtick_screen[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m4476[0m
+[0m--- (inlined by) [0;33mtick_screen[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m4474[0m
+[0m--- 0x4202194c: [0;33mui_tick[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/ui.c[0m[0m:[1;31m2096[0m
+[0m--- 0x4200aad1: [0;33mlvgl_task[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/ui/lvgl_port.c[0m[0m:[1;31m156[0m
+[0m--- 0x4037c3ae: [0;33mesp_cpu_wait_for_intr[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_hw_support/cpu.c[0m[0m:[1;31m64[0m
+[0m--- 0x403c8700: [0;33m_stext[0m[0m at [0;32m??[0m[0m:[1;31m?[0m
+[0m--- 0x403c8920: [0;33mcall_start_cpu0[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/bootloader/subproject/main/bootloader_start.c[0m[0m:[1;31m27[0m
+[0m--- 0x4005544e: [0;33mstrcmp[0m[0m in [0;32mROM[0m
+[0m--- 0x400557e1: [0;33mstrncpy[0m[0m in [0;32mROM[0m
+[0m--- 0x400557e5: [0;33mstrncpy[0m[0m in [0;32mROM[0m
+[0m--- 0x4005544b: [0;33mstrcmp[0m[0m in [0;32mROM[0m
+[0m--- 0x4201c3d8: [0;33mtick_screen_main[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m1354[0m
+[0m--- 0x420218b9: [0;33mtick_screen[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m4476[0m
+[0m--- (inlined by) [0;33mtick_screen[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m4474[0m
+[0m--- 0x4202194c: [0;33mui_tick[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/ui.c[0m[0m:[1;31m2096[0m
+[0m--- 0x4200aad1: [0;33mlvgl_task[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/ui/lvgl_port.c[0m[0m:[1;31m156[0m
+[0m--- 0x4037c3ae: [0;33mesp_cpu_wait_for_intr[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_hw_support/cpu.c[0m[0m:[1;31m64[0m
+[0m--- 0x403c8700: [0;33m_stext[0m[0m at [0;32m??[0m[0m:[1;31m?[0m
+[0m--- 0x403c8920: [0;33mcall_start_cpu0[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/bootloader/subproject/main/bootloader_start.c[0m[0m:[1;31m27[0m
+[0m--- 0x4005544e: [0;33mstrcmp[0m[0m in [0;32mROM[0m
+[0m--- 0x400557e1: [0;33mstrncpy[0m[0m in [0;32mROM[0m
+[0m--- 0x400557e5: [0;33mstrncpy[0m[0m in [0;32mROM[0m
+[0m--- 0x4005544b: [0;33mstrcmp[0m[0m in [0;32mROM[0m
+[0m--- 0x4201c3d8: [0;33mtick_screen_main[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m1354[0m
+[0m--- 0x420218b9: [0;33mtick_screen[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m4476[0m
+[0m--- (inlined by) [0;33mtick_screen[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m4474[0m
+[0m--- 0x4202194c: [0;33mui_tick[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/ui.c[0m[0m:[1;31m2096[0m
+[0m--- 0x4200aad1: [0;33mlvgl_task[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/ui/lvgl_port.c[0m[0m:[1;31m156[0m
+[0m--- 0x4037c3ae: [0;33mesp_cpu_wait_for_intr[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_hw_support/cpu.c[0m[0m:[1;31m64[0m
+[0m--- 0x403c8700: [0;33m_stext[0m[0m at [0;32m??[0m[0m:[1;31m?[0m
+[0m--- 0x403c8920: [0;33mcall_start_cpu0[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/bootloader/subproject/main/bootloader_start.c[0m[0m:[1;31m27[0m
+[0m--- 0x4005544e: [0;33mstrcmp[0m[0m in [0;32mROM[0m
+[0m--- 0x400557e1: [0;33mstrncpy[0m[0m in [0;32mROM[0m
+[0m--- 0x400557e5: [0;33mstrncpy[0m[0m in [0;32mROM[0m
+[0m--- 0x4005544b: [0;33mstrcmp[0m[0m in [0;32mROM[0m
+[0m--- 0x4201c3d8: [0;33mtick_screen_main[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m1354[0m
+[0m--- 0x420218b9: [0;33mtick_screen[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m4476[0m
+[0m--- (inlined by) [0;33mtick_screen[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m4474[0m
+[0m--- 0x4202194c: [0;33mui_tick[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/ui.c[0m[0m:[1;31m2096[0m
+[0m--- 0x4200aad1: [0;33mlvgl_task[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/ui/lvgl_port.c[0m[0m:[1;31m156[0m
+[0m--- 0x4037c3ae: [0;33mesp_cpu_wait_for_intr[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_hw_support/cpu.c[0m[0m:[1;31m64[0m
+[0m--- 0x403c8700: [0;33m_stext[0m[0m at [0;32m??[0m[0m:[1;31m?[0m
+[0m--- 0x403c8920: [0;33mcall_start_cpu0[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/bootloader/subproject/main/bootloader_start.c[0m[0m:[1;31m27[0m
+[0m--- 0x4005544e: [0;33mstrcmp[0m[0m in [0;32mROM[0m
+[0m--- 0x400557e1: [0;33mstrncpy[0m[0m in [0;32mROM[0m
+[0m--- 0x400557e5: [0;33mstrncpy[0m[0m in [0;32mROM[0m
+[0m--- 0x4005544b: [0;33mstrcmp[0m[0m in [0;32mROM[0m
+[0m--- 0x4201c3d8: [0;33mtick_screen_main[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m1354[0m
+[0m--- 0x420218b9: [0;33mtick_screen[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m4476[0m
+[0m--- (inlined by) [0;33mtick_screen[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/screens.c[0m[0m:[1;31m4474[0m
+[0m--- 0x4202194c: [0;33mui_tick[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/gui/ui.c[0m[0m:[1;31m2096[0m
+[0m--- 0x4200aad1: [0;33mlvgl_task[0m[0m at [0;32mC:/Users/alexr/Desktop/TFT480x320/components/ui/lvgl_port.c[0m[0m:[1;31m156[0m
+[0m--- 0x4037c3ae: [0;33mesp_cpu_wait_for_intr[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/esp_hw_support/cpu.c[0m[0m:[1;31m64[0m
+[0m--- 0x403c8700: [0;33m_stext[0m[0m at [0;32m??[0m[0m:[1;31m?[0m
+[0m--- 0x403c8920: [0;33mcall_start_cpu0[0m[0m at [0;32mD:/Others/Descargas/.espressif/v5.5.4/esp-idf/components/bootloader/subproject/main/bootloader_start.c[0m[0m:[1;31m27[0m
+[1;31m--- Error: ClearCommError failed (PermissionError(13, 'El dispositivo no reconoce el comando.', None, 22))[0m
+[0;33m--- Waiting for the device to reconnect[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.

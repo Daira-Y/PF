@@ -4,6 +4,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 #include <string.h>
+#include <time.h>
 
 #include "driver/gpio.h"
 #include "driver/i2c_master.h"
@@ -72,6 +73,10 @@ static const char *TAG = "sensor_driver";
 
 #define NVS_NAMESPACE  "sensor-drv-v1"
 
+#define CAL_SENSOR_COUNT 5
+static const char *const s_cal_keys[CAL_SENSOR_COUNT] = { "turb", "ph", "ec", "temp", "orp" };
+static uint32_t s_cal_epoch[CAL_SENSOR_COUNT];
+
 typedef enum {
     EST_OK,
     EST_SIN_CALIBRAR,
@@ -127,15 +132,43 @@ static esp_err_t guardar(const char *clave, ajuste_t *destino, float a, float b)
 {
     const float datos[2] = { a, b };
     esp_err_t err = ESP_ERR_NVS_NOT_INITIALIZED;
-    if (s_nvs_ok) {
-        err = nvs_set_blob(s_nvs, clave, datos, sizeof(datos));
-        if (err == ESP_OK) err = nvs_commit(s_nvs);
-    }
+    if (!s_nvs_ok) return err;
+
+    err = nvs_set_blob(s_nvs, clave, datos, sizeof(datos));
     if (err != ESP_OK) return err;
+
+    int cal_sensor = -1;
+    for (int i = 0; i < CAL_SENSOR_COUNT; i++) {
+        if (strcmp(clave, s_cal_keys[i]) == 0) { cal_sensor = i; break; }
+    }
+
+    uint32_t epoch = 0;
+    time_t now = time(NULL);
+    if (now > 0) epoch = (uint32_t)now;
+
+    char cal_key[16];
+    snprintf(cal_key, sizeof(cal_key), "cal_%s", clave);
+    err = nvs_set_u32(s_nvs, cal_key, epoch);
+    if (err != ESP_OK) return err;
+    err = nvs_commit(s_nvs);
+    if (err != ESP_OK) return err;
+
     xSemaphoreTake(s_adj_lock, portMAX_DELAY);
     *destino = (ajuste_t){ a, b, true };
+    if (cal_sensor >= 0) s_cal_epoch[cal_sensor] = epoch;
     xSemaphoreGive(s_adj_lock);
     return ESP_OK;
+}
+
+static void cargar_cal_epoch(void)
+{
+    if (!s_nvs_ok) return;
+    for (int i = 0; i < CAL_SENSOR_COUNT; i++) {
+        char cal_key[16];
+        snprintf(cal_key, sizeof(cal_key), "cal_%s", s_cal_keys[i]);
+        uint32_t epoch = 0;
+        if (nvs_get_u32(s_nvs, cal_key, &epoch) == ESP_OK) s_cal_epoch[i] = epoch;
+    }
 }
 
 static ajuste_t snapshot(const ajuste_t *a)
@@ -434,6 +467,7 @@ static void cycle_task(void *arg)
 
     cycle_safe_stop();
     s_cycle_state = CYCLE_WAIT;
+    s_task = NULL;
     vTaskDelete(NULL);
 }
 
@@ -500,6 +534,16 @@ static esp_err_t iniciar_i2c(void)
     return ESP_OK;
 }
 
+static esp_err_t cycle_task_create(void)
+{
+    if (s_task) return ESP_OK;
+    if (xTaskCreate(cycle_task, "sensor_cycle", TASK_STACK, NULL, 1, &s_task) != pdPASS) {
+        s_task = NULL;
+        return ESP_ERR_NO_MEM;
+    }
+    return ESP_OK;
+}
+
 /* -------------------------- API --------------------------- */
 esp_err_t sensor_driver_start(void)
 {
@@ -520,6 +564,7 @@ esp_err_t sensor_driver_start(void)
         cargar("orp", &s_orp);
         cargar("turb", &s_turbidez);
         cargar("temp", &s_temperatura);
+        cargar_cal_epoch();
     } else {
         s_nvs_ok = false;
         ESP_LOGW(TAG, "NVS calibracion no disponible: %s", esp_err_to_name(nvs_err));
@@ -543,11 +588,12 @@ esp_err_t sensor_driver_start(void)
     gpio_set_level(ACT_EN_GPIO, 1);
     s_run = true;
     s_cycle_state = CYCLE_WAIT;
-    if (xTaskCreate(cycle_task, "sensor_cycle", TASK_STACK, NULL, 1, &s_task) != pdPASS) {
-        s_task = NULL; s_run = false;
+    err = cycle_task_create();
+    if (err != ESP_OK) {
+        s_run = false;
         cycle_safe_stop();
         ESP_LOGE(TAG, "No se pudo crear sensor_cycle");
-        return ESP_ERR_NO_MEM;
+        return err;
     }
     ESP_LOGI(TAG, "Sensor driver + CICLO arrancado (FILL=%u MEASURE=%u DRAIN=%u WAIT=%u; PWM=%u%%)",
              (unsigned)T_FILL_MS, (unsigned)T_MEASURE_MS, (unsigned)T_DRAIN_MS,
@@ -563,6 +609,98 @@ void sensor_driver_set_wait_ms(uint32_t wait_ms)
      * No acorta una espera WAIT que ya este en curso.
      * wait_ms=60000 = 1 min; valores mayores para periodo definido. */
     s_wait_ms = wait_ms;
+}
+
+/* ----------------- calibracion interactiva ---------------- */
+bool sensor_driver_is_calibrated(uint8_t sensor)
+{
+    bool calibrated = false;
+    if (!s_adj_lock) return false;
+    xSemaphoreTake(s_adj_lock, portMAX_DELAY);
+    switch (sensor) {
+    case IDX_TURBIDEZ: calibrated = s_turbidez.valido; break;
+    case IDX_PH:       calibrated = s_ph.valido; break;
+    case IDX_EC:
+    case IDX_TDS:      calibrated = s_ec.valido; break;
+    case IDX_TEMP:     calibrated = s_temperatura.valido; break;
+    case IDX_ORP:      calibrated = s_orp.valido; break;
+    default: break;
+    }
+    xSemaphoreGive(s_adj_lock);
+    return calibrated;
+}
+
+uint32_t sensor_driver_calibration_epoch(uint8_t sensor)
+{
+    uint32_t epoch = 0;
+    if (!s_adj_lock || sensor >= CAL_SENSOR_COUNT) return 0;
+    xSemaphoreTake(s_adj_lock, portMAX_DELAY);
+    epoch = s_cal_epoch[sensor];
+    xSemaphoreGive(s_adj_lock);
+    return epoch;
+}
+
+void sensor_driver_calibration_enter(void)
+{
+    if (!s_outputs_ready) return;
+    s_run = false;
+    cycle_safe_stop();                  /* valvula/bomba OFF; ACT_EN low */
+    uint32_t inicio = instante_ms();
+    while (s_task && (instante_ms() - inicio) < 2000u) esperar_ms(50u);
+    cycle_safe_stop();
+}
+
+void sensor_driver_calibration_leave(void)
+{
+    if (!s_outputs_ready || !s_adc) return;
+    pump_off(); valve_off();
+    gpio_set_level(ACT_EN_GPIO, 1);
+    s_run = true;
+    esp_err_t err = cycle_task_create();
+    if (err != ESP_OK) {
+        s_run = false;
+        cycle_safe_stop();
+        ESP_LOGE(TAG, "Calibracion: no reanuda ciclo %s", esp_err_to_name(err));
+    }
+}
+
+static esp_err_t read_analog_mv(uint8_t canal, float divisor, float *mv_module)
+{
+    if (!mv_module || !s_adc) return ESP_ERR_INVALID_STATE;
+    lectura_t r = { .valor = NAN, .mVadc = NAN, .mVmodulo = NAN, .temperaturaC = NAN, .nivelGPIO = -1 };
+    if (leer_analogico(canal, divisor, &r) != EST_OK) return ESP_FAIL;
+    *mv_module = r.mVmodulo;
+    return ESP_OK;
+}
+
+esp_err_t sensor_driver_read_ph_mv(float *mv_module)
+{
+    return read_analog_mv(CANAL_PH, 1.0f, mv_module);
+}
+
+esp_err_t sensor_driver_read_ec_mv(float *mv_module)
+{
+    return read_analog_mv(CANAL_EC, 1.0f, mv_module);
+}
+
+esp_err_t sensor_driver_read_orp_mv(float *mv_module)
+{
+    return read_analog_mv(CANAL_ORP, 2.0f, mv_module);
+}
+
+esp_err_t sensor_driver_read_turbidez_mv(float *mv_module)
+{
+    return read_analog_mv(CANAL_TURBIDEZ, 2.0f, mv_module);
+}
+
+esp_err_t sensor_driver_read_temperature_c(float *temperature_c)
+{
+    if (!temperature_c) return ESP_ERR_INVALID_ARG;
+    float cruda;
+    if (leer_temperatura(&cruda) != EST_OK) return ESP_FAIL;
+    ajuste_t cal = snapshot(&s_temperatura);
+    *temperature_c = cruda + (cal.valido ? cal.a : 0.0f);
+    return ESP_OK;
 }
 
 void sensor_driver_stop(void)
